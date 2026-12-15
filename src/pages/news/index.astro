@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Todo from '../../components/Todo.astro';
+import { TODO } from '../../config/site';
+import { withBase } from '../../config/paths';
+
+const items = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const fmt = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long' });
+---
+<Base title="最新消息" description="電商救星最新消息與公告。" breadcrumbs={[{ name: '最新消息', href: '/news' }]}>
+  <PageHero title="最新消息" lead="產品進度與公告。" />
+  <section class="section"><div class="container" style="max-width:760px">
+    {items.length === 0 && <p>目前沒有消息。</p>}
+    {items.map((n) => (
+      <article class="card" style="margin-bottom:1rem">
+        <p class="meta">
+          {n.data.dateTbd ? <Todo>{TODO.newsDate}</Todo> : <time datetime={n.data.pubDate.toISOString()}>{fmt.format(n.data.pubDate)}</time>}
+        </p>
+        <h2 style="font-size:1.2rem"><a href={withBase(`/news/${n.id}`)}>{n.data.title}</a></h2>
+        <p style="margin:0">{n.data.description}</p>
+      </article>
+    ))}
+  </div></section>
+</Base>

@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBox from '../../components/CtaBox.astro';
+import Faq from '../../components/Faq.astro';
+import PostCard from '../../components/PostCard.astro';
+import Todo from '../../components/Todo.astro';
+import { platforms } from '../../config/platforms';
+import { faqJsonLd } from '../../config/seo';
+import { TODO } from '../../config/site';
+import { withBase } from '../../config/paths';
+
+export function getStaticPaths() {
+  return platforms.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const all = await getCollection('blog', (x) => !x.data.draft);
+const posts = p.posts.map((id) => all.find((x) => x.id === id)).filter(Boolean);
+---
+<Base
+  title={`${p.name} 廣告指南`}
+  description={`${p.name}適合哪些商品與目標、主要廣告類型、投放前準備清單與相關文章。${p.short}`}
+  breadcrumbs={[{ name: '平台廣告指南', href: '/platforms' }, { name: p.name, href: `/platforms/${p.slug}` }]}
+  jsonLd={faqJsonLd(p.faqs)}
+>
+  <PageHero title={`${p.name} 廣告指南`} lead={p.short} />
+
+  <section class="section"><div class="container grid cols-2">
+    <div class="card"><h2>適合哪些商品</h2><ul>{p.fit.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="card"><h2>常見目標</h2><ul>{p.goals.map((x) => <li>{x}</li>)}</ul></div>
+  </div></section>
+
+  <section class="section alt"><div class="container">
+    <h2>主要廣告類型</h2>
+    <div class="grid cols-2">
+      {p.adTypes.map((t) => <div class="card"><h3>{t.name}</h3><p style="margin:0">{t.desc}</p></div>)}
+    </div>
+  </div></section>
+
+  <section class="section"><div class="container grid cols-2">
+    <div>
+      <h2>電商救星 AI 怎麼幫你 <span class="badge soon">尚未開放</span></h2>
+      <ul>{p.aiHelp.map((x) => <li>{x}</li>)}</ul>
+      <p><a href={withBase('/ai-tools')}>了解 AI 工具 →</a></p>
+    </div>
+    <div>
+      <h2>自己投放前的準備清單</h2>
+      <ul class="checklist">{p.checklist.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </div></section>
+
+  <section class="section alt"><div class="container">
+    <h2>相關知識文章</h2>
+    <div class="grid cols-3">{posts.map((post) => <PostCard post={post} />)}</div>
+    <p class="meta" style="margin-top:1rem">官方資料來源：{p.officialName}（<a href={p.officialUrl} rel="noopener">{p.officialUrl}</a>）<Todo>【待確認：補上確切官方文章連結】</Todo></p>
+  </div></section>
+
+  <section class="section"><div class="container" style="max-width:760px">
+    <Faq items={p.faqs} />
+    <div class="note" style="margin-top:1rem"><p style="margin:0">開戶、儲值與發票：目前尚未確認，規劃中。<Todo>{TODO.accountInvoice}</Todo></p></div>
+  </div></section>
+
+  <CtaBox />
+</Base>

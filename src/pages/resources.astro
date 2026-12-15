@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBox from '../components/CtaBox.astro';
+import { platforms } from '../config/platforms';
+import { withBase } from '../config/paths';
+
+const all = await getCollection('blog', (p) => !p.data.draft);
+const path = ['first-facebook-ad-checklist', 'ad-budget-planning', 'ad-report-6-metrics', 'ad-performance-5-checks']
+  .map((id) => all.find((p) => p.id === id))
+  .filter(Boolean);
+const planned = ['新手投廣告課程', '直播講座', '教學影片'];
+---
+<Base
+  title="學習資源"
+  description="給電商店家的投廣告新手資源：入門文章路線、平台廣告指南與常見問題。課程、直播與教學影片規劃中。"
+  breadcrumbs={[{ name: '學習資源', href: '/resources' }]}
+>
+  <PageHero title="學習資源" lead="新手從這裡開始，一步一步讀。" />
+  <section class="section"><div class="container">
+    <h2>新手路線</h2>
+    <ol>{path.map((p) => <li><a href={withBase(`/blog/${p.id}`)}>{p.data.title}</a></li>)}</ol>
+  </div></section>
+  <section class="section alt"><div class="container">
+    <h2>平台廣告指南</h2>
+    <div class="grid cols-4">
+      {platforms.map((p) => <a class="card link-card" href={withBase(`/platforms/${p.slug}`)}><h3>{p.name}</h3></a>)}
+    </div>
+    <p style="margin-top:1rem">有疑問？看看<a href={withBase('/faq')}>常見問題</a>。</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <h2>規劃中的內容</h2>
+    <div class="grid cols-3">
+      {planned.map((t) => <div class="card"><h3>{t}</h3><span class="badge soon">規劃中</span></div>)}
+    </div>
+  </div></section>
+  <CtaBox />
+</Base>

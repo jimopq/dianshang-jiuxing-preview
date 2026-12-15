@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PromoBanner from '../../components/PromoBanner.astro';
+import PostCard from '../../components/PostCard.astro';
+import { categories, categorySlug } from '../../config/site';
+import { withBase } from '../../config/paths';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const featured = posts.filter((p) => p.data.featured);
+const latest = posts.slice(0, 6);
+const count = (c: string) => posts.filter((p) => p.data.category === c).length;
+---
+<Base
+  title="知識文章"
+  description="給電商店家的投廣告知識文章：新手入門、Meta 廣告、Google 廣告、素材與文案、AI 工具。"
+  breadcrumbs={[{ name: '知識文章', href: '/blog' }]}
+>
+  <PageHero title="知識文章" lead="站在店家自己投廣告的角度，原創整理的入門與實作文章。" />
+  <PromoBanner name="blog" alt="想讓 AI 幫你規劃第一支廣告？把產品和預算告訴我們，一起把受眾、素材與設定想清楚。免費試用 AI 投放規劃。" />
+
+  <section class="section"><div class="container">
+    <h2>分類</h2>
+    <ul class="chips">
+      {categories.map((c) => <li><a href={withBase(`/blog/category/${categorySlug[c]}`)}>{c}（{count(c)}）</a></li>)}
+    </ul>
+  </div></section>
+
+  {featured.length > 0 && (
+    <section class="section alt"><div class="container">
+      <h2>精選文章</h2>
+      <div class="grid cols-3">{featured.map((p) => <PostCard post={p} />)}</div>
+    </div></section>
+  )}
+
+  <section class="section"><div class="container">
+    <h2>最新文章</h2>
+    <div class="grid cols-3">{latest.map((p) => <PostCard post={p} />)}</div>
+  </div></section>
+
+  <section class="section alt"><div class="container">
+    <h2>全部文章</h2>
+    <ul>{posts.map((p) => <li><a href={withBase(`/blog/${p.id}`)}>{p.data.title}</a> <span class="meta">・{p.data.category}</span></li>)}</ul>
+  </div></section>
+</Base>

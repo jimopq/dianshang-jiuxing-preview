@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaButtons from '../../components/CtaButtons.astro';
+import { site } from '../../config/site';
+import { withBase } from '../../config/paths';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const sorted = (await getCollection('blog', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
+);
+const idx = sorted.findIndex((p) => p.id === post.id);
+const newer = idx > 0 ? sorted[idx - 1] : undefined; // 較新
+const older = idx < sorted.length - 1 ? sorted[idx + 1] : undefined; // 較舊
+const others = sorted.filter((p) => p.id !== post.id);
+const related = [...others.filter((p) => p.data.category === d.category), ...others.filter((p) => p.data.category !== d.category)].slice(0, 3);
+const { Content, headings } = await render(post);
+const toc = headings.filter((h) => h.depth === 2);
+const fmt = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long' });
+const url = new URL(withBase(`/blog/${post.id}`), Astro.site).href;
+const image = new URL(withBase(d.cover), Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  image: [image],
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  author: { '@type': 'Organization', name: d.author },
+  publisher: { '@type': 'Organization', name: site.name },
+  mainEntityOfPage: url,
+  inLanguage: 'zh-Hant-TW',
+};
+---
+<Base
+  title={d.title}
+  description={d.description}
+  image={d.cover}
+  type="article"
+  jsonLd={jsonLd}
+  breadcrumbs={[{ name: '知識文章', href: '/blog' }, { name: d.title, href: `/blog/${post.id}` }]}
+>
+  <article class="section">
+    <div class="container article">
+      <p class="meta"><a class="tag" href={withBase('/blog')}>{d.category}</a></p>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.description}</p>
+      <p class="meta">
+        作者：{d.author} ・ 發布：<time datetime={d.pubDate.toISOString()}>{fmt.format(d.pubDate)}</time>
+        {d.updatedDate && <> ・ 更新：<time datetime={d.updatedDate.toISOString()}>{fmt.format(d.updatedDate)}</time></>}
+      </p>
+      <img class="article-cover" src={withBase(d.cover)} alt={d.coverAlt} width="1200" height="675" />
+      {toc.length > 0 && (
+        <nav class="toc" aria-label="文章目錄">
+          <strong>目錄</strong>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="prose"><Content /></div>
+      <div class="cta-box">
+        <h2>想讓 AI 幫你規劃第一支廣告？</h2>
+        <p>把產品和預算告訴我們，一起把受眾、素材與設定想清楚。</p>
+        <CtaButtons />
+      </div>
+      <nav class="post-nav" aria-label="上一篇與下一篇">
+        {older ? <a href={withBase(`/blog/${older.id}`)}><small>← 上一篇</small>{older.data.title}</a> : <span />}
+        {newer ? <a href={withBase(`/blog/${newer.id}`)} style="text-align:right"><small>下一篇 →</small>{newer.data.title}</a> : <span />}
+      </nav>
+      <h2>相關文章</h2>
+      <ul>{related.map((r) => <li><a href={withBase(`/blog/${r.id}`)}>{r.data.title}</a></li>)}</ul>
+      <p><a href={withBase('/blog')}>← 回到知識文章</a></p>
+    </div>
+  </article>
+</Base>

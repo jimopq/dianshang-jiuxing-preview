@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBox from '../components/CtaBox.astro';
+import Faq from '../components/Faq.astro';
+import Todo from '../components/Todo.astro';
+import { TODO } from '../config/site';
+import { withBase } from '../config/paths';
+import { faqJsonLd } from '../config/seo';
+
+const plans = [
+  ['免費版', ['基本 AI 投放規劃體驗', '部分知識文章與工具']],
+  ['付費版', ['完整 AI 投放規劃', '素材文案產生器', '白話報表與餘額提醒']],
+  ['加值服務', ['素材製作', '一對一廣告健檢', '代操升級']],
+];
+// 功能比較：只列功能，不列價格。內容皆為規劃草稿。
+const rows: [string, string, string, string][] = [
+  ['知識文章與平台指南', '✓', '✓', '✓'],
+  ['AI 投放規劃', '基本', '完整', '—'],
+  ['素材文案產生器', '—', '✓', '—'],
+  ['白話報表', '—', '✓', '—'],
+  ['餘額提醒', '—', '✓', '—'],
+  ['素材與文案製作', '—', '—', '洽詢'],
+  ['一對一廣告健檢', '—', '—', '洽詢'],
+  ['代操升級', '—', '—', '洽詢'],
+];
+const faqs = [
+  { q: '價格是多少？', a: '方案洽詢，目前沒有公開價格。', todo: TODO.price },
+  { q: '免費版和付費版的差別會和表格一樣嗎？', a: '表格為規劃草稿，正式內容以公告為準。', todo: TODO.price },
+  { q: '你們提供代理儲值或開發票嗎？', a: '目前尚未確認，規劃中，請洽詢。', todo: TODO.accountInvoice },
+  { q: '可以只用知識文章嗎？', a: '可以，知識文章與平台指南可自由閱讀。' },
+];
+---
+<Base
+  title="方案與價格"
+  description="電商救星方案比較：免費版、付費版與加值服務的功能差異。價格方案洽詢，歡迎留下需求。"
+  breadcrumbs={[{ name: '方案', href: '/pricing' }]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <PageHero title="方案與價格" lead="方案內容規劃中，歡迎洽詢。">
+    <p><Todo>{TODO.price}</Todo></p>
+  </PageHero>
+
+  <section class="section"><div class="container">
+    <div class="grid cols-3">
+      {plans.map(([name, list]) => (
+        <div class="card">
+          <h3>{name}</h3>
+          <div class="price-tag">方案洽詢</div>
+          <ul>{(list as string[]).map((l) => <li>{l}</li>)}</ul>
+          <a class="btn ghost" href={withBase('/contact')}>洽詢方案</a>
+        </div>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="section alt"><div class="container">
+    <h2>功能比較 <Todo>{TODO.price}</Todo></h2>
+    <div class="tbl-wrap">
+      <table class="tbl compare">
+        <thead><tr><th>功能</th><th>免費版</th><th>付費版</th><th>加值服務</th></tr></thead>
+        <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="meta" style="margin-top:.8rem">✓＝包含、—＝不包含、洽詢＝另行洽談。AI 相關功能尚未開放，方案內容為規劃草稿。</p>
+  </div></section>
+
+  <section class="section"><div class="container" style="max-width:760px">
+    <h2>自己刷卡 vs. 透過代理儲值：先建立觀念</h2>
+    <p>廣告費可以自己用信用卡付給平台，也有業者提供代理儲值。兩種方式在憑證、手續費、帳號控制權與稅務處理上不同，沒有哪一種一定比較好，要看你的規模與帳務情況。</p>
+    <p>這裡只是中性的觀念說明。電商救星<strong>不承諾</strong>提供代理儲值。<Todo>{TODO.accountInvoice}</Todo></p>
+    <div class="note"><p style="margin:0">稅務與發票內容僅為一般觀念整理，不構成稅務意見，上線前請會計師確認。<Todo>{TODO.tax}</Todo></p></div>
+    <p style="margin-top:1rem"><a href={withBase('/blog/card-payment-vs-agency-topup')}>閱讀完整說明：自己刷卡付廣告費和透過代理儲值差在哪？ →</a></p>
+  </div></section>
+
+  <section class="section alt"><div class="container" style="max-width:760px"><Faq items={faqs} /></div></section>
+  <CtaBox title="想知道適合你的方案？" text="告訴我們你的產品與預算，我們會說明目前的規劃。" />
+</Base>

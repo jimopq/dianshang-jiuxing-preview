@@ -1,0 +1,18 @@
+---
+// 宣傳 banner：圖檔內含品牌名、主標、賣點與按鈕外觀（中文字由本機字型排版，非 AI 產圖）。
+// 圖片整張連到 href；【待確認】標籤維持在圖下方的 HTML。
+import Todo from './Todo.astro';
+import { TODO } from '../config/site';
+import { withBase } from '../config/paths';
+const { name, alt, href = '/contact', eager = false, todo = TODO.cta, size } = Astro.props;
+const dims = size ?? { hero: [1920, 720, 780, 980], mid: [1920, 500, 780, 860], blog: [1920, 440, 780, 780] }[name];
+---
+<div class={`promo promo-${name}`}>
+  <a class="promo-link" href={withBase(href)} aria-label={alt}>
+    <picture>
+      <source media="(max-width: 720px)" srcset={withBase(`/banners/promo-${name}-mobile.jpg`)} width={dims[2]} height={dims[3]} />
+      <img src={withBase(`/banners/promo-${name}-desktop.jpg`)} alt={alt} width={dims[0]} height={dims[1]} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+    </picture>
+  </a>
+  {todo && <div class="container promo-todo"><Todo>{todo}</Todo></div>}
+</div>

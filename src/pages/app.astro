@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Todo from '../components/Todo.astro';
+import Faq from '../components/Faq.astro';
+import { TODO } from '../config/site';
+import { faqJsonLd } from '../config/seo';
+import { withBase } from '../config/paths';
+
+const stages = [
+  { title: '第二階段：會員與 AI 工具', todo: TODO.stage2, items: ['會員登入', 'AI 投放規劃', '素材文案產生器', '白話報表', '餘額提醒'] },
+  { title: '第三階段：帳務與帳號管理', todo: TODO.stage3, items: ['線上儲值', '訂單與發票', '廣告帳號管理與需求申請'] },
+];
+const faqs = [
+  { q: '現在可以註冊或登入嗎？', a: '不行。會員中心尚未開放，本站沒有登入功能。' },
+  { q: '第三階段的儲值、發票一定會做嗎？', a: '需先確認媒體管道，尚未確定。', todo: TODO.stage3 },
+];
+---
+<Base
+  title="會員中心（規劃中）"
+  description="電商救星會員中心的規劃說明：會員登入、AI 工具、儲值、訂單、發票與廣告帳號管理。目前皆尚未開放，歡迎加入候補名單。"
+  breadcrumbs={[{ name: '會員中心', href: '/app' }]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <PageHero title="會員中心" lead="登入後的 AI 工具與帳務功能，正在規劃中。">
+    <span slot="badge" class="badge soon">尚未開放</span>
+  </PageHero>
+  <section class="section"><div class="container">
+    <div class="grid cols-2">
+      {stages.map((s) => (
+        <div class="card">
+          <h2>{s.title}</h2>
+          <p><span class="badge soon">尚未開放</span> <Todo>{s.todo}</Todo></p>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="cta-box" style="margin-top:1.6rem">
+      <h2>加入候補名單</h2>
+      <p>開放時我們會通知你。目前沒有登入或註冊功能。</p>
+      <a class="btn" href={withBase('/contact')}>加入候補名單</a>
+    </div>
+  </div></section>
+  <section class="section alt"><div class="container" style="max-width:760px"><Faq items={faqs} /></div></section>
+</Base>

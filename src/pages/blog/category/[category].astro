@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { categories, categorySlug } from '../../../config/site';
+import { withBase } from '../../../config/paths';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: categorySlug[c] }, props: { name: c } }));
+}
+const { name } = Astro.props;
+const slug = categorySlug[name];
+const posts = (await getCollection('blog', (p) => !p.data.draft && p.data.category === name))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+---
+<Base
+  title={`${name}｜知識文章`}
+  description={`電商救星「${name}」分類的知識文章。`}
+  breadcrumbs={[{ name: '知識文章', href: '/blog' }, { name, href: `/blog/category/${slug}` }]}
+>
+  <PageHero title={name} lead="這個分類下的文章。" />
+  <section class="section"><div class="container">
+    <ul class="chips">
+      {categories.map((c) => <li><a href={withBase(`/blog/category/${categorySlug[c]}`)} aria-current={c === name ? 'page' : undefined}>{c}</a></li>)}
+    </ul>
+    {posts.length === 0 ? <p>這個分類目前還沒有文章。</p> : <div class="grid cols-3">{posts.map((p) => <PostCard post={p} />)}</div>}
+    <p style="margin-top:1.4rem"><a href={withBase('/blog')}>← 回到全部文章</a></p>
+  </div></section>
+</Base>

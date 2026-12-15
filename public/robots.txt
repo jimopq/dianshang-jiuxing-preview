@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 【待確認：網域】網域確定後，請把下行改為正式的 sitemap 網址
+Sitemap: https://jimopq.github.io/dianshang-jiuxing-preview/sitemap-index.xml

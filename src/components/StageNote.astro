@@ -1,0 +1,7 @@
+---
+import Todo from './Todo.astro';
+import { TODO } from '../config/site';
+---
+<div class="note">
+  <p style="margin:0"><span class="badge soon">即將推出／尚未開放</span> 這項功能屬於第二階段，目前還不能使用，頁面上的畫面皆為示意，沒有登入或真實操作。<Todo>{TODO.stage2}</Todo></p>
+</div>

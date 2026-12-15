@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Todo from '../components/Todo.astro';
+import { TODO } from '../config/site';
+---
+<Base title="隱私權政策（草稿）" description="電商救星隱私權政策佔位草稿，內容待法務確認。" breadcrumbs={[{ name: '隱私權政策', href: '/privacy' }]}>
+  <PageHero title="隱私權政策"><p><Todo>{TODO.legal}</Todo></p></PageHero>
+  <section class="section"><div class="container article prose">
+    <div class="note"><p style="margin:0">本頁為佔位草稿，尚未經法務審閱，不具正式效力。<Todo>{TODO.legal}</Todo></p></div>
+    <h2>我們可能蒐集的資料</h2>
+    <p>當你透過諮詢表單聯絡我們時，可能會提供姓名、聯絡方式、商品與預算等資訊。目前表單尚未啟用，接收方式待確認。<Todo>{TODO.form}</Todo></p>
+    <h2>資料的使用</h2>
+    <p>僅用於回覆你的諮詢與提供相關服務。實際使用範圍待確認。<Todo>{TODO.legal}</Todo></p>
+    <h2>網站分析與 Cookie</h2>
+    <p>網站目前未啟用追蹤工具。日後若使用，會在此更新。<Todo>{TODO.tracking}</Todo></p>
+    <h2>聯絡方式</h2>
+    <p>公司資訊待確認。<Todo>{TODO.company}</Todo></p>
+  </div></section>
+</Base>

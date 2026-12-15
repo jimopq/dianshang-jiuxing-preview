@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBox from '../components/CtaBox.astro';
+import PostCard from '../components/PostCard.astro';
+import PromoBanner from '../components/PromoBanner.astro';
+import Faq from '../components/Faq.astro';
+import Todo from '../components/Todo.astro';
+import { site, TODO } from '../config/site';
+import { withBase } from '../config/paths';
+import { faqs } from '../config/faq';
+import { aiTools } from '../config/ai-tools';
+import { platforms } from '../config/platforms';
+import { addons } from '../config/addons';
+
+const all = (await getCollection('blog', (p) => !p.data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
+);
+const posts = (all.filter((p) => p.data.featured).length ? all.filter((p) => p.data.featured) : all).slice(0, 3);
+
+const pains = ['廣告後台太複雜，不知道從哪裡開始。', '錢花下去了，卻看不懂報表。', '找代操門檻高，小預算沒人接。'];
+const steps = [
+  '告訴我們你賣什麼、預算多少。',
+  'AI 產出投放規劃：目標、受眾、素材方向、文案。',
+  '投放後看白話報表，知道下一步怎麼調整。',
+];
+// 中性比較，不點名任何競品；右欄為規劃中的做法
+const compare: [string, string, string][] = [
+  ['規劃', '自己研究後台設定，或看教學摸索', '從產品與預算出發，AI 提出規劃建議'],
+  ['素材文案', '自己想、自己寫', 'AI 產出多版本，由你挑選修改'],
+  ['看成效', '閱讀後台數字，自行判斷', '白話報表說明並建議下一步'],
+  ['決定權', '在你', '仍在你，AI 只提供建議'],
+];
+const audience = ['第一次自己投廣告的店家', '預算有限、找不到代操的小店', '已在投、但看不懂報表的人', '想有條理地測試素材的品牌'];
+---
+<Base title={site.name} description={site.description}>
+  <PromoBanner name="hero" eager alt="電商救星：自己投廣告，也可以投得有方法。填好產品和預算，AI 幫你規劃受眾、素材文案和廣告設定，再用白話報表告訴你成效。免費試用 AI 投放規劃、預約諮詢。" />
+  <h1 class="sr-only">自己投廣告，也可以投得有方法</h1>
+
+  <section class="section pain">
+    <div class="container">
+      <div class="section-head"><h2>你是不是也遇到這些狀況？</h2></div>
+      <div class="grid cols-3">
+        {pains.map((p) => <div class="card"><p style="margin:0">{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><h2>三步驟，開始有方法地投廣告</h2></div>
+      <div class="grid cols-3">
+        {steps.map((s, i) => <div class="card"><div class="step-num">{i + 1}</div><p style="margin:0">{s}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <PromoBanner name="mid" alt="準備好開始了嗎？先把產品和預算告訴我們，一起把第一支廣告想清楚。免費試用 AI 投放規劃、預約諮詢。" />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>服務地圖</h2><p class="lead">依你的階段，挑需要的。</p></div>
+      <h3>AI 工具 <span class="badge soon">尚未開放</span></h3>
+      <div class="grid cols-4" style="margin-bottom:1.4rem">
+        {aiTools.map((t) => <a class="card link-card" href={withBase(`/ai-tools/${t.slug}`)}><h3>{t.name}</h3><p class="meta" style="margin:0">{t.short}</p></a>)}
+      </div>
+      <h3>平台廣告指南</h3>
+      <div class="grid cols-4" style="margin-bottom:1.4rem">
+        {platforms.map((p) => <a class="card link-card" href={withBase(`/platforms/${p.slug}`)}><h3>{p.name}</h3><p class="meta" style="margin:0">{p.short}</p></a>)}
+      </div>
+      <h3>加值服務 <Todo>{TODO.service}</Todo></h3>
+      <div class="grid cols-3">
+        {addons.map((a) => <a class="card link-card" href={withBase(`/services/${a.slug}`)}><h3>{a.name}</h3><p class="meta" style="margin:0">{a.short}</p></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><h2>自助投廣，多一位 AI 夥伴</h2><p class="lead">以下為規劃中的做法，AI 功能尚未開放。</p></div>
+      <div class="tbl-wrap">
+        <table class="tbl compare">
+          <thead><tr><th></th><th>一般自助投廣</th><th>電商救星（規劃中）</th></tr></thead>
+          <tbody>{compare.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>適合誰</h2></div>
+      <div class="grid cols-4">{audience.map((a) => <div class="card"><p style="margin:0">{a}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="section-head"><h2>信任與認證</h2></div>
+      <div class="note"><p style="margin:0">目前未宣稱任何官方認證或夥伴資格；客戶 logo 需取得授權後才會放上。<Todo>{TODO.partner}</Todo><Todo>{TODO.clients}</Todo></p></div>
+      <div class="logo-wall" style="margin-top:1rem">
+        <div class="logo-slot">官方認證位置<br />{TODO.partner}</div>
+        <div class="logo-slot">官方認證位置<br />{TODO.partner}</div>
+        <div class="logo-slot">客戶 logo 位置<br />{TODO.clients}</div>
+        <div class="logo-slot">客戶 logo 位置<br />{TODO.clients}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>精選文章</h2><p class="lead">原創整理，站在店家自己投廣告的角度。</p></div>
+      <div class="grid cols-3">{posts.map((p) => <PostCard post={p} />)}</div>
+      <p style="margin-top:1.2rem"><a href={withBase('/blog')}>看所有文章 →</a></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container" style="max-width:760px">
+      <Faq items={faqs.slice(0, 4)} title="常見問題" />
+      <p><a href={withBase('/faq')}>看更多常見問題 →</a></p>
+    </div>
+  </section>
+
+  <CtaBox />
+</Base>

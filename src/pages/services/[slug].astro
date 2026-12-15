@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBox from '../../components/CtaBox.astro';
+import Faq from '../../components/Faq.astro';
+import Todo from '../../components/Todo.astro';
+import { addons } from '../../config/addons';
+import { faqJsonLd } from '../../config/seo';
+import { TODO } from '../../config/site';
+
+export function getStaticPaths() {
+  return addons.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+---
+<Base
+  title={a.name}
+  description={`${a.short} 方案洽詢；是否提供此服務尚待確認。`}
+  breadcrumbs={[{ name: '服務總覽', href: '/services' }, { name: a.name, href: `/services/${a.slug}` }]}
+  jsonLd={faqJsonLd(a.faqs)}
+>
+  <PageHero title={a.name} lead={a.short}>
+    <p><Todo>{TODO.service}</Todo> <span class="badge">方案洽詢</span></p>
+  </PageHero>
+
+  <section class="section"><div class="container">
+    <div class="note"><p style="margin:0">整頁內容為規劃草稿，尚未確認是否提供此服務，也沒有公開價格。<Todo>{TODO.service}</Todo></p></div>
+    <h2 style="margin-top:2rem">你可能遇到這些狀況</h2>
+    <div class="grid cols-3">{a.pain.map((x) => <div class="card"><p style="margin:0">{x}</p></div>)}</div>
+  </div></section>
+
+  <section class="section alt"><div class="container grid cols-2">
+    <div><h2>預計提供什麼</h2><ul>{a.deliverables.map((x) => <li>{x}</li>)}</ul></div>
+    <div><h2>適合誰</h2><ul>{a.audience.map((x) => <li>{x}</li>)}</ul></div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <h2>合作流程</h2>
+    <div class="grid cols-4">{a.process.map((s, i) => <div class="card"><div class="step-num">{i + 1}</div><p style="margin:0">{s}</p></div>)}</div>
+  </div></section>
+
+  <section class="section alt"><div class="container" style="max-width:760px"><Faq items={a.faqs} /></div></section>
+  <CtaBox title="想了解這項服務？" text="留下需求，我們會告訴你目前的規劃狀況。" />
+</Base>

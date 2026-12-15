@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBox from '../../components/CtaBox.astro';
+import Faq from '../../components/Faq.astro';
+import Todo from '../../components/Todo.astro';
+import { aiTools } from '../../config/ai-tools';
+import { platforms } from '../../config/platforms';
+import { addons } from '../../config/addons';
+import { faqJsonLd } from '../../config/seo';
+import { TODO } from '../../config/site';
+import { withBase } from '../../config/paths';
+
+const why = [
+  ['從產品出發', '不是丟你一個空白後台，而是從你的商品、毛利和預算開始想。'],
+  ['AI 一路陪到報表', '規劃、文案、報表解讀串在一起，不是只給單點建議。'],
+  ['白話說明', '數字翻成你聽得懂的話，並告訴你下一步。'],
+  ['你保有決定權', 'AI 提供建議，內容由你確認，投放由你掌控。'],
+];
+const steps = ['預約諮詢或加入候補', '說明產品、預算與目標', '取得規劃建議與素材方向', '自行投放，並用白話報表回顧調整'];
+const faqs = [
+  { q: '我該從哪個服務開始？', a: '不確定的話，先預約諮詢，說明你的產品與預算，我們會建議起點。' },
+  { q: '所有服務都已經開放了嗎？', a: 'AI 工具尚未開放；加值服務是否提供尚待確認。', todo: TODO.service },
+  { q: '會幫我開廣告帳號或開發票嗎？', a: '目前尚未確認，規劃中，請洽詢。', todo: TODO.accountInvoice },
+];
+---
+<Base
+  title="服務總覽"
+  description="電商救星服務總覽：AI 工具、平台廣告指南與加值服務，協助台灣中小電商自己投廣告也有方法。"
+  breadcrumbs={[{ name: '服務總覽', href: '/services' }]}
+  jsonLd={faqJsonLd(faqs)}
+>
+  <PageHero title="服務總覽" lead="從學習、規劃到看懂成效，依你的階段挑選需要的協助。" />
+
+  <section class="section"><div class="container">
+    <h2>服務地圖</h2>
+    <h3>AI 工具 <span class="badge soon">尚未開放</span></h3>
+    <div class="grid cols-4" style="margin-bottom:1.6rem">
+      {aiTools.map((t) => <a class="card link-card" href={withBase(`/ai-tools/${t.slug}`)}><h3>{t.name}</h3><p class="meta" style="margin:0">{t.short}</p></a>)}
+    </div>
+    <h3>平台廣告指南</h3>
+    <div class="grid cols-4" style="margin-bottom:1.6rem">
+      {platforms.map((p) => <a class="card link-card" href={withBase(`/platforms/${p.slug}`)}><h3>{p.name}</h3><p class="meta" style="margin:0">{p.short}</p></a>)}
+    </div>
+    <h3>加值服務 <Todo>{TODO.service}</Todo></h3>
+    <div class="grid cols-3">
+      {addons.map((a) => <a class="card link-card" href={withBase(`/services/${a.slug}`)}><h3>{a.name}</h3><p class="meta" style="margin:0">{a.short}</p></a>)}
+    </div>
+  </div></section>
+
+  <section class="section alt"><div class="container">
+    <h2>為什麼選電商救星</h2>
+    <div class="grid cols-2">{why.map(([t, d]) => <div class="card"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}</div>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <h2>合作流程</h2>
+    <div class="grid cols-4">{steps.map((s, i) => <div class="card"><div class="step-num">{i + 1}</div><p style="margin:0">{s}</p></div>)}</div>
+    <p class="meta" style="margin-top:1rem">流程為規劃草稿，尚未包含開戶、儲值與發票。<Todo>{TODO.accountInvoice}</Todo></p>
+  </div></section>
+
+  <section class="section alt"><div class="container" style="max-width:760px"><Faq items={faqs} /></div></section>
+  <CtaBox />
+</Base>

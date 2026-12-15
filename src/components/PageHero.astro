@@ -1,0 +1,14 @@
+---
+import { withBase } from '../config/paths';
+const { title, lead, image, position = 'center' } = Astro.props;
+const heroSrc = typeof image === 'string' ? withBase(image) : image;
+---
+<section class={`hero${image ? ' hero-photo' : ''}`}>
+  {heroSrc && <img class="hero-bg" src={heroSrc} alt="" width="1672" height="941" style={`object-position:${position}`} fetchpriority="high" />}
+  <div class="container">
+    <slot name="badge" />
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,23 @@
+請幫我建立「電商救星」官方網站的第一版。電商救星是給台灣中小電商和店家的自助投廣平台：店家填好產品和預算，AI 幫他規劃受眾、素材文案和廣告設定，並用白話報表說明成效。
+
+請先完整閱讀目前資料夾的「電商救星-官網規劃.md」，依照內容製作。網站就建在目前資料夾（/workspace/dianshang-jiuxing/site），不要建到別處。
+
+技術：使用 Astro（最新穩定版，靜態輸出 output: 'static'），文章用 Markdown + Astro Content Collections（含 schema：title, description, category, pubDate, updatedDate, author, cover, coverAlt, draft）。樣式用純 CSS（或 Astro 內建 scoped CSS），不要加不必要的相依套件。不要綁定任何部署平台（不要裝 Cloudflare/Vercel/Netlify adapter）。可用 @astrojs/sitemap。請用 npm 在目前資料夾初始化（package.json 自己寫或用 npm create astro 的非互動參數皆可）。
+
+第一版要完成：
+1. 頁面：首頁 /、功能介紹 /features、方案與價格 /pricing、知識文章列表 /blog（含分類篩選或分類標籤）、單篇文章頁 /blog/[slug]、常見問題 /faq、聯絡／諮詢 /contact、404 頁。
+2. 首頁文案使用規劃文件第 6 節的草稿。
+3. 知識文章：建立第 8 節列出的 10 篇文章（src/content/blog/*.md），標題照第 8 節。每篇內容原創撰寫（約 1200～2000 字、有小標、有目錄、結尾行動呼籲），不得複製或仿寫任何 adHub／小樹苗的文字、標題寫法、段落結構、圖片或案例。不確定或可能變動的平台規則（尺寸、政策、稅務等）要用明顯的「⚠️ 需要查證」標註，並在文末「參考來源」區預留官方來源連結位置（可放官方說明中心首頁網址並標註【待確認：補上確切官方文章連結】）。第 7 篇稅務內容要加註「上線前請會計師確認」。分類用第 8 節的 1～5 類（案例分享先不放文章）。封面圖請用自己產生的簡單 SVG 佔位圖（放在 public/ 或 src/assets），不要用外部圖片。
+4. 方案價格尚未決定，價格頁顯示「方案洽詢」，不要自己填任何價格數字。
+5. 不要承諾「幫你開廣告帳號」或「開發票」，這部分還沒確認；FAQ 中相關問題也只能回答「規劃中／洽詢」並標【待確認】。
+6. 手機版優先、RWD（包含手機版導覽選單）、基本 SEO：每頁 title、description、canonical、Open Graph、Twitter card、sitemap（@astrojs/sitemap）、robots.txt、文章頁 Article JSON-LD（含 datePublished、dateModified、author、image）。網域未知：在 astro.config 用 site: 'https://example-todo-domain.invalid' 這類明顯佔位，並在程式碼註解與 README 標註【待確認：網域】。
+7. 全站使用繁體中文（台灣用語），html lang="zh-Hant-TW"。
+8. 規劃文件中標示【待確認】的項目，用明顯的 TODO 標示，不要自行假設：價格、開戶與發票管道、網域、部署位置、主色與 logo（先用中性暫定色與文字 logo，畫面或程式註明【待確認】）、諮詢表單接收方式（表單先不送出到任何地方，action 留空並顯示【待確認：表單接收方式】）、LINE 官方帳號連結（按鈕顯示【待確認：LINE 連結】，href="#"）、首頁行動呼籲用「免費試用」或「預約諮詢」（兩個都放並標【待確認】）、GA4／Meta Pixel 追蹤碼（只在 layout 留註解佔位，不要放任何真實 ID）。請把這些集中在 src/config/site.ts（或類似）方便日後修改。畫面上的【待確認】請用明顯的黃色標籤樣式，容易一眼看到。
+9. 設計：親切、清楚、可信；不使用 adHub／小樹苗的視覺、配色、插圖或文字。
+10. 寫 README.md：本機開發與預覽指令、如何新增文章（frontmatter 範例）、專案結構、待確認清單、「尚未部署，部署前需 Jim 同意」說明。
+
+完成後請執行 npm install 與 npm run build，確定建置成功、dist 中 10 篇文章頁都有產生，修好所有錯誤。
+
+嚴格禁止：不要部署到任何地方、不要執行 wrangler／vercel／netlify 等部署指令、不要 git push、不要建立遠端 repo、不要購買或設定網域。不要啟動長時間執行的 dev server（會卡住），用 build 驗證即可。
+
+完成後請簡短告訴我：建立了哪些頁面、10 篇文章檔名、如何新增文章、哪些地方還在等確認。

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../config/paths';
+---
+<Base title="找不到頁面" description="找不到您要的頁面，請回首頁或瀏覽知識文章。">
+  <section class="section"><div class="container">
+    <h1>找不到這個頁面</h1>
+    <p class="lead">網址可能輸入錯誤，或頁面已搬移。</p>
+    <div class="btn-row"><a class="btn" href={withBase('/')}>回首頁</a><a class="btn ghost" href={withBase('/blog')}>看知識文章</a></div>
+  </div></section>
+</Base>

@@ -1,0 +1,190 @@
+---
+import '../styles/global.css';
+import '../styles/extra.css';
+import { site, nav, footerGroups, company, TODO } from '../config/site';
+import { breadcrumbJsonLd, type Crumb } from '../config/seo';
+import { withBase } from '../config/paths';
+import Todo from '../components/Todo.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonLd?: object | object[];
+  /** 不含首頁；Base 會自動補上「首頁」並輸出麵包屑與 BreadcrumbList JSON-LD */
+  breadcrumbs?: Crumb[];
+}
+const { title, description, image = '/og-default.jpg', type = 'website', jsonLd, breadcrumbs } = Astro.props;
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, Astro.site).href;
+const ogImage = new URL(withBase(image), Astro.site).href;
+const stripSlash = (p: string) => (p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p);
+const fullTitle = title === site.name ? `${site.name}｜${site.tagline}` : `${title}｜${site.name}`;
+const year = new Date().getFullYear();
+const crumbs: Crumb[] = breadcrumbs ? [{ name: '首頁', href: '/' }, ...breadcrumbs] : [];
+const ld = [...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []), ...(crumbs.length ? [breadcrumbJsonLd(crumbs, Astro.site!)] : [])];
+const isActive = (href: string) => {
+  const target = stripSlash(withBase(href));
+  const current = stripSlash(pathname);
+  const home = stripSlash(import.meta.env.BASE_URL);
+  if (target === home) return current === home;
+  return current === target || current.startsWith(`${target}/`);
+};
+const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(href));
+const companyRows: [string, string][] = [
+  ['公司名稱', company.name],
+  ['地址', company.address],
+  ['Email', company.email],
+  ['電話', company.phone],
+  ['統一編號', company.taxId],
+];
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+
+    {/*
+      【待確認：追蹤碼】GA4 / Meta Pixel 追蹤碼尚未提供。
+      請勿放入任何真實 ID，待 Jim 確認後再於此處加入：
+      - GA4：gtag.js 片段，Measurement ID = G-XXXXXXX（佔位）
+      - Meta Pixel：Pixel 基礎碼，Pixel ID = 0000000000（佔位）
+    */}
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href={withBase('/')} aria-label={`${site.name} 首頁`}>
+          <img class="logo-mark" src={withBase('/favicon.svg')} alt="" width="28" height="28" />
+          {site.logoText}<Todo>暫定</Todo>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" id="nav-toggle">選單</button>
+        <nav class="main-nav" id="main-nav" aria-label="主選單">
+          <ul>
+            {nav.map((n, i) => (
+              <li class:list={['nav-item', n.children && 'has-sub']}>
+                <div class="nav-row">
+                  <a href={withBase(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+                  {n.children && (
+                    <button type="button" class="sub-toggle" aria-expanded="false" aria-controls={`sub-${i}`} aria-label={`展開${n.label}子選單`}>▾</button>
+                  )}
+                </div>
+                {n.children && (
+                  <ul class="sub" id={`sub-${i}`}>
+                    {n.children.map((c) => (
+                      <li><a href={withBase(c.href)} aria-current={isExact(c.href) ? 'page' : undefined}>{c.label}</a></li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      {crumbs.length > 0 && (
+        <nav class="breadcrumb container" aria-label="麵包屑">
+          <ol>
+            {crumbs.map((c, i) => (
+              <li>{i < crumbs.length - 1 ? <a href={withBase(c.href)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>{site.name}</h3>
+          <p>{site.description}</p>
+          <p><Todo>{TODO.brand}</Todo><Todo>{TODO.domain}</Todo></p>
+        </div>
+        {footerGroups.map((g) => (
+          <div>
+            <h3>{g.title}</h3>
+            <ul>{g.links.map((l) => <li><a href={withBase(l.href)}>{l.label}</a></li>)}</ul>
+          </div>
+        ))}
+        <div>
+          <h3>公司資訊</h3>
+          <ul>
+            {companyRows.map(([k, v]) => <li>{k}：{v ? v : <Todo>{TODO.company}</Todo>}</li>)}
+            <li><a href={site.lineUrl}>LINE 官方帳號</a><Todo>{TODO.line}</Todo></li>
+            <li><a href={withBase('/contact')}>填寫諮詢表單</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container">
+        <p class="meta" style="color:#9fb0b5">
+          <a href={withBase('/privacy')}>隱私權政策</a> ・ <a href={withBase('/terms')}>服務條款</a>
+          <Todo>{TODO.legal}</Todo>
+        </p>
+        <p class="meta" style="color:#9fb0b5">© {year} {site.name}. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var t = document.getElementById('nav-toggle');
+        var n = document.getElementById('main-nav');
+        t.addEventListener('click', function () {
+          var open = n.classList.toggle('open');
+          t.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        var items = n.querySelectorAll('.has-sub');
+        function closeAll(except) {
+          items.forEach(function (li) {
+            if (li !== except) {
+              li.classList.remove('open');
+              li.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
+        items.forEach(function (li) {
+          var b = li.querySelector('.sub-toggle');
+          b.addEventListener('click', function () {
+            var open = li.classList.toggle('open');
+            b.setAttribute('aria-expanded', open ? 'true' : 'false');
+            closeAll(li);
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeAll(null);
+            n.classList.remove('open');
+            t.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.addEventListener('click', function (e) {
+          if (!n.contains(e.target) && !t.contains(e.target)) closeAll(null);
+        });
+      })();
+    </script>
+  </body>
+</html>

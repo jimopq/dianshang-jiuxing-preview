@@ -1,0 +1,11 @@
+---
+import CtaButtons from './CtaButtons.astro';
+const { title = '準備好開始了嗎？', text = '先把產品和預算告訴我們，一起把第一支廣告想清楚。' } = Astro.props;
+---
+<section class="section"><div class="container">
+  <div class="cta-box">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <CtaButtons />
+  </div>
+</div></section>

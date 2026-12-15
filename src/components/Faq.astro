@@ -1,0 +1,13 @@
+---
+import Todo from './Todo.astro';
+const { items, title = '常見問題' } = Astro.props;
+---
+<div class="faq">
+  {title && <h2>{title}</h2>}
+  {items.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}{f.todo && <Todo>{f.todo}</Todo>}</p>
+    </details>
+  ))}
+</div>

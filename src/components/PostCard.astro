@@ -1,0 +1,15 @@
+---
+import { categorySlug } from '../config/site';
+import { withBase } from '../config/paths';
+const { post } = Astro.props;
+const d = post.data;
+const fmt = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long' });
+---
+<article class="card post-card" data-category={categorySlug[d.category]}>
+  <a href={withBase(`/blog/${post.id}`)} tabindex="-1" aria-hidden="true"><img src={withBase(d.cover)} alt={d.coverAlt} width="1200" height="675" loading="lazy" /></a>
+  <div class="body">
+    <p class="meta"><span class="tag">{d.category}</span> · <time datetime={d.pubDate.toISOString()}>{fmt.format(d.pubDate)}</time></p>
+    <h3><a href={withBase(`/blog/${post.id}`)}>{d.title}</a></h3>
+    <p class="meta">{d.description}</p>
+  </div>
+</article>
