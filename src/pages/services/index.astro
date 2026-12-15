@@ -8,55 +8,56 @@ import { aiTools } from '../../config/ai-tools';
 import { platforms } from '../../config/platforms';
 import { addons } from '../../config/addons';
 import { faqJsonLd } from '../../config/seo';
-import { TODO } from '../../config/site';
+import { TODO, facts } from '../../config/site';
 import { withBase } from '../../config/paths';
 
 const why = [
-  ['從產品出發', '不是丟你一個空白後台，而是從你的商品、毛利和預算開始想。'],
-  ['AI 一路陪到報表', '規劃、文案、報表解讀串在一起，不是只給單點建議。'],
-  ['白話說明', '數字翻成你聽得懂的話，並告訴你下一步。'],
-  ['你保有決定權', 'AI 提供建議，內容由你確認，投放由你掌控。'],
+  ['專業團隊', `${facts.years}。規劃、投放、優化都由團隊負責。`],
+  ['數據與演算法', '結合第一方與第三方數據，並用 AI 演算法協助判斷。'],
+  ['雲端即時報表', '客戶看成效，不用自己讀一整個廣告後台。'],
+  ['大型客戶與代理商', `${facts.clients}。也歡迎廣告代理商合作。`],
 ];
-const steps = ['預約諮詢或加入候補', '說明產品、預算與目標', '取得規劃建議與素材方向', '自行投放，並用白話報表回顧調整'];
+const steps = ['預約代操諮詢', '說明產品、預算與目標', '團隊規劃並開始投放', '用雲端即時報表回報成效'];
 const faqs = [
-  { q: '我該從哪個服務開始？', a: '不確定的話，先預約諮詢，說明你的產品與預算，我們會建議起點。' },
-  { q: '所有服務都已經開放了嗎？', a: 'AI 工具尚未開放；加值服務是否提供尚待確認。', todo: TODO.service },
-  { q: '會幫我開廣告帳號或開發票嗎？', a: '目前尚未確認，規劃中，請洽詢。', todo: TODO.accountInvoice },
+  { q: '我該從哪裡開始？', a: '先預約代操諮詢，說明產品、預算與目標。我們會說明目前的合作方式。' },
+  { q: '有沒有讓我自己操作的方案？', a: '沒有。電商救星的服務是團隊代操，不是自助投廣平台。' },
+  { q: '會幫我開廣告帳號或開發票嗎？', a: '不代客開立廣告帳號。發票尚未決定，目前不承諾開立。', todo: TODO.invoice },
 ];
 ---
 <Base
-  title="服務總覽"
-  description="電商救星服務總覽：AI 工具、平台廣告指南與加值服務，協助台灣中小電商自己投廣告也有方法。"
+  title="代操服務"
+  description="電商救星的代操服務：團隊負責規劃、投放與優化，並以雲端即時報表呈現成效。操作經驗 10 年以上。"
   breadcrumbs={[{ name: '服務總覽', href: '/services' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="服務總覽" lead="從學習、規劃到看懂成效，依你的階段挑選需要的協助。" />
+  <PageHero title="代操服務" lead={`${facts.years}。由團隊規劃、投放、優化，客戶用雲端即時報表看成效。`} />
 
   <section class="section"><div class="container">
-    <h2>服務地圖</h2>
-    <h3>AI 工具 <span class="badge soon">尚未開放</span></h3>
+    <h2>服務內容</h2>
+    <div class="grid cols-3" style="margin-bottom:1.6rem">
+      {addons.map((a) => <a class="card link-card" href={withBase(`/services/${a.slug}`)}><h3>{a.name}</h3><p class="meta" style="margin:0">{a.short}</p></a>)}
+    </div>
+    <h3>團隊使用的能力</h3>
+    <p>下面這些是代操團隊的工作方式，或客戶查看成效的報表，不是開放給客戶自己使用的工具。</p>
     <div class="grid cols-4" style="margin-bottom:1.6rem">
       {aiTools.map((t) => <a class="card link-card" href={withBase(`/ai-tools/${t.slug}`)}><h3>{t.name}</h3><p class="meta" style="margin:0">{t.short}</p></a>)}
     </div>
     <h3>平台廣告指南</h3>
-    <div class="grid cols-4" style="margin-bottom:1.6rem">
+    <div class="grid cols-4">
       {platforms.map((p) => <a class="card link-card" href={withBase(`/platforms/${p.slug}`)}><h3>{p.name}</h3><p class="meta" style="margin:0">{p.short}</p></a>)}
-    </div>
-    <h3>加值服務 <Todo>{TODO.service}</Todo></h3>
-    <div class="grid cols-3">
-      {addons.map((a) => <a class="card link-card" href={withBase(`/services/${a.slug}`)}><h3>{a.name}</h3><p class="meta" style="margin:0">{a.short}</p></a>)}
     </div>
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>為什麼選電商救星</h2>
+    <h2>為什麼交給電商救星</h2>
     <div class="grid cols-2">{why.map(([t, d]) => <div class="card"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}</div>
   </div></section>
 
   <section class="section"><div class="container">
     <h2>合作流程</h2>
     <div class="grid cols-4">{steps.map((s, i) => <div class="card"><div class="step-num">{i + 1}</div><p style="margin:0">{s}</p></div>)}</div>
-    <p class="meta" style="margin-top:1rem">流程為規劃草稿，尚未包含開戶、儲值與發票。<Todo>{TODO.accountInvoice}</Todo></p>
+    <p class="meta" style="margin-top:1rem">不包含代客開帳號。發票與廣告費支付方式尚未決定。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p>
+    <p><a class="more-link" href={withBase('/agency')}>廣告代理商請看合作說明 →</a></p>
   </div></section>
 
   <section class="section alt"><div class="container" style="max-width:760px"><Faq items={faqs} /></div></section>

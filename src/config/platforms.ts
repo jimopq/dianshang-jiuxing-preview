@@ -17,9 +17,9 @@ export type Platform = {
 };
 
 const noAccount: Faq = {
-  q: '電商救星會幫我開這個平台的帳號、儲值或開發票嗎？',
-  a: '目前尚未確認，規劃中，請洽詢。官網不承諾代開帳號、儲值或開立發票。',
-  todo: TODO.accountInvoice,
+  q: '電商救星會幫我開這個平台的廣告帳號嗎？',
+  a: '不會。電商救星不提供代客開帳號，也不代開廣告帳號。發票尚未決定，目前不承諾開立。廣告費支付方式也尚未決定，不承諾代收或儲值。',
+  todo: [TODO.invoice, TODO.adSpend],
 };
 const verify = '⚠️ 需要查證：';
 
@@ -35,7 +35,7 @@ export const platforms: Platform[] = [
       { name: '輪播與商品型廣告', desc: '一則廣告展示多項商品，適合商品數量多的店家。' + verify + '商品目錄的串接方式。' },
       { name: '再行銷', desc: '對看過網站、加入購物車但沒買的人再次出現。' + verify + '資料追蹤的設定與隱私規範。' },
     ],
-    aiHelp: ['AI 投放規劃：建議受眾方向與預算分配', '素材文案產生器：多版本標題與內文', '白話報表：解讀成效、提出下一步'],
+    aiHelp: ['團隊用 AI 演算法整理受眾方向與預算分配，再由人員投放', '素材與文案由團隊準備並用於測試', '客戶用雲端即時報表看成效，調整由團隊執行'],
     checklist: ['確認目標只有一個', '粉絲專頁、廣告帳號與付款方式就緒', '網站追蹤已安裝並測試', '準備 2～3 組素材與文案', '決定測試預算與天數'],
     posts: ['first-facebook-ad-checklist', 'fb-ig-creative-sizes', 'meta-business-assets-permissions', 'ad-report-6-metrics'],
     faqs: [
@@ -59,7 +59,7 @@ export const platforms: Platform[] = [
       { name: '多媒體廣告', desc: '在合作網站與應用程式上以圖像呈現，常用於擴大觸及與再行銷。' + verify + '最新版位與限制。' },
       { name: 'Performance Max（PMax）', desc: '由系統跨多個版位自動搭配素材與投放，需要提供素材與目標。' + verify + '功能與可控程度經常更新。' },
     ],
-    aiHelp: ['AI 投放規劃：評估是否適合先投搜尋、預算怎麼抓', '素材文案產生器：搜尋廣告標題與說明的多版本', '白話報表：解讀點擊、成本與轉換'],
+    aiHelp: ['團隊評估是否先投搜尋、預算如何分配，並代為投放', '搜尋廣告標題與說明由團隊準備多個版本', '點擊、成本與轉換整理進雲端即時報表'],
     checklist: ['列出客人會搜尋的 10 個字', '確認網站手機版順暢並可追蹤購買', '決定每日預算與目標成本', '準備否定關鍵字清單', '若用購物廣告，確認商品資料完整'],
     posts: ['google-search-ads-for-ecommerce', 'ad-budget-planning', 'ad-report-6-metrics', 'ad-performance-5-checks'],
     faqs: [
@@ -80,7 +80,7 @@ export const platforms: Platform[] = [
       { name: '資訊流影片廣告', desc: '混在使用者滑動的影片之間，素材需貼近原生內容。' + verify + '版位與規格。' },
       { name: '商品與購物相關廣告', desc: '結合商品展示的形式，可用地區與條件各異。' + verify + '台灣是否可用及資格。' },
     ],
-    aiHelp: ['AI 投放規劃：影片素材方向與測試規劃', '素材文案產生器：影片腳本開頭與字幕文案', '白話報表：判斷哪支影片值得加碼'],
+    aiHelp: ['團隊規劃影片素材方向與測試方式，並代為投放', '影片開頭與字幕文案由團隊準備', '哪支影片值得加碼，由團隊依報表判斷'],
     checklist: ['確認商品適合影片展示', '準備 3～5 支直式影片與字幕', '落地頁與追蹤已測試', '確認音樂與素材的授權', '決定小額測試預算'],
     posts: ['tiktok-ads-preparation', 'ad-performance-5-checks', 'ad-report-6-metrics'],
     faqs: [
@@ -101,7 +101,7 @@ export const platforms: Platform[] = [
       { name: '好友招募型廣告', desc: '以廣告吸引人加入官方帳號，累積可聯繫的客人。' + verify + '產品名稱與投放方式。' },
       { name: '平台內版位廣告', desc: '出現在 LINE 相關版位，帶人到網站或活動頁。' + verify + '可用版位與最新規格。' },
     ],
-    aiHelp: ['AI 投放規劃：建議受眾與活動檔期', '素材文案產生器：訊息與廣告文案多版本', '白話報表：解讀好友成長與點擊成效'],
+    aiHelp: ['團隊依檔期規劃受眾與投放', '訊息與廣告文案由團隊準備', '好友成長與點擊整理進雲端即時報表'],
     checklist: ['確認已有官方帳號並了解其運作方式', '決定要增加好友還是帶流量', '準備活動與優惠內容', '設計好友加入後的第一則訊息', '決定預算與觀察期'],
     posts: ['ad-budget-planning', 'ad-report-6-metrics', 'ad-performance-5-checks'],
     faqs: [

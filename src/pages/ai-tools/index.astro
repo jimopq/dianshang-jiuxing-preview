@@ -1,41 +1,39 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import StageNote from '../../components/StageNote.astro';
 import CtaBox from '../../components/CtaBox.astro';
 import Faq from '../../components/Faq.astro';
 import { aiTools } from '../../config/ai-tools';
 import { faqJsonLd } from '../../config/seo';
+import { TODO } from '../../config/site';
 import { withBase } from '../../config/paths';
 
 const faqs = [
-  { q: 'AI 工具什麼時候開放？', a: '屬於第二階段，開放時程尚未確定。可以先加入候補名單。' },
-  { q: '需要付費嗎？', a: '方案洽詢，目前沒有公開價格。', todo: '【待確認：方案與價格】' },
-  { q: 'AI 會取代我做決定嗎？', a: '不會。AI 提供建議，最後的決定與內容確認都由你負責。' },
+  { q: '這些是給客戶自己用的 AI 工具嗎？', a: '不是。投放規劃、文案與預算監控由代操團隊使用。雲端即時報表是給客戶看成效的，不是讓客戶自己改廣告。' },
+  { q: '現在可以登入試用嗎？', a: '不行。本站沒有自助工具，也沒有候補名單。客戶查看報表的入口尚未公布。', todo: TODO.portal },
+  { q: '需要另外付費嗎？', a: '方案洽詢，目前沒有公開價格。', todo: TODO.price },
 ];
 ---
 <Base
-  title="AI 工具"
-  description="電商救星的 AI 工具規劃：投放規劃、素材文案產生器、白話報表與餘額提醒。目前尚未開放，歡迎加入候補名單。"
-  breadcrumbs={[{ name: 'AI 工具', href: '/ai-tools' }]}
+  title="代操能力"
+  description="電商救星代操團隊使用的能力：AI 投放規劃、素材文案、投放監控，以及給客戶看的雲端即時報表。"
+  breadcrumbs={[{ name: '代操能力', href: '/ai-tools' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="AI 工具" lead="從產品到投放建議，再到看懂報表，讓 AI 幫你把每一步想清楚。">
-    <span slot="badge" class="badge soon">即將推出／尚未開放</span>
-  </PageHero>
+  <PageHero title="代操能力" lead="這些是團隊用來規劃、製作與監控的能力，加上客戶查看成效的報表。不是自助投廣工具。" />
   <section class="section"><div class="container">
-    <StageNote />
-    <div class="grid cols-2" style="margin-top:1.4rem">
+    <div class="grid cols-2">
       {aiTools.map((t) => (
         <a class="card link-card" href={withBase(`/ai-tools/${t.slug}`)}>
-          <h3>{t.name} <span class="badge soon">尚未開放</span></h3>
+          <h3>{t.name}</h3>
           <p style="margin:0">{t.short}</p>
         </a>
       ))}
     </div>
+    <p><a class="more-link" href={withBase('/app')}>客戶如何查看成效 →</a></p>
   </div></section>
   <section class="section alt"><div class="container" style="max-width:760px">
     <Faq items={faqs} />
   </div></section>
-  <CtaBox title="想第一時間知道開放消息？" text="留下聯絡方式，加入候補名單。" />
+  <CtaBox title="想了解團隊怎麼做？" text="預約代操諮詢。這裡不能註冊，也不能試用工具。" />
 </Base>

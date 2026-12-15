@@ -1,15 +1,7 @@
 ---
-import { site, TODO } from '../config/site';
+import { site } from '../config/site';
 import { withBase } from '../config/paths';
-import Todo from './Todo.astro';
 ---
 <div class="btn-row">
-  <div class="cta-item">
-    <a class="btn" href={withBase(site.ctaTrial.href)}>{site.ctaTrial.label}</a>
-    <Todo>{TODO.cta}</Todo>
-  </div>
-  <div class="cta-item">
-    <a class="btn ghost" href={withBase(site.ctaConsult.href)}>{site.ctaConsult.label}</a>
-    <Todo>{TODO.cta}</Todo>
-  </div>
+  <a class="btn" href={withBase(site.ctaConsult.href)}>{site.ctaConsult.label}</a>
 </div>

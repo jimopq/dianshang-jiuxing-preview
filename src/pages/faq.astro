@@ -8,13 +8,13 @@ import { withBase } from '../config/paths';
 ---
 <Base
   title="常見問題"
-  description="電商救星常見問題：自助投廣、費用、帳號與發票相關說明。尚未確認的項目會明確標示。"
+  description="電商救星常見問題：代操服務、大型客戶、代理商合作、費用與發票。不提供代客開帳號。尚未確認的項目會標示。"
   breadcrumbs={[{ name: '常見問題', href: '/faq' }]}
   jsonLd={faqJsonLd(faqs)}
 >
   <PageHero title="常見問題" />
   <section class="section"><div class="container" style="max-width:760px">
     <Faq items={faqs} title="" />
-    <p style="margin-top:1.5rem">還有其他問題？<a href={withBase('/contact')}>來信或預約諮詢</a>。</p>
+    <p style="margin-top:1.5rem">還有其他問題？<a href={withBase('/contact')}>預約代操諮詢</a>。</p>
   </div></section>
 </Base>

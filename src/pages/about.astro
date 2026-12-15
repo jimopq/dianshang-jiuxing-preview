@@ -3,35 +3,55 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
 import Todo from '../components/Todo.astro';
-import { TODO } from '../config/site';
+import { TODO, facts } from '../config/site';
+import { withBase } from '../config/paths';
 ---
 <Base
   title="關於電商救星"
-  description="電商救星的品牌理念：讓台灣中小電商和店家自己投廣告，也可以投得有方法。"
+  description="電商救星是廣告代操服務。操作經驗 10 年以上，客戶以大型客戶為主，也歡迎廣告代理商合作。"
   breadcrumbs={[{ name: '關於', href: '/about' }]}
 >
-  <PageHero title="關於電商救星" lead="讓不會投廣告的店家，也敢自己開始。" />
+  <PageHero title="關於電商救星" lead={`${facts.years}。廣告由專業團隊代操，${facts.clients}。`} />
 
   <section class="section"><div class="container grid cols-2">
     <div>
-      <h2>品牌理念</h2>
-      <p>廣告後台越做越強大，卻也越來越難上手。我們相信店家最了解自己的商品，缺的只是一套清楚的方法，和一位看得懂數字的夥伴。</p>
-      <p>所以電商救星要做的，是把規劃、素材與報表解讀變得簡單，讓你保有決定權。</p>
+      <h2>我們做什麼</h2>
+      <p>電商救星替客戶操作廣告。團隊負責規劃、投放與優化，客戶透過專業雲端即時報表看成效。</p>
+      <p>判斷時會用到第一方與第三方數據，以及 AI 演算法。演算法是團隊的工具，不是讓客戶自己產出建議再投放的產品。</p>
     </div>
     <div>
-      <h2>為什麼做電商救星</h2>
-      <p>小預算的店家常常卡在兩個地方：不知道怎麼開始，以及花了錢卻看不懂結果。我們想用 AI 與白話說明，降低這兩道門檻。</p>
+      <h2>為什麼是代操</h2>
+      <p>大型客戶需要的是能負責結果過程的團隊：有人規劃、有人投放、有人盯著調整，並且用報表說清楚。</p>
+      <p>{facts.years}。我們不把「自己投廣告」當成產品，也不提供代客開帳號。</p>
     </div>
+  </div></section>
+
+  <section class="section alt" id="clients"><div class="container">
+    <h2>客戶</h2>
+    <div class="note"><p style="margin:0">{facts.clients}。客戶名稱、logo、產業名單、案例與客戶數量，都要取得授權後才公開。此頁不放未確認的名單。<Todo>{TODO.clients}</Todo></p></div>
+  </div></section>
+
+  <section class="section" id="agency"><div class="container">
+    <h2>代理商合作</h2>
+    <p>也歡迎廣告代理商合作。若你已經有客戶，希望由電商救星的團隊負責投放與優化，可以預約諮詢。</p>
+    <p>合作條件、分潤與價格尚未公布，網站上不寫這些數字。<Todo>{TODO.price}</Todo></p>
+    <p><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
   </div></section>
 
   <section class="section alt"><div class="container">
     <h2>團隊 <Todo>{TODO.team}</Todo></h2>
+    <p>{facts.years}。個別成員的姓名、職稱與照片尚未公開。</p>
     <div class="grid cols-3">
       {[1, 2, 3].map(() => <div class="card"><div class="logo-slot">成員照片與介紹<br />{TODO.team}</div></div>)}
     </div>
   </div></section>
 
   <section class="section"><div class="container">
+    <h2>品牌名稱</h2>
+    <p>品牌名稱維持「電商救星」。是否改名，以及服務是否擴及電商以外的產業，尚未決定。<Todo>{TODO.industry}</Todo></p>
+  </div></section>
+
+  <section class="section alt"><div class="container">
     <h2>合作夥伴認證 <Todo>{TODO.partner}</Todo></h2>
     <div class="note"><p style="margin:0">電商救星目前<strong>未宣稱</strong>任何平台的官方認證或夥伴資格。此區塊保留給確認後的資訊。<Todo>{TODO.partner}</Todo></p></div>
     <div class="logo-wall" style="margin-top:1rem">
@@ -39,9 +59,9 @@ import { TODO } from '../config/site';
     </div>
   </div></section>
 
-  <section class="section alt"><div class="container">
+  <section class="section"><div class="container">
     <h2>客戶案例</h2>
-    <div class="card"><p style="margin:0">尚無公開案例，將只放真實案例。<Todo>{TODO.clients}</Todo></p></div>
+    <div class="card"><p style="margin:0">尚無公開案例。只會放取得授權的真實案例，不放示意客戶。<Todo>{TODO.clients}</Todo></p></div>
   </div></section>
 
   <CtaBox />

@@ -2,9 +2,8 @@
 // 宣傳 banner：圖檔內含品牌名、主標、賣點與按鈕外觀（中文字由本機字型排版，非 AI 產圖）。
 // 圖片整張連到 href；【待確認】標籤維持在圖下方的 HTML。
 import Todo from './Todo.astro';
-import { TODO } from '../config/site';
 import { withBase } from '../config/paths';
-const { name, alt, href = '/contact', eager = false, todo = TODO.cta, size } = Astro.props;
+const { name, alt, href = '/contact', eager = false, todo = '', size } = Astro.props;
 const dims = size ?? { hero: [1920, 720, 780, 980], mid: [1920, 500, 780, 860], blog: [1920, 440, 780, 780] }[name];
 ---
 <div class={`promo promo-${name}`}>

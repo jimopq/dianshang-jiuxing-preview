@@ -4,16 +4,18 @@ import PageHero from '../components/PageHero.astro';
 import Todo from '../components/Todo.astro';
 import { TODO } from '../config/site';
 ---
-<Base title="服務條款（草稿）" description="電商救星服務條款佔位草稿，內容待法務確認。" breadcrumbs={[{ name: '服務條款', href: '/terms' }]}>
+<Base title="服務條款（草稿）" description="電商救星服務條款佔位草稿。服務為廣告代操，不提供代客開帳號。內容待法務確認。" breadcrumbs={[{ name: '服務條款', href: '/terms' }]}>
   <PageHero title="服務條款"><p><Todo>{TODO.legal}</Todo></p></PageHero>
   <section class="section"><div class="container article prose">
     <div class="note"><p style="margin:0">本頁為佔位草稿，尚未經法務審閱，不具正式效力。<Todo>{TODO.legal}</Todo></p></div>
+    <h2>服務性質</h2>
+    <p>電商救星提供的是廣告代操：由團隊規劃、投放與優化。網站不是讓客戶自己操作的自助投廣平台，也不提供可自行試用的 AI 投放工具。</p>
     <h2>網站內容</h2>
-    <p>本站文章為一般性資訊，不構成法律、稅務或投資建議。平台規則以官方公告為準。</p>
-    <h2>AI 工具</h2>
-    <p>AI 工具尚未開放。開放後產出內容僅為建議，使用者應自行確認。</p>
-    <h2>服務範圍</h2>
-    <p>服務內容、費用、開戶與發票相關事項尚待確認。<Todo>{TODO.accountInvoice}</Todo><Todo>{TODO.price}</Todo></p>
+    <p>本站文章為一般性廣告知識，不構成法律、稅務或投資建議，也不表示讀者應自行完成投放。平台規則以官方公告為準。</p>
+    <h2>不提供的項目</h2>
+    <p>電商救星不提供代客開帳號，也不代開廣告帳號。發票尚未決定，目前不承諾開立。廣告費支付方式尚未決定，不承諾代收或儲值。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p>
+    <h2>費用與合作</h2>
+    <p>方案、價格與代理商合作條件尚待確認，網站上的說明不構成報價。<Todo>{TODO.price}</Todo></p>
     <h2>其他條款</h2>
     <p>付款、退款、責任限制與準據法等條款待法務確認。<Todo>{TODO.legal}</Todo></p>
   </div></section>

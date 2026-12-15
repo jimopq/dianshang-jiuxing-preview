@@ -2,32 +2,34 @@
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import Todo from '../components/Todo.astro';
-import { TODO } from '../config/site';
+import { TODO, facts } from '../config/site';
+import { withBase } from '../config/paths';
 
 const items = [
-  ['AI 投放規劃', '輸入產品、售價、預算與目標（曝光、流量、名單、購買），AI 會產出建議的投放平台、受眾、預算分配、素材方向和 3 組文案。'],
-  ['素材文案產生器', '依你的產品產出廣告標題和內文，提供多個版本，方便你拿去測試。'],
-  ['白話報表', '上傳或串接廣告數據後，用一般人看得懂的話說明花費、成效，並提出下一步建議。'],
-  ['餘額提醒', '廣告帳號餘額低於你設定的值時提醒你，避免廣告突然停掉。'],
+  ['操作經驗與專業團隊', `${facts.years}。廣告由電商救星的團隊規劃、投放與優化。${facts.clients}。成員名單尚未公開。`],
+  ['第一方與第三方數據', '團隊結合廣告帳號的第一方數據與第三方數據，用來判斷受眾和調整方向。網站不宣稱特定資料量或資料供應商。'],
+  ['AI 演算法', '規劃與優化時使用 AI 演算法。結果由團隊判斷後執行，客戶不用自己操作產生器或後台。'],
+  ['專業雲端即時報表', '代操期間讓客戶查看成效。這是報表，不是讓客戶自己改廣告的工具。查看入口尚未公布。'],
 ];
 ---
-<Base title="功能介紹" description="電商救星的功能：AI 投放規劃、素材文案、白話報表與餘額提醒，讓台灣中小店家自己投廣告也有方法。" breadcrumbs={[{ name: '功能介紹', href: '/features' }]}>
+<Base title="代操的四個重點" description="電商救星代操的四個重點：操作經驗與專業團隊、第一方與第三方數據、AI 演算法、專業雲端即時報表。" breadcrumbs={[{ name: '四個重點', href: '/features' }]}>
   <section class="hero"><div class="container">
-    <h1>功能介紹</h1>
-    <p class="lead">從產品與預算出發，一路到看懂成效。</p>
+    <h1>代操的四個重點</h1>
+    <p class="lead">{facts.years}。團隊負責廣告，客戶看雲端即時報表。</p>
   </div></section>
   <section class="section"><div class="container">
     <div class="grid cols-2">
-      {items.map(([t, d]) => <div class="card"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
+      {items.map(([t, d]) => <div class="card pillar"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
     </div>
     <div class="note" style="margin-top:1.5rem">
-      <p style="margin:0">功能開放時程：以上為規劃中的功能範圍，實際上線項目與時間以正式公告為準。AI 產出皆為建議，投放前請店家自行確認內容。</p>
+      <p style="margin:0">電商救星不提供代客開帳號。發票尚未決定，不承諾開立。廣告費支付方式尚未決定，不承諾代收或儲值。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p>
     </div>
     <div class="note" style="margin-top:1rem">
-      <p style="margin:0">目前不提供廣告帳號開設與發票服務的承諾，相關管道仍在規劃中。<Todo>{TODO.accountInvoice}</Todo></p>
+      <p style="margin:0">客戶查看報表的入口尚未公布，本站沒有登入。<Todo>{TODO.portal}</Todo> 團隊成員資料尚未公開。<Todo>{TODO.team}</Todo></p>
     </div>
+    <p><a class="more-link" href={withBase('/services')}>看代操服務 →</a></p>
   </div></section>
   <section class="section alt"><div class="container">
-    <div class="cta-box"><h2>想先聊聊你的產品？</h2><CtaButtons /></div>
+    <div class="cta-box"><h2>預約代操諮詢</h2><p>說明產品、預算與目標。代理商合作也請由此聯絡。</p><CtaButtons /></div>
   </div></section>
 </Base>

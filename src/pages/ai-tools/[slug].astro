@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import StageNote from '../../components/StageNote.astro';
 import CtaBox from '../../components/CtaBox.astro';
 import Faq from '../../components/Faq.astro';
 import { aiTools } from '../../config/ai-tools';
@@ -12,32 +11,31 @@ export function getStaticPaths() {
   return aiTools.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
 }
 const { tool } = Astro.props;
+const isReport = tool.slug === 'reports';
 ---
 <Base
-  title={`${tool.name}（即將推出）`}
-  description={`${tool.short} 此工具屬於第二階段，尚未開放。`}
-  breadcrumbs={[{ name: 'AI 工具', href: '/ai-tools' }, { name: tool.name, href: `/ai-tools/${tool.slug}` }]}
+  title={tool.name}
+  description={tool.short}
+  breadcrumbs={[{ name: '代操能力', href: '/ai-tools' }, { name: tool.name, href: `/ai-tools/${tool.slug}` }]}
   jsonLd={faqJsonLd(tool.faqs)}
 >
-  <PageHero title={tool.name} lead={tool.short}>
-    <span slot="badge" class="badge soon">即將推出／尚未開放</span>
-  </PageHero>
+  <PageHero title={tool.name} lead={tool.short} />
 
   <section class="section"><div class="container">
-    <StageNote />
-    <h2 style="margin-top:2rem">你可能遇到這些狀況</h2>
+    <div class="note"><p style="margin:0">{isReport ? '以下說明客戶在代操期間如何看成效。範例數字是虛構的，本站沒有登入。' : '以下說明代操團隊怎麼工作。這不是開放給客戶自己操作的工具，畫面上的例子都是示意。'}</p></div>
+    <h2 style="margin-top:2rem">常見的狀況</h2>
     <div class="grid cols-3">{tool.pain.map((p) => <div class="card"><p style="margin:0">{p}</p></div>)}</div>
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>怎麼運作</h2>
+    <h2>{isReport ? '客戶怎麼看' : '團隊怎麼做'}</h2>
     <div class="grid cols-3">
       {tool.steps.map((s, i) => <div class="card"><div class="step-num">{i + 1}</div><p style="margin:0">{s}</p></div>)}
     </div>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">
-    <h2>會產出什麼</h2>
+    <h2>說明示意</h2>
     <div class="sample">
       <span class="sample-label">示意畫面</span>
       <h3>{tool.sample.title}</h3>
@@ -45,18 +43,19 @@ const { tool } = Astro.props;
         {tool.sample.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
     </div>
-    <p class="meta">以上為虛構的示意內容，用來說明未來可能的產出形式，不是真實功能或真實數據。</p>
+    <p class="meta">以上為虛構的示意內容，用來說明形式，不是真實客戶、真實功能或真實數據。</p>
+    {isReport && <p><a class="more-link" href={withBase('/app')}>客戶成效查看的說明 →</a></p>}
   </div></section>
 
   <section class="section alt"><div class="container">
     <h2>適合誰</h2>
     <ul>{tool.audience.map((a) => <li>{a}</li>)}</ul>
-    <p><a class="more-link" href={withBase('/ai-tools')}>← 看其他 AI 工具</a></p>
+    <p><a class="more-link" href={withBase('/ai-tools')}>← 看其他代操能力</a></p>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">
     <Faq items={tool.faqs} />
   </div></section>
 
-  <CtaBox title="加入候補名單" text="工具開放時，我們會通知你。" />
+  <CtaBox title="預約代操諮詢" text="想讓團隊來做，請說明產品、預算與目標。" />
 </Base>
