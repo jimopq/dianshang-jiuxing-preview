@@ -76,7 +76,7 @@ const jsonLd = {
       </nav>
       <h2>相關文章</h2>
       <ul>{related.map((r) => <li><a href={withBase(`/blog/${r.id}`)}>{r.data.title}</a></li>)}</ul>
-      <p><a href={withBase('/blog')}>← 回到知識文章</a></p>
+      <p><a class="more-link" href={withBase('/blog')}>← 回到知識文章</a></p>
     </div>
   </article>
 </Base>

@@ -56,7 +56,15 @@ const audience = ['第一次自己投廣告的店家', '預算有限、找不到
     </div>
   </section>
 
-  <PromoBanner name="mid" alt="準備好開始了嗎？先把產品和預算告訴我們，一起把第一支廣告想清楚。免費試用 AI 投放規劃、預約諮詢。" />
+  <section class="section promo-soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>準備好開始了嗎？</h2>
+        <p>先把產品和預算告訴我們，一起把第一支廣告想清楚。</p>
+        <p class="promo-soft-action"><a class="more-link" href={withBase(site.ctaConsult.href)}>預約諮詢 →</a><Todo>{TODO.cta}</Todo></p>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
@@ -112,14 +120,14 @@ const audience = ['第一次自己投廣告的店家', '預算有限、找不到
     <div class="container">
       <div class="section-head"><h2>精選文章</h2><p class="lead">原創整理，站在店家自己投廣告的角度。</p></div>
       <div class="grid cols-3">{posts.map((p) => <PostCard post={p} />)}</div>
-      <p style="margin-top:1.2rem"><a href={withBase('/blog')}>看所有文章 →</a></p>
+      <p style="margin-top:1.2rem"><a class="more-link" href={withBase('/blog')}>看所有文章 →</a></p>
     </div>
   </section>
 
   <section class="section alt">
     <div class="container" style="max-width:760px">
       <Faq items={faqs.slice(0, 4)} title="常見問題" />
-      <p><a href={withBase('/faq')}>看更多常見問題 →</a></p>
+      <p><a class="more-link" href={withBase('/faq')}>看更多常見問題 →</a></p>
     </div>
   </section>
 

@@ -22,6 +22,6 @@ const fmt = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long' });
     <p class="meta">{n.data.dateTbd ? <Todo>{TODO.newsDate}</Todo> : fmt.format(n.data.pubDate)}</p>
     <h1>{n.data.title}</h1>
     <div class="prose"><Content /></div>
-    <p><a href={withBase('/news')}>← 回到最新消息</a></p>
+    <p><a class="more-link" href={withBase('/news')}>← 回到最新消息</a></p>
   </div></article>
 </Base>

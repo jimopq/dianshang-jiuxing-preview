@@ -42,7 +42,7 @@ const posts = p.posts.map((id) => all.find((x) => x.id === id)).filter(Boolean);
     <div>
       <h2>電商救星 AI 怎麼幫你 <span class="badge soon">尚未開放</span></h2>
       <ul>{p.aiHelp.map((x) => <li>{x}</li>)}</ul>
-      <p><a href={withBase('/ai-tools')}>了解 AI 工具 →</a></p>
+      <p><a class="more-link" href={withBase('/ai-tools')}>了解 AI 工具 →</a></p>
     </div>
     <div>
       <h2>自己投放前的準備清單</h2>

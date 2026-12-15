@@ -51,7 +51,7 @@ const { tool } = Astro.props;
   <section class="section alt"><div class="container">
     <h2>適合誰</h2>
     <ul>{tool.audience.map((a) => <li>{a}</li>)}</ul>
-    <p><a href={withBase('/ai-tools')}>← 看其他 AI 工具</a></p>
+    <p><a class="more-link" href={withBase('/ai-tools')}>← 看其他 AI 工具</a></p>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">

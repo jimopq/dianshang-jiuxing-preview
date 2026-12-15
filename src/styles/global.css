@@ -59,9 +59,9 @@ p { margin: 0 0 1em; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--c-border); backdrop-filter: blur(6px); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
-.logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--c-primary-dark); display: flex; align-items: center; gap: .4rem; }
+.logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; color: var(--c-primary-dark); display: flex; align-items: center; gap: .4rem; min-height: 44px; padding-block: 2px; }
 .logo-mark { width: 28px; height: 28px; }
-.nav-toggle { background: none; border: 1px solid var(--c-border); border-radius: 10px; padding: .45rem .7rem; font-size: 1rem; cursor: pointer; color: var(--c-text); }
+.nav-toggle { display: inline-flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--c-border); border-radius: 10px; padding: 0 .9rem; min-height: 44px; min-width: 44px; line-height: 1.2; font-size: 1rem; cursor: pointer; color: var(--c-text); }
 .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--c-border); padding: .5rem 1.1rem 1rem; }
 .main-nav.open { display: block; }
 .main-nav ul { list-style: none; margin: 0; padding: 0; }
@@ -127,9 +127,9 @@ p { margin: 0 0 1em; }
 .cta-box h2 { margin-top: 0; }
 
 /* FAQ */
-.faq details { background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); padding: .9rem 1.1rem; margin-bottom: .7rem; }
-.faq summary { cursor: pointer; font-weight: 700; }
-.faq details p { margin: .7rem 0 0; }
+.faq details { background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); padding: 0 1.1rem; margin-bottom: .7rem; }
+.faq summary { cursor: pointer; font-weight: 700; min-height: 44px; padding-block: 10px; line-height: 1.45; }
+.faq details p { margin: .15rem 0 .9rem; }
 
 /* Form */
 .form label { display: block; font-weight: 700; margin: 1rem 0 .3rem; }
@@ -143,10 +143,22 @@ p { margin: 0 0 1em; }
 /* Footer */
 .site-footer { background: #17252b; color: #cfdadd; padding: 2rem 0; margin-top: 2rem; font-size: .92rem; }
 .site-footer a { color: #fff; }
+.site-footer .meta { color: #9fb0b5; }
 .footer-grid { display: grid; gap: 1.2rem; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; }
-.footer-grid li { margin-bottom: .3rem; }
+.footer-grid li { margin: 0; }
+.footer-grid a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; max-width: 100%; }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; }
+.footer-legal a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .site-footer h3 { color: #fff; font-size: 1rem; }
+
+/* 獨立的「看更多 →」文字連結：加高可點範圍，不做成按鈕 */
+a.more-link { display: inline-block; box-sizing: border-box; min-height: 44px; max-width: 100%; padding-block: 10px; line-height: 1.4; }
+
+/* 首頁中段：淡色宣傳句，避免深色橫幅造成亮度跳動 */
+.promo-soft { background: #f0fdfa; }
+.promo-soft .section-head { margin-bottom: 0; }
+.promo-soft-action { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .55rem; margin: 0; }
 
 @media (min-width: 720px) {
   .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
