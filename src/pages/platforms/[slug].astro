@@ -20,7 +20,7 @@ const posts = p.posts.map((id) => all.find((x) => x.id === id)).filter(Boolean);
 ---
 <Base
   title={`${p.name} 廣告指南`}
-  description={`${p.name}適合哪些商品與目標、主要廣告類型、投放前準備清單與相關文章。${p.short}`}
+  description={`${p.name}適合哪些商品與目標、主要廣告類型、委託代操前可準備的資料與相關文章。${p.short}`}
   breadcrumbs={[{ name: '平台廣告指南', href: '/platforms' }, { name: p.name, href: `/platforms/${p.slug}` }]}
   jsonLd={faqJsonLd(p.faqs)}
 >
@@ -40,12 +40,12 @@ const posts = p.posts.map((id) => all.find((x) => x.id === id)).filter(Boolean);
 
   <section class="section"><div class="container grid cols-2">
     <div>
-      <h2>電商救星 AI 怎麼幫你 <span class="badge soon">尚未開放</span></h2>
+      <h2>團隊怎麼代操</h2>
       <ul>{p.aiHelp.map((x) => <li>{x}</li>)}</ul>
-      <p><a href={withBase('/ai-tools')}>了解 AI 工具 →</a></p>
+      <p><a class="more-link" href={withBase('/services/managed')}>看廣告代操 →</a></p>
     </div>
     <div>
-      <h2>自己投放前的準備清單</h2>
+      <h2>委託代操前可準備的資料</h2>
       <ul class="checklist">{p.checklist.map((x) => <li>{x}</li>)}</ul>
     </div>
   </div></section>
@@ -58,7 +58,7 @@ const posts = p.posts.map((id) => all.find((x) => x.id === id)).filter(Boolean);
 
   <section class="section"><div class="container" style="max-width:760px">
     <Faq items={p.faqs} />
-    <div class="note" style="margin-top:1rem"><p style="margin:0">開戶、儲值與發票：目前尚未確認，規劃中。<Todo>{TODO.accountInvoice}</Todo></p></div>
+    <div class="note" style="margin-top:1rem"><p style="margin:0">電商救星不提供代客開帳號。發票與廣告費支付方式尚未決定，不承諾。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p></div>
   </div></section>
 
   <CtaBox />

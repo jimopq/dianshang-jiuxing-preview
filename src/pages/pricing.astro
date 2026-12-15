@@ -8,71 +8,68 @@ import { TODO } from '../config/site';
 import { withBase } from '../config/paths';
 import { faqJsonLd } from '../config/seo';
 
-const plans = [
-  ['免費版', ['基本 AI 投放規劃體驗', '部分知識文章與工具']],
-  ['付費版', ['完整 AI 投放規劃', '素材文案產生器', '白話報表與餘額提醒']],
-  ['加值服務', ['素材製作', '一對一廣告健檢', '代操升級']],
+const plans: [string, string, string][] = [
+  ['廣告代操', '團隊規劃、投放與優化，並以雲端即時報表呈現成效。這是電商救星的服務方式。', '/services/managed'],
+  ['素材與文案', '由團隊製作並用於代操。是否可單獨委託尚未公布。', '/services/creative'],
+  ['廣告健檢', '團隊檢視現有廣告，並可接續代操。不是只交建議讓客戶自己改。', '/services/ad-checkup'],
+  ['代理商合作', '歡迎廣告代理商洽談。合作條件與價格尚未公布。', '/agency'],
 ];
-// 功能比較：只列功能，不列價格。內容皆為規劃草稿。
-const rows: [string, string, string, string][] = [
-  ['知識文章與平台指南', '✓', '✓', '✓'],
-  ['AI 投放規劃', '基本', '完整', '—'],
-  ['素材文案產生器', '—', '✓', '—'],
-  ['白話報表', '—', '✓', '—'],
-  ['餘額提醒', '—', '✓', '—'],
-  ['素材與文案製作', '—', '—', '洽詢'],
-  ['一對一廣告健檢', '—', '—', '洽詢'],
-  ['代操升級', '—', '—', '洽詢'],
+const rows: [string, string][] = [
+  ['廣告代操', '方案洽詢'],
+  ['素材與文案', '方案洽詢'],
+  ['廣告健檢', '方案洽詢'],
+  ['雲端即時報表', '查看方式尚未公布'],
+  ['代理商合作', '條件尚未公布'],
 ];
 const faqs = [
   { q: '價格是多少？', a: '方案洽詢，目前沒有公開價格。', todo: TODO.price },
-  { q: '免費版和付費版的差別會和表格一樣嗎？', a: '表格為規劃草稿，正式內容以公告為準。', todo: TODO.price },
-  { q: '你們提供代理儲值或開發票嗎？', a: '目前尚未確認，規劃中，請洽詢。', todo: TODO.accountInvoice },
-  { q: '可以只用知識文章嗎？', a: '可以，知識文章與平台指南可自由閱讀。' },
+  { q: '有免費版或自助方案嗎？', a: '沒有。電商救星不提供讓客戶自己操作的免費工具或自助投廣方案。' },
+  { q: '你們提供代理儲值或代開廣告帳號嗎？', a: '不提供代客開帳號，也不承諾代理儲值。發票尚未決定，不承諾開立。', todo: [TODO.invoice, TODO.adSpend] },
+  { q: '代理商合作怎麼計價？', a: '合作條件、分潤與價格都尚未公布。', todo: TODO.price },
 ];
 ---
 <Base
-  title="方案與價格"
-  description="電商救星方案比較：免費版、付費版與加值服務的功能差異。價格方案洽詢，歡迎留下需求。"
-  breadcrumbs={[{ name: '方案', href: '/pricing' }]}
+  title="合作方式"
+  description="電商救星的合作方式：廣告代操、素材與文案、廣告健檢與代理商合作。價格皆為方案洽詢，沒有公開售價。"
+  breadcrumbs={[{ name: '合作方式', href: '/pricing' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="方案與價格" lead="方案內容規劃中，歡迎洽詢。">
+  <PageHero title="合作方式" lead="全部都是代操。價格尚未公布，頁面上不列金額。">
     <p><Todo>{TODO.price}</Todo></p>
   </PageHero>
 
   <section class="section"><div class="container">
-    <div class="grid cols-3">
-      {plans.map(([name, list]) => (
+    <div class="grid cols-2">
+      {plans.map(([name, text, href]) => (
         <div class="card">
           <h3>{name}</h3>
           <div class="price-tag">方案洽詢</div>
-          <ul>{(list as string[]).map((l) => <li>{l}</li>)}</ul>
-          <a class="btn ghost" href={withBase('/contact')}>洽詢方案</a>
+          <p>{text}</p>
+          <a class="btn ghost" href={withBase(href)}>了解這項合作</a>
         </div>
       ))}
     </div>
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>功能比較 <Todo>{TODO.price}</Todo></h2>
+    <h2>費用 <Todo>{TODO.price}</Todo></h2>
     <div class="tbl-wrap">
       <table class="tbl compare">
-        <thead><tr><th>功能</th><th>免費版</th><th>付費版</th><th>加值服務</th></tr></thead>
+        <thead><tr><th>項目</th><th>費用</th></tr></thead>
         <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
-    <p class="meta" style="margin-top:.8rem">✓＝包含、—＝不包含、洽詢＝另行洽談。AI 相關功能尚未開放，方案內容為規劃草稿。</p>
+    <p class="meta" style="margin-top:.8rem">沒有免費版、付費自助版或「代操升級」這種加購。所有金額都尚未公布。</p>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">
-    <h2>自己刷卡 vs. 透過代理儲值：先建立觀念</h2>
-    <p>廣告費可以自己用信用卡付給平台，也有業者提供代理儲值。兩種方式在憑證、手續費、帳號控制權與稅務處理上不同，沒有哪一種一定比較好，要看你的規模與帳務情況。</p>
-    <p>這裡只是中性的觀念說明。電商救星<strong>不承諾</strong>提供代理儲值。<Todo>{TODO.accountInvoice}</Todo></p>
-    <div class="note"><p style="margin:0">稅務與發票內容僅為一般觀念整理，不構成稅務意見，上線前請會計師確認。<Todo>{TODO.tax}</Todo></p></div>
-    <p style="margin-top:1rem"><a href={withBase('/blog/card-payment-vs-agency-topup')}>閱讀完整說明：自己刷卡付廣告費和透過代理儲值差在哪？ →</a></p>
+    <h2>廣告費怎麼付：先建立觀念</h2>
+    <p>廣告費可以自己用信用卡付給平台，也有業者提供代理儲值。兩種方式在憑證、手續費、帳號控制權與稅務處理上不同，沒有哪一種一定比較好。</p>
+    <p>這段只是觀念說明。電商救星<strong>不提供代客開帳號</strong>，也<strong>不承諾</strong>代理儲值或代收廣告費。<Todo>{TODO.adSpend}</Todo><Todo>{TODO.invoice}</Todo></p>
+    <div class="note"><p style="margin:0">稅務與發票內容僅為一般觀念整理，不構成稅務意見。<Todo>{TODO.tax}</Todo></p></div>
+    <p style="margin-top:1rem"><a class="more-link" href={withBase('/blog/card-payment-vs-agency-topup')}>閱讀完整說明：自己刷卡付廣告費和透過代理儲值差在哪？ →</a></p>
   </div></section>
 
   <section class="section alt"><div class="container" style="max-width:760px"><Faq items={faqs} /></div></section>
-  <CtaBox title="想知道適合你的方案？" text="告訴我們你的產品與預算，我們會說明目前的規劃。" />
+  <CtaBox title="想談合作方式？" text="告訴我們產品、預算與目標。代理商請註明是合作洽詢。價格確認前不會在網站公布。" />
 </Base>

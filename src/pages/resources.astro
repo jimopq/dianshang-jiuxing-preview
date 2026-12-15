@@ -14,10 +14,10 @@ const planned = ['新手投廣告課程', '直播講座', '教學影片'];
 ---
 <Base
   title="學習資源"
-  description="給電商店家的投廣告新手資源：入門文章路線、平台廣告指南與常見問題。課程、直播與教學影片規劃中。"
+  description="電商救星的廣告學習資源：入門文章、平台指南與常見問題。實際投放由團隊代操。"
   breadcrumbs={[{ name: '學習資源', href: '/resources' }]}
 >
-  <PageHero title="學習資源" lead="新手從這裡開始，一步一步讀。" />
+  <PageHero title="學習資源" lead="想先了解廣告觀念，可以從這些文章讀起。投放本身由團隊代操。" />
   <section class="section"><div class="container">
     <h2>新手路線</h2>
     <ol>{path.map((p) => <li><a href={withBase(`/blog/${p.id}`)}>{p.data.title}</a></li>)}</ol>

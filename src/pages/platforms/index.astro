@@ -9,10 +9,10 @@ import { withBase } from '../../config/paths';
 ---
 <Base
   title="平台廣告指南"
-  description="Meta、Google、TikTok、LINE 的電商投廣指南：適合的商品與目標、主要廣告類型、投放前準備清單與相關文章。"
+  description="Meta、Google、TikTok、LINE 的廣告指南：適合的商品與目標、主要廣告類型，以及委託代操前可準備的資料。"
   breadcrumbs={[{ name: '平台廣告指南', href: '/platforms' }]}
 >
-  <PageHero title="平台廣告指南" lead="先認識每個平台適合什麼，再決定從哪裡開始。" />
+  <PageHero title="平台廣告指南" lead="先認識每個平台適合什麼。實際投放由電商救星的團隊代操。" />
   <section class="section"><div class="container">
     <div class="grid cols-2">
       {platforms.map((p) => (
@@ -23,7 +23,7 @@ import { withBase } from '../../config/paths';
       ))}
     </div>
     <div class="note" style="margin-top:1.4rem">
-      <p style="margin:0">指南內容為原創整理，平台規則以官方說明為準，不確定處會標「⚠️ 需要查證」。電商救星目前不承諾代開廣告帳號、儲值或開立發票。<Todo>{TODO.accountInvoice}</Todo></p>
+      <p style="margin:0">指南內容為原創整理，平台規則以官方說明為準，不確定處會標「⚠️ 需要查證」。電商救星不提供代客開帳號。發票與廣告費支付方式尚未決定，不承諾。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p>
     </div>
   </div></section>
   <CtaBox />

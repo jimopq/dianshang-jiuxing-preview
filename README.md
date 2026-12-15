@@ -1,6 +1,6 @@
 # 電商救星官方網站（第一版）
 
-給台灣中小電商和店家的自助投廣平台官網。使用 Astro 靜態輸出（`output: 'static'`）、Markdown + Content Collections、純 CSS。依據 `電商救星-官網規劃.md` 製作。
+廣告代操服務的官網。使用 Astro 靜態輸出（`output: 'static'`）、Markdown + Content Collections、純 CSS。2026-12-15 起改為全程代操：不提供自助投廣、不提供代客開帳號。可寫上網站的事實只有操作經驗 10 年以上、客戶以大型客戶為主、歡迎廣告代理商合作。`電商救星-官網規劃.md` 開頭有改版說明，下文若與網站衝突，以網站現文為準。
 
 > 這份 repo 是 **GitHub Pages 預覽**，不是正式網域，也沒有綁定自訂網域。預覽網址為 `https://jimopq.github.io/dianshang-jiuxing-preview/`。Astro `base` 為 `/dianshang-jiuxing-preview`。正式網域仍【待確認】。
 
@@ -56,14 +56,15 @@ src/pages/              index、features、pricing、faq、contact、404、blog/
 src/styles/global.css   全站樣式（色碼變數在 :root）
 ```
 
-## 頁面清單（共 43 頁）
+## 頁面清單（共 44 頁）
 
 - 首頁 `/`、`/features`、`/pricing`、`/faq`、`/contact`、404
-- 服務：`/services`、`/services/creative`、`/services/ad-checkup`、`/services/managed`（加值服務，整頁標【待確認：是否提供此服務】）
-- AI 工具（第二階段，皆標「即將推出／尚未開放」，示意畫面非真實功能）：`/ai-tools`、`/ai-tools/ad-planner`、`/copywriter`、`/reports`、`/balance-alert`
+- 代操服務：`/services`、`/services/managed`（廣告代操）、`/services/creative`、`/services/ad-checkup`。價格皆【待確認】
+- 代操能力（團隊使用，不是客戶自助工具）：`/ai-tools`、`/ai-tools/ad-planner`、`/copywriter`、`/reports`（客戶可看的雲端即時報表）、`/balance-alert`（團隊監控）
+- 代理商合作：`/agency`
 - 平台廣告指南：`/platforms`、`/platforms/meta`、`/google`、`/tiktok`、`/line`
 - 知識文章：`/blog`（精選、最新、分類）、`/blog/[slug]`（含上下篇與相關文章）、`/blog/category/[beginner|meta|google|creative|ai]`
-- 其他：`/about`、`/app`（會員中心規劃說明，無登入）、`/news`、`/news/[slug]`、`/resources`、`/privacy`、`/terms`（佔位草稿）
+- 其他：`/about`、`/app`（客戶成效查看說明，無登入，已從主導覽拿下）、`/news`、`/news/[slug]`、`/resources`、`/privacy`、`/terms`（佔位草稿）
 
 各頁資料集中在 `src/config/`：`ai-tools.ts`、`platforms.ts`、`addons.ts`、`faq.ts`、`site.ts`（導覽、頁尾、待確認標籤、公司資訊）。
 所有頁面都有 title、description、canonical、OG／Twitter，並進 sitemap；FAQ 頁與有 FAQ 的頁面含 FAQPage JSON-LD，下層頁與文章含 BreadcrumbList JSON-LD（由 `Base.astro` 的 `breadcrumbs` 屬性產生）。
@@ -92,21 +93,23 @@ draft: false
 | --- | --- | --- |
 | 網域 | 正式網域未定。預覽用 `https://jimopq.github.io`，頁面在 base `/dianshang-jiuxing-preview` | `astro.config.mjs`、`site.ts`、`public/robots.txt` |
 | 方案與價格 | 顯示「方案洽詢」，不含任何價格；方案名稱為草稿 | `src/pages/pricing.astro` |
-| 開戶與發票管道 | 不承諾；FAQ 僅回答「規劃中／洽詢」 | `src/pages/faq.astro` |
+| 代客開帳號 | 已確定不提供，不再標成可洽詢 | `src/config/faq.ts`、各服務頁 |
+| 發票 | 尚未決定，不承諾 | `site.ts` 的 `TODO.invoice` |
+| 廣告費支付／儲值 | 尚未決定，不承諾代收或儲值 | `site.ts` 的 `TODO.adSpend` |
 | 部署位置 | 此 repo 的 GitHub Pages 預覽（GitHub Actions）。正式環境未定，未裝任何 adapter | `.github/workflows/pages.yml` |
 | 主色與 logo | 中性暫定色、文字 logo | `src/styles/global.css`、`site.ts` |
 | 諮詢表單接收方式 | action 留空，不會送出 | `site.ts` 的 `formAction`、`contact.astro` |
 | LINE 官方帳號連結 | `href="#"` | `site.ts` 的 `lineUrl` |
-| 首頁行動呼籲 | 「免費試用」與「預約諮詢」兩個都放 | `site.ts` 的 `ctaTrial`／`ctaConsult` |
+| 首頁行動呼籲 | 已定為「預約代操諮詢」 | `site.ts` 的 `ctaConsult` |
 | GA4／Meta Pixel | 僅在 `Base.astro` 留註解，無任何 ID | `src/layouts/Base.astro` |
 | 優先產業 | 未決定 | — |
-| 加值服務是否提供 | 三個加值服務頁全頁標【待確認：是否提供此服務】，價格皆「方案洽詢」 | `src/config/addons.ts` |
+| 代操範圍與價格 | 服務方式已定為全程代操；價格、是否可單買素材或健檢，仍為方案洽詢 | `src/config/addons.ts`、`pricing.astro` |
 | 官方夥伴資格／客戶 logo | 首頁與 /about 為佔位，未宣稱任何認證 | `index.astro`、`about.astro` |
 | 團隊成員、客戶案例 | 佔位 | `about.astro` |
 | 公司資訊（名稱、地址、Email、電話、統編） | 頁尾顯示【待確認】 | `site.ts` 的 `company` |
 | 隱私權政策、服務條款 | 佔位草稿【待確認：需法務確認】 | `privacy.astro`、`terms.astro` |
 | 最新消息發布日期 | 佔位消息標【待確認：發布日期】 | `src/content/news/` |
-| 第二、三階段開放時程與媒體管道 | /ai-tools、/app 標「尚未開放」 | `site.ts` TODO |
+| 客戶查看報表的入口 | /ai-tools/reports、/app 標【待確認：客戶查看報表的入口】，沒有登入 | `site.ts` 的 `TODO.portal` |
 | 方案功能比較表 | 規劃草稿，不含價格 | `pricing.astro` |
 | 平台指南中的廣告類型與規則 | 標「⚠️ 需要查證」；LINE 官方網址為待核對 | `platforms.ts` |
 | 文章官方來源連結 | 僅放官方說明中心首頁，標【待確認：補上確切官方文章連結】 | `src/content/blog/*.md` |

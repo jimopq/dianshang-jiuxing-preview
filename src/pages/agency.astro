@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import Todo from '../components/Todo.astro';
+import { TODO, facts } from '../config/site';
+import { withBase } from '../config/paths';
+---
+<Base
+  title="代理商合作"
+  description="電商救星歡迎廣告代理商合作。由我們的團隊負責投放與優化。合作條件與價格尚未公布，請預約代操諮詢。"
+  breadcrumbs={[{ name: '代理商合作', href: '/agency' }]}
+>
+  <PageHero title="代理商合作" lead="廣告代理商也可以跟電商救星合作。由我們的團隊負責規劃、投放與優化。" />
+
+  <section class="section"><div class="container" style="max-width:760px">
+    <h2>適合怎麼合作</h2>
+    <p>如果你是廣告代理商，已經有自己的客戶，希望投放與優化交給電商救星的團隊，可以從預約諮詢開始。</p>
+    <p>{facts.years}。{facts.clients}。我們不在這裡列出客戶名稱或數量。</p>
+    <h2>合作時團隊會做的事</h2>
+    <ul>
+      <li>依個案規劃受眾、素材與投放。</li>
+      <li>由電商救星的團隊執行投放與優化。</li>
+      <li>用專業雲端即時報表呈現成效。</li>
+      <li>判斷時使用第一方與第三方數據，以及 AI 演算法。</li>
+    </ul>
+    <h2>網站上不寫的內容</h2>
+    <p>合作條件、分潤比例、方案價格都尚未公布。確認前不會把這些寫成已定案的內容。<Todo>{TODO.price}</Todo></p>
+    <p>電商救星不提供代客開帳號，也不代開廣告帳號。發票尚未決定，不承諾開立。<Todo>{TODO.invoice}</Todo></p>
+    <div class="cta-box">
+      <h2>想談代理商合作</h2>
+      <p>請到聯絡頁預約代操諮詢，並註明是代理商合作。表單目前不會送出。</p>
+      <CtaButtons />
+      <p style="margin:1rem 0 0"><a class="more-link" href={withBase('/contact')}>前往聯絡頁 →</a></p>
+    </div>
+  </div></section>
+</Base>

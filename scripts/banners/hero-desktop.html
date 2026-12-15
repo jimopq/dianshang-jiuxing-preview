@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-Hant-TW"><meta charset="utf-8"><style>
+@font-face{font-family:"Noto Sans TC";src:url("file:///tmp/fonts/NotoSansTC-VF.ttf") format("truetype");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:720px;overflow:hidden}
+body{font-family:"Noto Sans TC",sans-serif;position:relative;color:#fff}
+.btn{display:inline-flex;align-items:center;font-weight:900;border-radius:999px;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:.5em;font-weight:900;letter-spacing:.04em}
+.mark{display:inline-grid;place-items:center;background:#f59e0b;color:#3b2300;border-radius:.3em;width:1.25em;height:1.25em;font-size:1em}
+.bg{position:absolute;inset:0;background:linear-gradient(105deg,#083f3b 0%,#0b5a54 55%,#0f766e 100%)}
+.photo{position:absolute;top:0;right:0;width:980px;height:100%;background:url("hero-photo.jpg") 58% 16%/cover no-repeat;clip-path:polygon(150px 0,100% 0,100% 100%,0 100%)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,63,59,.78),rgba(8,63,59,0) 46%),linear-gradient(180deg,rgba(8,63,59,0) 58%,rgba(8,63,59,.88) 100%)}
+.txt{position:absolute;left:110px;top:64px;width:1040px}
+.brand{font-size:40px}.tag{font-size:22px;font-weight:700;border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:2px 18px;margin-left:12px;letter-spacing:.06em}
+h1{font-size:88px;line-height:1.16;font-weight:900;margin-top:36px;letter-spacing:.01em}
+h1 em{font-style:normal;color:#fbbf24}
+p{font-size:30px;line-height:1.6;margin-top:26px;max-width:860px;color:rgba(255,255,255,.94);font-weight:500}
+.row{display:flex;gap:22px;margin-top:34px}
+.b1{background:#fbbf24;color:#3b2300;font-size:32px;padding:20px 42px;box-shadow:0 8px 0 #b45309}
+.b2{border:3px solid #fff;font-size:32px;padding:17px 40px}
+.steps{position:absolute;right:56px;bottom:36px;display:flex;gap:12px;z-index:2}
+.steps span{background:#fff;color:#0b3f3b;font-weight:900;font-size:24px;border-radius:999px;padding:10px 22px 10px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.steps b{background:#0f766e;color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+</style><body>
+<div class="bg"></div>
+<div class="photo"></div>
+<div class="txt">
+  <div class="brand"><span class="mark">★</span>電商救星<span class="tag">廣告代操</span></div>
+  <h1>交給專業團隊，<br>廣告投得<em>有方法</em></h1>
+  <p>操作經驗 10 年以上。團隊負責規劃、投放與優化，並用雲端即時報表讓你看成效。</p>
+  <div class="row"><span class="btn b1">預約代操諮詢　→</span><span class="btn b2">代理商合作</span></div>
+</div>
+<div class="steps"><span><b>1</b>專業團隊</span><span><b>2</b>數據與演算法</span><span><b>3</b>雲端即時報表</span></div>
+</body></html>

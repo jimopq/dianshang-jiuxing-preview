@@ -25,6 +25,6 @@ const posts = (await getCollection('blog', (p) => !p.data.draft && p.data.catego
       {categories.map((c) => <li><a href={withBase(`/blog/category/${categorySlug[c]}`)} aria-current={c === name ? 'page' : undefined}>{c}</a></li>)}
     </ul>
     {posts.length === 0 ? <p>這個分類目前還沒有文章。</p> : <div class="grid cols-3">{posts.map((p) => <PostCard post={p} />)}</div>}
-    <p style="margin-top:1.4rem"><a href={withBase('/blog')}>← 回到全部文章</a></p>
+    <p style="margin-top:1.4rem"><a class="more-link" href={withBase('/blog')}>← 回到全部文章</a></p>
   </div></section>
 </Base>
