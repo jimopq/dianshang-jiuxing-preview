@@ -7,16 +7,16 @@ import { TODO, facts } from '../config/site';
 import { withBase } from '../config/paths';
 ---
 <Base
-  title="關於電商救星"
-  description="電商救星是廣告代操服務。操作經驗 10 年以上，客戶以大型客戶為主，也歡迎廣告代理商合作。"
+  title="關於 J Lab廣告研究所"
+  description="J Lab廣告研究所是廣告代操服務。操作經驗 10 年以上，客戶以大型客戶為主，也歡迎廣告代理商合作。"
   breadcrumbs={[{ name: '關於', href: '/about' }]}
 >
-  <PageHero title="關於電商救星" lead={`${facts.years}。廣告由專業團隊代操，${facts.clients}。`} />
+  <PageHero title="關於 J Lab廣告研究所" lead={`${facts.years}。廣告由專業團隊代操，${facts.clients}。`} />
 
   <section class="section"><div class="container grid cols-2">
     <div>
       <h2>我們做什麼</h2>
-      <p>電商救星替客戶操作廣告。團隊負責規劃、投放與優化，客戶透過專業雲端即時報表看成效。</p>
+      <p>J Lab廣告研究所替客戶操作廣告。團隊負責規劃、投放與優化，客戶透過專業雲端即時報表看成效。</p>
       <p>判斷時會用到第一方與第三方數據，以及 AI 演算法。演算法是團隊的工具，不是讓客戶自己產出建議再投放的產品。</p>
     </div>
     <div>
@@ -33,7 +33,7 @@ import { withBase } from '../config/paths';
 
   <section class="section" id="agency"><div class="container">
     <h2>代理商合作</h2>
-    <p>也歡迎廣告代理商合作。若你已經有客戶，希望由電商救星的團隊負責投放與優化，可以預約諮詢。</p>
+    <p>也歡迎廣告代理商合作。若你已經有客戶，希望由 J Lab廣告研究所的團隊負責投放與優化，可以預約諮詢。</p>
     <p>合作條件、分潤與價格尚未公布，網站上不寫這些數字。<Todo>{TODO.price}</Todo></p>
     <p><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
   </div></section>
@@ -48,12 +48,12 @@ import { withBase } from '../config/paths';
 
   <section class="section"><div class="container">
     <h2>品牌名稱</h2>
-    <p>品牌名稱維持「電商救星」。是否改名，以及服務是否擴及電商以外的產業，尚未決定。<Todo>{TODO.industry}</Todo></p>
+    <p>品牌名稱為「J Lab廣告研究所」。服務是否擴及電商以外的產業，尚未決定。<Todo>{TODO.industry}</Todo></p>
   </div></section>
 
   <section class="section alt"><div class="container">
     <h2>合作夥伴認證 <Todo>{TODO.partner}</Todo></h2>
-    <div class="note"><p style="margin:0">電商救星目前<strong>未宣稱</strong>任何平台的官方認證或夥伴資格。此區塊保留給確認後的資訊。<Todo>{TODO.partner}</Todo></p></div>
+    <div class="note"><p style="margin:0">J Lab廣告研究所目前<strong>未宣稱</strong>任何平台的官方認證或夥伴資格。此區塊保留給確認後的資訊。<Todo>{TODO.partner}</Todo></p></div>
     <div class="logo-wall" style="margin-top:1rem">
       {[1, 2, 3, 4].map(() => <div class="logo-slot">認證標章位置<br />{TODO.partner}</div>)}
     </div>

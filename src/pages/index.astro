@@ -19,7 +19,7 @@ const all = (await getCollection('blog', (p) => !p.data.draft)).sort(
 const posts = (all.filter((p) => p.data.featured).length ? all.filter((p) => p.data.featured) : all).slice(0, 3);
 
 const pillars = [
-  ['操作經驗與專業團隊', `${facts.years}。廣告由電商救星的團隊規劃、投放與優化，客戶不用自己操作後台。`],
+  ['操作經驗與專業團隊', `${facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化，客戶不用自己操作後台。`],
   ['第一方與第三方數據', '團隊結合廣告第一方數據與第三方數據，判斷受眾與調整方向。'],
   ['AI 演算法', '規劃與優化時使用 AI 演算法，由團隊判斷後執行，不是讓客戶自己產出建議再投放。'],
   ['專業雲端即時報表', '代操期間以雲端即時報表讓客戶看成效。查看入口尚未公布。'],
@@ -30,7 +30,7 @@ const steps = [
   '用專業雲端即時報表讓你看成效。',
 ];
 const compare: [string, string, string][] = [
-  ['誰操作', '客戶自己研究後台', '電商救星的專業團隊'],
+  ['誰操作', '客戶自己研究後台', 'J Lab廣告研究所的專業團隊'],
   ['經驗', '視內部有沒有人', facts.years],
   ['怎麼判斷', '自己看後台數字', '第一方與第三方數據，搭配 AI 演算法'],
   ['怎麼看成效', '自己讀後台', '專業雲端即時報表'],
@@ -43,7 +43,7 @@ const audience = [
 ];
 ---
 <Base title={site.name} description={site.description}>
-  <PromoBanner name="hero" eager alt="電商救星廣告代操。交給專業團隊，廣告投得有方法。操作經驗 10 年以上。團隊負責規劃、投放與優化，並用雲端即時報表讓你看成效。預約代操諮詢。" />
+  <PromoBanner name="hero" eager alt="J Lab廣告研究所廣告代操。交給專業團隊，廣告投得有方法。操作經驗 10 年以上。團隊負責規劃、投放與優化，並用雲端即時報表讓你看成效。預約代操諮詢。" />
   <h1 class="sr-only">交給專業團隊，廣告投得有方法</h1>
 
   <section class="section">
@@ -96,7 +96,7 @@ const audience = [
       <div class="grid cols-4">{audience.map((a) => <div class="card"><p style="margin:0">{a}</p></div>)}</div>
       <div class="card" style="margin-top:1rem">
         <h3>廣告代理商合作</h3>
-        <p>也歡迎廣告代理商合作。由電商救星的團隊負責投放與優化。合作條件、分潤與價格尚未公布。</p>
+        <p>也歡迎廣告代理商合作。由 J Lab廣告研究所的團隊負責投放與優化。合作條件、分潤與價格尚未公布。</p>
         <p style="margin:0"><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
       </div>
     </div>
@@ -125,7 +125,7 @@ const audience = [
       <div class="section-head"><h2>交給團隊，而不是自己盯後台</h2></div>
       <div class="tbl-wrap">
         <table class="tbl compare">
-          <thead><tr><th></th><th>自己處理</th><th>電商救星代操</th></tr></thead>
+          <thead><tr><th></th><th>自己處理</th><th>J Lab廣告研究所代操</th></tr></thead>
           <tbody>{compare.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>

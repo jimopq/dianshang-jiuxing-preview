@@ -16,7 +16,7 @@ const posts = (await getCollection('blog', (p) => !p.data.draft && p.data.catego
 ---
 <Base
   title={`${name}｜知識文章`}
-  description={`電商救星「${name}」分類的知識文章。`}
+  description={`J Lab廣告研究所「${name}」分類的知識文章。`}
   breadcrumbs={[{ name: '知識文章', href: '/blog' }, { name, href: `/blog/category/${slug}` }]}
 >
   <PageHero title={name} lead="這個分類下的文章。" />

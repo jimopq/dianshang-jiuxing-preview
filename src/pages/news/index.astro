@@ -9,7 +9,7 @@ import { withBase } from '../../config/paths';
 const items = (await getCollection('news', (n) => !n.data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const fmt = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long' });
 ---
-<Base title="最新消息" description="電商救星最新消息與公告。" breadcrumbs={[{ name: '最新消息', href: '/news' }]}>
+<Base title="最新消息" description="J Lab廣告研究所最新消息與公告。" breadcrumbs={[{ name: '最新消息', href: '/news' }]}>
   <PageHero title="最新消息" lead="服務與網站公告。" />
   <section class="section"><div class="container" style="max-width:760px">
     {items.length === 0 && <p>目前沒有消息。</p>}

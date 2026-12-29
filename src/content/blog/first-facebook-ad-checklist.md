@@ -3,7 +3,7 @@ title: 第一次自己投 Facebook 廣告：從開帳號到上線的準備清單
 description: 第一次自己投 Facebook 廣告，不知道要先準備什麼？這份清單帶你從帳號、粉專、商品資料到追蹤設定，一項一項確認。
 category: 新手入門
 pubDate: 2026-12-15
-author: 電商救星編輯部
+author: J Lab廣告研究所編輯部
 cover: /covers/first-facebook-ad-checklist.jpg
 coverAlt: 手機、打勾的空白清單和包裝好的商品盒放在桌上
 featured: true
@@ -82,4 +82,4 @@ draft: false
 
 ---
 
-**下一步**：若不想自己設定受眾、文案與預算，可以預約電商救星的代操諮詢，由團隊規劃並投放。電商救星不代客開立廣告帳號。
+**下一步**：若不想自己設定受眾、文案與預算，可以預約 J Lab廣告研究所的代操諮詢，由團隊規劃並投放。J Lab廣告研究所不代客開立廣告帳號。

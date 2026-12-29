@@ -3,7 +3,7 @@ title: Meta 商家資產管理是什麼？電商常見的權限設定問題
 description: 粉專、廣告帳號、像素、目錄到底誰管？用白話說明 Meta 商家資產與權限的觀念，以及電商常踩的坑。
 category: Meta 廣告
 pubDate: 2026-12-10
-author: 電商救星編輯部
+author: J Lab廣告研究所編輯部
 cover: /covers/meta-business-assets-permissions.jpg
 coverAlt: 木盤上的一串鑰匙，旁邊是筆電、平板和手機，象徵管理權限
 draft: false
@@ -64,4 +64,4 @@ draft: false
 
 ---
 
-**下一步**：不確定帳號權限該怎麼給代操團隊？歡迎預約諮詢，我們可以陪你盤點。電商救星不代客開立廣告帳號。
+**下一步**：不確定帳號權限該怎麼給代操團隊？歡迎預約諮詢，我們可以陪你盤點。J Lab廣告研究所不代客開立廣告帳號。

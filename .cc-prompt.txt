@@ -1,6 +1,6 @@
-請幫我建立「電商救星」官方網站的第一版。電商救星是給台灣中小電商和店家的自助投廣平台：店家填好產品和預算，AI 幫他規劃受眾、素材文案和廣告設定，並用白話報表說明成效。
+請幫我建立「J Lab廣告研究所」官方網站的第一版。J Lab廣告研究所是給台灣中小電商和店家的自助投廣平台：店家填好產品和預算，AI 幫他規劃受眾、素材文案和廣告設定，並用白話報表說明成效。
 
-請先完整閱讀目前資料夾的「電商救星-官網規劃.md」，依照內容製作。網站就建在目前資料夾（/workspace/dianshang-jiuxing/site），不要建到別處。
+請先完整閱讀目前資料夾的「J-Lab廣告研究所-官網規劃.md」，依照內容製作。網站就建在目前資料夾（/workspace/dianshang-jiuxing/site），不要建到別處。
 
 技術：使用 Astro（最新穩定版，靜態輸出 output: 'static'），文章用 Markdown + Astro Content Collections（含 schema：title, description, category, pubDate, updatedDate, author, cover, coverAlt, draft）。樣式用純 CSS（或 Astro 內建 scoped CSS），不要加不必要的相依套件。不要綁定任何部署平台（不要裝 Cloudflare/Vercel/Netlify adapter）。可用 @astrojs/sitemap。請用 npm 在目前資料夾初始化（package.json 自己寫或用 npm create astro 的非互動參數皆可）。
 

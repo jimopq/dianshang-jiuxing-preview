@@ -22,7 +22,7 @@ for (const [slug, color, word] of covers) {
   <circle cx="160" cy="600" r="260" fill="#fff" fill-opacity=".08"/>
   <rect x="120" y="250" width="120" height="14" rx="7" fill="#fff" fill-opacity=".7"/>
   <text x="120" y="400" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="140" font-weight="800" fill="#fff">${word}</text>
-  <text x="120" y="500" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="40" fill="#fff" fill-opacity=".85">電商救星 知識文章（封面佔位圖）</text>
+  <text x="120" y="500" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="40" fill="#fff" fill-opacity=".85">J Lab廣告研究所 知識文章（封面佔位圖）</text>
 </svg>
 `;
   writeFileSync(`public/covers/${slug}.svg`, svg);
@@ -30,6 +30,6 @@ for (const [slug, color, word] of covers) {
 
 writeFileSync(
   'public/og-default.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0f766e"/><text x="100" y="320" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="120" font-weight="800" fill="#fff">電商救星</text><text x="100" y="420" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="44" fill="#fff">自己投廣告，也可以投得有方法</text></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0f766e"/><text x="100" y="300" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="72" font-weight="800" fill="#fff">J Lab廣告研究所</text><text x="100" y="390" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="40" fill="#fff">交給專業團隊，廣告投得有方法</text></svg>\n`,
 );
 console.log('done');

@@ -1,6 +1,6 @@
-# 電商救星官方網站（第一版）
+# J Lab廣告研究所官方網站（第一版）
 
-廣告代操服務的官網。使用 Astro 靜態輸出（`output: 'static'`）、Markdown + Content Collections、純 CSS。2026-12-15 起改為全程代操：不提供自助投廣、不提供代客開帳號。可寫上網站的事實只有操作經驗 10 年以上、客戶以大型客戶為主、歡迎廣告代理商合作。`電商救星-官網規劃.md` 開頭有改版說明，下文若與網站衝突，以網站現文為準。
+廣告代操服務的官網。使用 Astro 靜態輸出（`output: 'static'`）、Markdown + Content Collections、純 CSS。2026-12-15 起改為全程代操：不提供自助投廣、不提供代客開帳號。可寫上網站的事實只有操作經驗 10 年以上、客戶以大型客戶為主、歡迎廣告代理商合作。`J-Lab廣告研究所-官網規劃.md` 開頭有改版說明，下文若與網站衝突，以網站現文為準。
 
 > 這份 repo 是 **GitHub Pages 預覽**，不是正式網域，也沒有綁定自訂網域。預覽網址為 `https://jimopq.github.io/dianshang-jiuxing-preview/`。Astro `base` 為 `/dianshang-jiuxing-preview`。正式網域仍【待確認】。
 
@@ -24,7 +24,7 @@ description: 一～兩句摘要，同時作為 meta description
 category: 新手入門   # 新手入門 | Meta 廣告 | Google 廣告 | 素材與文案 | AI 工具
 pubDate: 2026-12-15
 updatedDate: 2026-12-20   # 選填
-author: 電商救星編輯部
+author: J Lab廣告研究所編輯部
 cover: /covers/your-cover.svg   # 放在 public/covers/
 coverAlt: 封面圖替代文字
 draft: false   # true 則不會出現在列表與建置結果
@@ -44,7 +44,7 @@ draft: false   # true 則不會出現在列表與建置結果
 
 ```
 astro.config.mjs        站點設定（site 為佔位網域）
-public/                 robots.txt、favicon、og-default.svg、covers/（封面佔位圖）
+public/                 robots.txt、favicon、logo、og-default.jpg、covers/（封面圖）
 scripts/gen-covers.mjs  產生封面佔位 SVG
 src/config/site.ts      全站設定與所有【待確認】項目（集中在此）
 src/content.config.ts   文章 collection 與 schema
@@ -97,7 +97,7 @@ draft: false
 | 發票 | 尚未決定，不承諾 | `site.ts` 的 `TODO.invoice` |
 | 廣告費支付／儲值 | 尚未決定，不承諾代收或儲值 | `site.ts` 的 `TODO.adSpend` |
 | 部署位置 | 此 repo 的 GitHub Pages 預覽（GitHub Actions）。正式環境未定，未裝任何 adapter | `.github/workflows/pages.yml` |
-| 主色與 logo | 中性暫定色、文字 logo | `src/styles/global.css`、`site.ts` |
+| 主色 | 中性暫定色；logo 已換成 J lab. 字標 | `src/styles/global.css`、`public/logo.png` |
 | 諮詢表單接收方式 | action 留空，不會送出 | `site.ts` 的 `formAction`、`contact.astro` |
 | LINE 官方帳號連結 | `href="#"` | `site.ts` 的 `lineUrl` |
 | 首頁行動呼籲 | 已定為「預約代操諮詢」 | `site.ts` 的 `ctaConsult` |
@@ -114,6 +114,6 @@ draft: false
 | 平台指南中的廣告類型與規則 | 標「⚠️ 需要查證」；LINE 官方網址為待核對 | `platforms.ts` |
 | 文章官方來源連結 | 僅放官方說明中心首頁，標【待確認：補上確切官方文章連結】 | `src/content/blog/*.md` |
 | 稅務文章 | 第 7 篇 `card-payment-vs-agency-topup.md` 上線前請會計師確認 | 同左 |
-| OG 預設圖 | 目前為 SVG 佔位，部分社群平台不支援 SVG，上線前建議換成 PNG／JPG | `public/og-default.svg` |
+| OG 預設圖 | `public/og-default.jpg`（含 J Lab廣告研究所品牌與代操定位） | `public/og-default.jpg` |
 
 另：文章中的平台規格、政策、稅務說明皆標「⚠️ 需要查證」，發布前請對照官方來源逐項核實。

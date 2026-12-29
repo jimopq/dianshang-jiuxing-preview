@@ -20,13 +20,13 @@ const why = [
 const steps = ['預約代操諮詢', '說明產品、預算與目標', '團隊規劃並開始投放', '用雲端即時報表回報成效'];
 const faqs = [
   { q: '我該從哪裡開始？', a: '先預約代操諮詢，說明產品、預算與目標。我們會說明目前的合作方式。' },
-  { q: '有沒有讓我自己操作的方案？', a: '沒有。電商救星的服務是團隊代操，不是自助投廣平台。' },
+  { q: '有沒有讓我自己操作的方案？', a: '沒有。J Lab廣告研究所的服務是團隊代操，不是自助投廣平台。' },
   { q: '會幫我開廣告帳號或開發票嗎？', a: '不代客開立廣告帳號。發票尚未決定，目前不承諾開立。', todo: TODO.invoice },
 ];
 ---
 <Base
   title="代操服務"
-  description="電商救星的代操服務：團隊負責規劃、投放與優化，並以雲端即時報表呈現成效。操作經驗 10 年以上。"
+  description="J Lab廣告研究所的代操服務：團隊負責規劃、投放與優化，並以雲端即時報表呈現成效。操作經驗 10 年以上。"
   breadcrumbs={[{ name: '服務總覽', href: '/services' }]}
   jsonLd={faqJsonLd(faqs)}
 >
@@ -49,7 +49,7 @@ const faqs = [
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>為什麼交給電商救星</h2>
+    <h2>為什麼交給 J Lab廣告研究所</h2>
     <div class="grid cols-2">{why.map(([t, d]) => <div class="card"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}</div>
   </div></section>
 
