@@ -3,7 +3,7 @@ title: TikTok 廣告投放前要準備什麼？
 description: 想試試 TikTok 廣告？先從帳號、影片素材、追蹤到預算做好準備，避免投放後才發現少了關鍵環節。
 category: 新手入門
 pubDate: 2026-12-07
-author: 電商救星編輯部
+author: J Lab廣告研究所編輯部
 cover: /covers/tiktok-ads-preparation.jpg
 coverAlt: 年輕女性用手機和補光燈拍攝保養品短影音
 draft: false
@@ -81,4 +81,4 @@ TikTok 是以短影音為主的平台，使用者習慣快速滑動、被內容�
 
 ---
 
-**下一步**：不確定要先投 Meta、Google 還是 TikTok？把商品和預算告訴我們，電商救星的團隊可以評估並代為投放。歡迎預約代操諮詢。
+**下一步**：不確定要先投 Meta、Google 還是 TikTok？把商品和預算告訴我們，J Lab廣告研究所的團隊可以評估並代為投放。歡迎預約代操諮詢。

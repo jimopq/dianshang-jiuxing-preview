@@ -9,10 +9,10 @@ export const TODO = {
   price: '【待確認：方案與價格】',
   invoice: '【待確認：發票】',
   adSpend: '【待確認：廣告費支付方式】',
-  brand: '【待確認：主色與 logo】',
+  brand: '【待確認：主色】',
   form: '【待確認：表單接收方式】',
   line: '【待確認：LINE 連結】',
-  industry: '【待確認：優先產業與品牌名稱是否調整】',
+  industry: '【待確認：優先產業】',
   tracking: '【待確認：追蹤碼】',
   partner: '【待確認：是否有官方夥伴資格】',
   team: '【待確認：團隊成員資料】',
@@ -80,7 +80,7 @@ export const nav: NavItem[] = [
     href: '/about',
     label: '關於',
     children: [
-      { href: '/about', label: '關於電商救星' },
+      { href: '/about', label: '關於 J Lab' },
       { href: '/faq', label: '常見問題' },
     ],
   },
@@ -117,22 +117,23 @@ export const footerGroups = [
       { href: '/resources', label: '學習資源' },
       { href: '/news', label: '最新消息' },
       { href: '/faq', label: '常見問題' },
-      { href: '/about', label: '關於電商救星' },
+      { href: '/about', label: '關於 J Lab廣告研究所' },
     ],
   },
 ];
 
 export const site = {
-  name: '電商救星',
+  name: 'J Lab廣告研究所',
+  shortName: 'J Lab',
   tagline: '專業團隊代操，投得有方法',
   description:
-    '電商救星提供廣告代操。操作經驗 10 年以上的團隊，結合第一方與第三方數據和 AI 演算法，替客戶規劃、投放與優化，並以雲端即時報表呈現成效。客戶以大型客戶為主，也歡迎廣告代理商合作。',
+    'J Lab廣告研究所提供廣告代操。操作經驗 10 年以上的團隊，結合第一方與第三方數據和 AI 演算法，替客戶規劃、投放與優化，並以雲端即時報表呈現成效。客戶以大型客戶為主，也歡迎廣告代理商合作。',
   locale: 'zh-Hant-TW',
   // 【待確認：網域】正式網域尚未決定。預覽站原點與 astro.config.mjs 的 site 一致，
   // 頁面實際路徑還要加上 base：/dianshang-jiuxing-preview
   siteUrl: 'https://jimopq.github.io',
-  // 【待確認：主色與 logo】目前為暫定文字 logo 與中性暫定色（色碼在 src/styles/global.css）
-  logoText: '電商救星',
+  // Logo 已換成 J lab. 字標；主色仍為暫定中性色（色碼在 src/styles/global.css）
+  logoText: '廣告研究所',
   // 【待確認：LINE 連結】確定後填入 https://lin.ee/xxxx；目前 href="#"
   lineUrl: '#',
   // 【待確認：表單接收方式】Email、Google 表單或資料庫；目前 action 留空、不送出

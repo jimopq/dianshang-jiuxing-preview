@@ -9,7 +9,7 @@ import { withBase } from '../config/paths';
 import { faqJsonLd } from '../config/seo';
 
 const plans: [string, string, string][] = [
-  ['廣告代操', '團隊規劃、投放與優化，並以雲端即時報表呈現成效。這是電商救星的服務方式。', '/services/managed'],
+  ['廣告代操', '團隊規劃、投放與優化，並以雲端即時報表呈現成效。這是 J Lab廣告研究所的服務方式。', '/services/managed'],
   ['素材與文案', '由團隊製作並用於代操。是否可單獨委託尚未公布。', '/services/creative'],
   ['廣告健檢', '團隊檢視現有廣告，並可接續代操。不是只交建議讓客戶自己改。', '/services/ad-checkup'],
   ['代理商合作', '歡迎廣告代理商洽談。合作條件與價格尚未公布。', '/agency'],
@@ -23,14 +23,14 @@ const rows: [string, string][] = [
 ];
 const faqs = [
   { q: '價格是多少？', a: '方案洽詢，目前沒有公開價格。', todo: TODO.price },
-  { q: '有免費版或自助方案嗎？', a: '沒有。電商救星不提供讓客戶自己操作的免費工具或自助投廣方案。' },
+  { q: '有免費版或自助方案嗎？', a: '沒有。J Lab廣告研究所不提供讓客戶自己操作的免費工具或自助投廣方案。' },
   { q: '你們提供代理儲值或代開廣告帳號嗎？', a: '不提供代客開帳號，也不承諾代理儲值。發票尚未決定，不承諾開立。', todo: [TODO.invoice, TODO.adSpend] },
   { q: '代理商合作怎麼計價？', a: '合作條件、分潤與價格都尚未公布。', todo: TODO.price },
 ];
 ---
 <Base
   title="合作方式"
-  description="電商救星的合作方式：廣告代操、素材與文案、廣告健檢與代理商合作。價格皆為方案洽詢，沒有公開售價。"
+  description="J Lab廣告研究所的合作方式：廣告代操、素材與文案、廣告健檢與代理商合作。價格皆為方案洽詢，沒有公開售價。"
   breadcrumbs={[{ name: '合作方式', href: '/pricing' }]}
   jsonLd={faqJsonLd(faqs)}
 >
@@ -65,7 +65,7 @@ const faqs = [
   <section class="section"><div class="container" style="max-width:760px">
     <h2>廣告費怎麼付：先建立觀念</h2>
     <p>廣告費可以自己用信用卡付給平台，也有業者提供代理儲值。兩種方式在憑證、手續費、帳號控制權與稅務處理上不同，沒有哪一種一定比較好。</p>
-    <p>這段只是觀念說明。電商救星<strong>不提供代客開帳號</strong>，也<strong>不承諾</strong>代理儲值或代收廣告費。<Todo>{TODO.adSpend}</Todo><Todo>{TODO.invoice}</Todo></p>
+    <p>這段只是觀念說明。J Lab廣告研究所<strong>不提供代客開帳號</strong>，也<strong>不承諾</strong>代理儲值或代收廣告費。<Todo>{TODO.adSpend}</Todo><Todo>{TODO.invoice}</Todo></p>
     <div class="note"><p style="margin:0">稅務與發票內容僅為一般觀念整理，不構成稅務意見。<Todo>{TODO.tax}</Todo></p></div>
     <p style="margin-top:1rem"><a class="more-link" href={withBase('/blog/card-payment-vs-agency-topup')}>閱讀完整說明：自己刷卡付廣告費和透過代理儲值差在哪？ →</a></p>
   </div></section>

@@ -3,7 +3,7 @@ title: FB／IG 廣告素材尺寸整理：貼文、限時動態、Reels
 description: 貼文、限時動態、Reels 要用什麼比例的素材？整理常見的版位比例與安全區概念，附上查證提醒。
 category: 素材與文案
 pubDate: 2026-12-11
-author: 電商救星編輯部
+author: J Lab廣告研究所編輯部
 cover: /covers/fb-ig-creative-sizes.jpg
 coverAlt: 桌上擺著方形、直式、橫式等不同比例的陶杯照片和手機，象徵素材尺寸
 draft: false
@@ -70,4 +70,4 @@ draft: false
 
 ---
 
-**下一步**：需要團隊依產品規劃素材並投放時，歡迎預約電商救星的代操諮詢。
+**下一步**：需要團隊依產品規劃素材並投放時，歡迎預約 J Lab廣告研究所的代操諮詢。

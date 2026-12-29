@@ -3,7 +3,7 @@ title: Google 搜尋廣告適合哪些電商商品？
 description: Google 搜尋廣告抓的是「已經在找東西的人」。哪些商品適合？哪些不適合？用幾個判斷問題幫你評估。
 category: Google 廣告
 pubDate: 2026-12-13
-author: 電商救星編輯部
+author: J Lab廣告研究所編輯部
 cover: /covers/google-search-ads-for-ecommerce.jpg
 coverAlt: 筆電顯示模糊的搜尋結果頁，旁邊擺著商品和出貨紙箱
 draft: false
@@ -56,4 +56,4 @@ draft: false
 
 ---
 
-**下一步**：不確定要不要投搜尋廣告？把商品與預算告訴我們，電商救星的團隊可以評估並代為規劃、投放。歡迎預約代操諮詢。
+**下一步**：不確定要不要投搜尋廣告？把商品與預算告訴我們，J Lab廣告研究所的團隊可以評估並代為規劃、投放。歡迎預約代操諮詢。

@@ -5,11 +5,13 @@ import { writeFileSync } from 'node:fs';
 
 const bannerDir = resolve(dirname(fileURLToPath(import.meta.url)), 'banners');
 const outDir = resolve(bannerDir, '../../public/banners');
+const publicDir = resolve(bannerDir, '../../public');
 const sizes = {
   'hero-desktop': [1920, 720],
   'hero-mobile': [780, 980],
   'blog-desktop': [1920, 440],
   'blog-mobile': [780, 780],
+  og: [1200, 630],
 };
 const files = {
   'hero-desktop': 'promo-hero-desktop.jpg',
@@ -37,6 +39,7 @@ const script = `
 from PIL import Image
 from pathlib import Path
 out = Path(${JSON.stringify(outDir)})
+public = Path(${JSON.stringify(publicDir)})
 sizes = ${JSON.stringify(sizes)}
 files = ${JSON.stringify(files)}
 for name, filename in files.items():
@@ -46,6 +49,10 @@ for name, filename in files.items():
     dest = out / filename
     im.save(dest, "JPEG", quality=90, optimize=True)
     print(dest.name, im.size)
+og = Image.open("/tmp/og.png").convert("RGB")
+og = og.crop((0, 0, min(1200, og.width), min(630, og.height)))
+og.save(public / "og-default.jpg", "JPEG", quality=90, optimize=True)
+print("og-default.jpg", og.size)
 `;
 writeFileSync('/tmp/banners-to-jpg.py', script);
 const conv = spawnSync('python3', ['/tmp/banners-to-jpg.py'], { stdio: 'inherit' });

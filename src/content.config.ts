@@ -9,7 +9,7 @@ const blog = defineCollection({
     category: z.enum(['新手入門', 'Meta 廣告', 'Google 廣告', '素材與文案', 'AI 工具']),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
-    author: z.string().default('電商救星編輯部'),
+    author: z.string().default('J Lab廣告研究所編輯部'),
     cover: z.string(),
     coverAlt: z.string(),
     featured: z.boolean().default(false),
