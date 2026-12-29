@@ -5,7 +5,6 @@
 
 /** 畫面上顯示「【待確認】」黃色標籤時使用的文字 */
 export const TODO = {
-  domain: '【待確認：網域】',
   price: '【待確認：方案與價格】',
   invoice: '【待確認：發票】',
   adSpend: '【待確認：廣告費支付方式】',
@@ -129,9 +128,8 @@ export const site = {
   description:
     'J Lab廣告研究所提供廣告代操。操作經驗 10 年以上的團隊，結合第一方與第三方數據和 AI 演算法，替客戶規劃、投放與優化，並以雲端即時報表呈現成效。客戶以大型客戶為主，也歡迎廣告代理商合作。',
   locale: 'zh-Hant-TW',
-  // 【待確認：網域】正式網域尚未決定。預覽站原點與 astro.config.mjs 的 site 一致，
-  // 頁面實際路徑還要加上 base：/dianshang-jiuxing-preview
-  siteUrl: 'https://jimopq.github.io',
+  // 正式網域（apex）。與 astro.config.mjs 的 site 一致；網站從網域根路徑提供。
+  siteUrl: 'https://jlab.com.tw',
   // Logo 已換成 J lab. 字標；主色仍為暫定中性色（色碼在 src/styles/global.css）
   logoText: '廣告研究所',
   // 【待確認：LINE 連結】確定後填入 https://lin.ee/xxxx；目前 href="#"

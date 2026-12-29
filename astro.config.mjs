@@ -1,13 +1,14 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// 【待確認：網域】正式網域尚未決定。
-// 這份 repo 是 GitHub Pages 專案站預覽，不是正式網域。
-// site 用 Pages 使用者站原點；實際頁面在 base 子路徑下。
-// 正式網域決定後，請同步修改此處、src/config/site.ts 的 siteUrl，以及 public/robots.txt。
+// 正式網域 https://jlab.com.tw（apex）。網站從網域根路徑提供，不設 base。
+// 若改網域，請同步修改 src/config/site.ts 的 siteUrl、public/robots.txt 與 public/CNAME。
 export default defineConfig({
-  site: 'https://jimopq.github.io',
-  base: '/dianshang-jiuxing-preview',
+  site: 'https://jlab.com.tw',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
 });

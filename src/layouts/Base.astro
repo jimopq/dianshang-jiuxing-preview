@@ -47,8 +47,6 @@ const companyRows: [string, string][] = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <!-- 預覽站暫不收錄。換上正式網域、準備公開時再移除此標籤。 -->
-    <meta name="robots" content="noindex" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={withBase('/favicon.ico')} sizes="any" />
     <link rel="icon" type="image/png" href={withBase('/favicon-32.png')} sizes="32x32" />
@@ -131,7 +129,7 @@ const companyRows: [string, string][] = [
             <span>{site.name}</span>
           </a>
           <p>{site.description}</p>
-          <p><Todo>{TODO.brand}</Todo><Todo>{TODO.domain}</Todo></p>
+          <p><Todo>{TODO.brand}</Todo></p>
         </div>
         {footerGroups.map((g) => (
           <div>
