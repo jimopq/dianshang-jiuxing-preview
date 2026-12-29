@@ -2,7 +2,9 @@
 
 廣告代操服務的官網。使用 Astro 靜態輸出（`output: 'static'`）、Markdown + Content Collections、純 CSS。2026-12-15 起改為全程代操：不提供自助投廣、不提供代客開帳號。可寫上網站的事實只有操作經驗 10 年以上、客戶以大型客戶為主、歡迎廣告代理商合作。`J-Lab廣告研究所-官網規劃.md` 開頭有改版說明，下文若與網站衝突，以網站現文為準。
 
-> 這份 repo 是 **GitHub Pages 預覽**，不是正式網域，也沒有綁定自訂網域。預覽網址為 `https://jimopq.github.io/dianshang-jiuxing-preview/`。Astro `base` 為 `/dianshang-jiuxing-preview`。正式網域仍【待確認】。
+> 正式網域為 **https://jlab.com.tw**（apex）。Astro `site` 為 `https://jlab.com.tw`，網站從網域根路徑提供。`www.jlab.com.tw` 在 GitHub Pages 設定 apex 自訂網域且 DNS 正確時會自動轉到 apex。報表系統在 `reports.jlab.com.tw`，不在此 repo。
+
+先前 GitHub Pages 預覽網址為 `https://jimopq.github.io/dianshang-jiuxing-preview/`（base `/dianshang-jiuxing-preview`，並帶 noindex）。
 
 ## 本機開發與預覽
 
@@ -43,8 +45,8 @@ draft: false   # true 則不會出現在列表與建置結果
 ## 專案結構
 
 ```
-astro.config.mjs        站點設定（site 為佔位網域）
-public/                 robots.txt、favicon、logo、og-default.jpg、covers/（封面圖）
+astro.config.mjs        站點設定（site 為 https://jlab.com.tw）
+public/                 robots.txt、CNAME、favicon、logo、og-default.jpg、covers/（封面圖）
 scripts/gen-covers.mjs  產生封面佔位 SVG
 src/config/site.ts      全站設定與所有【待確認】項目（集中在此）
 src/content.config.ts   文章 collection 與 schema
@@ -91,12 +93,12 @@ draft: false
 
 | 項目 | 目前狀態 | 修改位置 |
 | --- | --- | --- |
-| 網域 | 正式網域未定。預覽用 `https://jimopq.github.io`，頁面在 base `/dianshang-jiuxing-preview` | `astro.config.mjs`、`site.ts`、`public/robots.txt` |
+| 網域 | 正式網域 `https://jlab.com.tw`，從根路徑提供 | `astro.config.mjs`、`site.ts`、`public/robots.txt`、`public/CNAME` |
 | 方案與價格 | 顯示「方案洽詢」，不含任何價格；方案名稱為草稿 | `src/pages/pricing.astro` |
 | 代客開帳號 | 已確定不提供，不再標成可洽詢 | `src/config/faq.ts`、各服務頁 |
 | 發票 | 尚未決定，不承諾 | `site.ts` 的 `TODO.invoice` |
 | 廣告費支付／儲值 | 尚未決定，不承諾代收或儲值 | `site.ts` 的 `TODO.adSpend` |
-| 部署位置 | 此 repo 的 GitHub Pages 預覽（GitHub Actions）。正式環境未定，未裝任何 adapter | `.github/workflows/pages.yml` |
+| 部署位置 | GitHub Pages（GitHub Actions workflow）。自訂網域需在 repo Settings > Pages 設定；未裝任何 adapter | `.github/workflows/pages.yml`、`public/CNAME` |
 | 主色 | 中性暫定色；logo 已換成 J lab. 字標 | `src/styles/global.css`、`public/logo.png` |
 | 諮詢表單接收方式 | action 留空，不會送出 | `site.ts` 的 `formAction`、`contact.astro` |
 | LINE 官方帳號連結 | `href="#"` | `site.ts` 的 `lineUrl` |
