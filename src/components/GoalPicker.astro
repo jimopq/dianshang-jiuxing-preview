@@ -2,20 +2,20 @@
 import Icon from './Icon.astro';
 import { withBase } from '../config/paths';
 const goals = [
-  { id: 'see', icon: 'eye', label: '讓更多人先看到' },
-  { id: 'search', icon: 'search', label: '有人搜尋時被找到' },
-  { id: 'video', icon: 'play', label: '用短影片吸引注意' },
-  { id: 'return', icon: 'chat', label: '讓舊客人再回來' },
+  { id: 'see', icon: 'eye', label: '提升曝光' },
+  { id: 'search', icon: 'search', label: '關鍵字廣告' },
+  { id: 'video', icon: 'play', label: '短影音廣告' },
+  { id: 'return', icon: 'chat', label: '再行銷' },
 ];
 ---
 <section class="section" id="goal-tool">
   <div class="container">
     <div class="section-head">
-      <p class="kicker">小工具</p>
-      <h2>你現在最想先做到哪一件？</h2>
+      <p class="kicker">平台選擇</p>
+      <h2>哪個廣告平台適合你？</h2>
     </div>
     <div class="goal-picker" data-goal-picker>
-      <div class="goal-options" role="group" aria-label="選擇目標">
+      <div class="goal-options" role="group" aria-label="選擇廣告目標">
         {goals.map((g, i) => (
           <button type="button" data-goal={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>
             <Icon name={g.icon} />
@@ -25,18 +25,18 @@ const goals = [
       </div>
       <div class="goal-result" data-goal-result>
         <div class="goal-journey">
-          <span class="on">先被看見</span>
+          <span class="on">曝光</span>
           <i></i>
-          <span>有人點進來</span>
+          <span>點擊</span>
           <i></i>
-          <span>再決定下一步</span>
+          <span>轉換</span>
         </div>
-        <p class="kicker">可以先看</p>
+        <p class="kicker">建議平台</p>
         <h3>Meta</h3>
-        <p>適合先讓新客人認識商品。</p>
-        <a class="more-link" href={withBase('/platforms/meta')}>看 Meta 說明 →</a>
+        <p>適合以圖片與影片提升曝光，讓潛在客人認識商品。</p>
+        <a class="more-link" href={withBase('/platforms/meta')}>Meta 廣告說明 →</a>
       </div>
-      <p class="tool-note">這是一般方向，實際投放仍由團隊依產品和目標規劃。</p>
+      <p class="tool-note">此為一般說明。實際投放平台依產品與目標，由團隊規劃。</p>
     </div>
   </div>
 </section>
@@ -45,12 +45,12 @@ const goals = [
   if (root) {
     const result = root.querySelector('[data-goal-result]');
     const copy = {
-      see: { title: 'Meta', text: '適合先讓新客人認識商品。', href: '/platforms/meta', on: 0 },
-      search: { title: 'Google', text: '適合已經有人在找的商品或品牌。', href: '/platforms/google', on: 1 },
-      video: { title: 'TikTok', text: '適合能用影片講清楚的商品。', href: '/platforms/tiktok', on: 0 },
-      return: { title: 'LINE', text: '適合把已經認識你的客人找回來。', href: '/platforms/line', on: 2 },
+      see: { title: 'Meta', text: '適合以圖片與影片提升曝光，讓潛在客人認識商品。', href: '/platforms/meta', on: 0 },
+      search: { title: 'Google', text: '適合投放關鍵字廣告，接觸正在搜尋商品或品牌的人。', href: '/platforms/google', on: 1 },
+      video: { title: 'TikTok', text: '適合以短影音介紹商品的使用情境。', href: '/platforms/tiktok', on: 0 },
+      return: { title: 'LINE', text: '適合對既有客人做再行銷與活動通知。', href: '/platforms/line', on: 2 },
     };
-    const labels = ['先被看見', '有人點進來', '再決定下一步'];
+    const labels = ['曝光', '點擊', '轉換'];
     root.querySelectorAll('[data-goal]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-goal');
@@ -58,7 +58,7 @@ const goals = [
         if (!item || !result) return;
         root.querySelectorAll('[data-goal]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         const journey = labels.map((label, i) => `<span class="${i <= item.on ? 'on' : ''}">${label}</span>${i < 2 ? '<i></i>' : ''}`).join('');
-        result.innerHTML = `<div class="goal-journey">${journey}</div><p class="kicker">可以先看</p><h3>${item.title}</h3><p>${item.text}</p><a class="more-link" href="${item.href}">看 ${item.title} 說明 →</a>`;
+        result.innerHTML = `<div class="goal-journey">${journey}</div><p class="kicker">建議平台</p><h3>${item.title}</h3><p>${item.text}</p><a class="more-link" href="${item.href}">${item.title} 廣告說明 →</a>`;
       });
     });
   }

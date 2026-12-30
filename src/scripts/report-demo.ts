@@ -392,7 +392,7 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
 
   const renderFinding = () => {
     const hint = root.querySelector('[data-finding-hint]')!;
-    hint.textContent = `截至 ${DATA_THROUGH.replace(/-/g, '/')}｜Wave3 全平台示意洞察`;
+    hint.textContent = `截至 ${DATA_THROUGH.replace(/-/g, '/')}｜Wave3 全平台示意說明`;
     const list = root.querySelector('[data-finding]')!;
     list.innerHTML = DATA.findings
       .map((f, i) => `<li><span>${i + 1}</span><div><b>${f.title}</b><p>${f.content}</p></div></li>`)

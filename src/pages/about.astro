@@ -8,52 +8,47 @@ import { withBase } from '../config/paths';
 ---
 <Base
   title="關於 J Lab廣告研究所"
-  description="J Lab廣告研究所是廣告代操服務。操作經驗 10 年以上，客戶以大型客戶為主，也歡迎廣告代理商合作。"
+  description="J Lab廣告研究所提供廣告代操。操作經驗 10 年以上，客戶以大型客戶為主，也歡迎廣告代理商合作。"
   breadcrumbs={[{ name: '關於', href: '/about' }]}
 >
-  <PageHero kicker="關於我們" title="關於 J Lab廣告研究所" lead={`${facts.years}。廣告由專業團隊代操，${facts.clients}。`} />
+  <PageHero kicker="關於我們" title="J Lab廣告研究所" lead="廣告代操服務。操作經驗 10 年以上。" />
 
   <section class="section"><div class="container grid cols-2">
     <div class="card">
-      <h2>我們做什麼</h2>
-      <p>廣告代操，就是把想怎麼投、實際投放、看數字、再調整，交給一個團隊來做。J Lab廣告研究所替客戶操作廣告，你透過專業雲端即時報表看成效。</p>
-      <p>判斷時會用到第一方與第三方數據，以及 AI 演算法。演算法協助團隊規劃與分析，投放仍由人員執行。</p>
+      <h2>服務內容</h2>
+      <p>團隊負責廣告規劃、投放與優化。客戶以雲端即時報表查看花費與轉換。</p>
+      <p>規劃與分析會使用第一方數據、第三方數據與 AI 演算法，投放由團隊執行。</p>
     </div>
     <div class="card">
-      <h2>為什麼是代操</h2>
-      <p>需要的是能負責過程的團隊：有人規劃、有人投放、有人盯著調整，並且用報表說清楚。</p>
-      <p>{facts.years}。我們不提供代客開帳號。</p>
+      <h2>代操方式</h2>
+      <p>從規劃、上線到後續優化，由同一組團隊負責，並以報表說明成效。</p>
+      <p>本服務不包含代客開立廣告帳號。</p>
     </div>
   </div></section>
 
   <section class="section alt" id="clients"><div class="container">
     <h2>客戶</h2>
-    <p>{facts.clients}。客戶名稱、logo、產業名單、案例與客戶數量，需取得授權後才公開。</p>
+    <p>{facts.clients}。</p>
   </div></section>
 
   <section class="section" id="agency"><div class="container">
     <h2>代理商合作</h2>
-    <p>也歡迎廣告代理商合作。若你已經有客戶，希望由 J Lab廣告研究所的團隊負責投放與優化，可以來信諮詢。</p>
-    <p><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
+    <p>歡迎廣告代理商合作。若已有客戶，並希望由我們的團隊負責投放與優化，可以來信洽詢。</p>
+    <p><a class="more-link" href={withBase('/agency')}>代理商合作說明 →</a></p>
   </div></section>
 
   <section class="section alt" id="store"><div class="container">
-    <h2>開店的人</h2>
-    <p>若你需要客人在 LINE 裡自己選時段，可以先看開店神器。想要更多新客，還能搭配廣告代操。</p>
-    <p><a class="more-link" href={withBase('/store-tools')}>看開店神器 →</a></p>
+    <h2>開店神器</h2>
+    <p>需要 LINE 線上預約的店家，可使用開店神器。若要增加新客，可再搭配廣告代操。</p>
+    <p><a class="more-link" href={withBase('/store-tools')}>開店神器 →</a></p>
   </div></section>
 
   <section class="section"><div class="container">
     <h2>團隊</h2>
-    <p>{facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化。</p>
+    <p>廣告由 J Lab廣告研究所的團隊規劃、投放與優化。</p>
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>品牌名稱</h2>
-    <p>品牌名稱為「J Lab廣告研究所」。</p>
-  </div></section>
-
-  <section class="section"><div class="container">
     <h2>營運公司</h2>
     <p>J Lab廣告研究所由{company.name}營運。</p>
     <CompanyInfo />
