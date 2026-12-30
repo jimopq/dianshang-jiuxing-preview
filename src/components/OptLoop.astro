@@ -1,18 +1,18 @@
 ---
 import Icon from './Icon.astro';
 const steps = [
-  { icon: 'chart', title: '看數據', text: '先看自己帳號裡的結果，也參考平台上的訊號。' },
-  { icon: 'spark', title: '找出要改的地方', text: 'AI 幫忙整理方向，最後由團隊判斷。' },
-  { icon: 'check', title: '團隊調整投放', text: '設定和素材由我們來改，你不用進後台。' },
-  { icon: 'report', title: '用報表說明', text: '你看花費和成效，我們把下一步講清楚。' },
+  { icon: 'chart', title: '數據分析', text: '檢視廣告帳號的投放與轉換數據，並參考平台提供的成效訊號。' },
+  { icon: 'spark', title: 'AI 規劃', text: 'AI 協助規劃與分析，最終判斷由團隊負責。' },
+  { icon: 'check', title: '投放優化', text: '廣告設定與素材更新由團隊執行。' },
+  { icon: 'report', title: '成效報表', text: '客戶以報表查看花費與轉換，並閱讀優化說明。' },
 ];
 ---
 <section class="section alt" id="loop">
   <div class="container">
     <div class="section-head">
-      <p class="kicker">合作之後</p>
-      <h2>廣告投出去，還會一直調整</h2>
-      <p class="lead">AI 協助規劃與分析，最後由團隊判斷。</p>
+      <p class="kicker">投放期間</p>
+      <h2>廣告上線後持續優化</h2>
+      <p class="lead">AI 協助規劃與分析，最終判斷由團隊負責。</p>
     </div>
     <div class="opt-loop" data-opt-loop>
       <div class="loop-stage">
@@ -29,11 +29,10 @@ const steps = [
         ))}
         <div class="loop-core">
           <Icon name="spark" />
-          <strong data-loop-core>看數據</strong>
+          <strong data-loop-core>數據分析</strong>
         </div>
       </div>
       <div class="loop-panel" data-loop-panel>
-        <p class="kicker">這一步在做什麼</p>
         <h3>{steps[0].title}</h3>
         <p>{steps[0].text}</p>
       </div>
@@ -47,10 +46,10 @@ const steps = [
     const core = root.querySelector('[data-loop-core]');
     const progress = root.querySelector('[data-loop-progress]');
     const steps = [
-      ['看數據', '先看自己帳號裡的結果，也參考平台上的訊號。'],
-      ['找出要改的地方', 'AI 幫忙整理方向，最後由團隊判斷。'],
-      ['團隊調整投放', '設定和素材由我們來改，你不用進後台。'],
-      ['用報表說明', '你看花費和成效，我們把下一步講清楚。'],
+      ['數據分析', '檢視廣告帳號的投放與轉換數據，並參考平台提供的成效訊號。'],
+      ['AI 規劃', 'AI 協助規劃與分析，最終判斷由團隊負責。'],
+      ['投放優化', '廣告設定與素材更新由團隊執行。'],
+      ['成效報表', '客戶以報表查看花費與轉換，並閱讀優化說明。'],
     ];
     const circ = 2 * Math.PI * 108;
     const paint = (i) => {
@@ -66,7 +65,7 @@ const steps = [
         const item = steps[i];
         if (!item || !panel) return;
         root.querySelectorAll('[data-step]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        panel.innerHTML = `<p class="kicker">這一步在做什麼</p><h3>${item[0]}</h3><p>${item[1]}</p>`;
+        panel.innerHTML = `<h3>${item[0]}</h3><p>${item[1]}</p>`;
         if (core) core.textContent = item[0];
         paint(i);
       });

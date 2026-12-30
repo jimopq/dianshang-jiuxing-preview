@@ -14,11 +14,11 @@ import { withBase } from '../../config/paths';
 const why = [
   ['有經驗的團隊', `${facts.years}。規劃、投放、優化都由團隊負責。`],
   ['數據與演算法', '結合第一方與第三方數據，並用 AI 演算法協助判斷。'],
-  ['看得懂的報表', '你看成效，不用自己讀一整個廣告後台。'],
+  ['雲端即時報表', '客戶以報表查看花費與轉換。'],
   ['大型客戶與代理商', `${facts.clients}。也歡迎廣告代理商合作。`],
 ];
 const faqs = [
-  { q: '我該從哪裡開始？', a: '先預約代操諮詢，說明產品、預算與目標。我們會說明目前的合作方式。' },
+  { q: '如何開始合作？', a: '預約代操諮詢，並說明產品、預算與目標。' },
   { q: '廣告由誰操作？', a: '由 J Lab廣告研究所的團隊規劃、投放與優化。' },
   { q: '會幫我開廣告帳號嗎？', a: '不會。J Lab廣告研究所不代客開立廣告帳號。' },
 ];
@@ -29,7 +29,7 @@ const faqs = [
   breadcrumbs={[{ name: '服務總覽', href: '/services' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero kicker="代操服務" title="把廣告交給團隊來做" lead={`${facts.years}。由團隊規劃、投放、優化，你用雲端即時報表看成效。`} />
+  <PageHero kicker="代操服務" title="服務項目" lead="團隊負責規劃、投放與優化，客戶以雲端即時報表查看成效。" />
 
   <section class="section"><div class="container">
     <h2>服務內容</h2>
@@ -48,7 +48,7 @@ const faqs = [
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>為什麼交給 J Lab廣告研究所</h2>
+    <h2>服務特色</h2>
     <div class="grid cols-2">{why.map(([t, d]) => <div class="card"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}</div>
   </div></section>
 

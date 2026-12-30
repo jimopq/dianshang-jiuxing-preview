@@ -8,7 +8,7 @@ import { withBase } from '../config/paths';
 import { faqJsonLd } from '../config/seo';
 
 const plans: [string, string, string][] = [
-  ['廣告代操', '團隊規劃、投放與優化，並以雲端即時報表呈現成效。這是 J Lab廣告研究所的服務方式。', '/services/managed'],
+  ['廣告代操', '團隊規劃、投放與優化，並以雲端即時報表呈現成效。', '/services/managed'],
   ['素材與文案', '由團隊製作並用於代操。', '/services/creative'],
   ['廣告健檢', '團隊檢視現有廣告，並可接續代操。', '/services/ad-checkup'],
   ['代理商合作', '歡迎廣告代理商洽談。', '/agency'],
@@ -16,7 +16,7 @@ const plans: [string, string, string][] = [
 const rows: [string, string, string][] = [
   ['廣告代操', '團隊負責規劃、投放與優化', '依合約或報價單'],
   ['素材與文案', '由團隊製作並用於投放', '依合約或報價單'],
-  ['廣告健檢', '先看現況，可接續代操', '依合約或報價單'],
+  ['廣告健檢', '檢視現況，可接續代操', '依合約或報價單'],
   ['雲端即時報表', '代操期間提供查看', '代操期間提供查看'],
   ['代理商合作', '歡迎來信洽談', '依合約或報價單'],
   ['開店神器', 'LINE 預約與 AI 回覆，給需要預約的店家', '方案洽詢'],
@@ -35,7 +35,7 @@ const faqs = [
   breadcrumbs={[{ name: '合作方式', href: '/pricing' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero kicker="合作方式" title="先看有哪些合作，費用再依合約確認" lead="廣告由團隊完整代操。下面把選項排在一起，方便比較。" />
+  <PageHero kicker="合作方式" title="合作方式與費用" lead="廣告由團隊代操。費用依雙方另行確認的合約或報價單為準。" />
 
   <section class="section"><div class="container">
     <div class="grid cols-2">
@@ -51,21 +51,21 @@ const faqs = [
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>一眼比較</h2>
+    <h2>合作項目</h2>
     <div class="tbl-wrap">
       <table class="tbl compare">
-        <thead><tr><th>項目</th><th>這項在做什麼</th><th>費用</th></tr></thead>
+        <thead><tr><th>項目</th><th>內容</th><th>費用</th></tr></thead>
         <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
-    <p class="meta" style="margin-top:.8rem">費用、合作範圍、付款、退款與代理商條件，{termsNote}{invoiceNote}開店神器方案也先以洽詢說明，頁面上不列出金額。</p>
+    <p class="meta" style="margin-top:.8rem">費用、合作範圍、付款、退款與代理商條件，{termsNote}{invoiceNote}</p>
     <p><a class="more-link" href={withBase('/store-tools')}>看開店神器 →</a></p>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">
-    <h2>廣告費怎麼付：先建立觀念</h2>
+    <h2>廣告費支付方式</h2>
     <p>廣告費可以自己用信用卡付給平台，也有業者提供代理儲值。兩種方式在憑證、手續費、帳號控制權與稅務處理上不同，沒有哪一種一定比較好。</p>
-    <p>這段只是觀念說明。J Lab廣告研究所不提供代客開帳號。</p>
+    <p>以上為一般說明，實際支付方式依合約或報價單。</p>
     <div class="note"><p style="margin:0">稅務與發票內容僅為一般觀念整理，不構成稅務意見。請以主管機關公告與會計師意見為準。</p></div>
     <p style="margin-top:1rem"><a class="more-link" href={withBase('/blog/card-payment-vs-agency-topup')}>閱讀完整說明：自己刷卡付廣告費和透過代理儲值差在哪？ →</a></p>
   </div></section>

@@ -20,19 +20,19 @@ const faqs = [
 ];
 
 const pains = [
-  ['內部沒有投放人力', '需要有人持續規劃、投放與調整，而不是把後台交給窗口自己摸索。'],
-  ['數字看得到，判斷卻不清楚', '花費與轉換散在各平台後台，缺少一份能說明下一步的報表。'],
-  ['素材與受眾難以持續測試', '沒有穩定節奏時，廣告容易停在同一組設定，成效也難以比較。'],
-  ['代理商需要可交付的投放', '已有客戶的代理商，可以把投放與優化交給有經驗的團隊執行。'],
+  ['內部沒有投放人力', '廣告需要專人持續規劃、投放與優化。'],
+  ['成效不易判讀', '花費與轉換分散在各平台後台，缺少一份能對照的報表。'],
+  ['素材測試中斷', '缺少固定節奏時，廣告容易停在同一組設定。'],
+  ['代理商投放需求', '已有客戶的代理商，可將投放與優化委由我們的團隊執行。'],
 ];
 
 const scope = [
-  ['投放規劃', '依產品、目標與預算，整理平台、受眾與素材方向。'],
-  ['素材與文案', '由團隊準備並用於投放測試，再依成效替換。'],
-  ['設定與投放', '由團隊在廣告平台設定並開始投放。'],
-  ['監控與優化', '團隊盯投放節奏與成效，並執行調整。'],
-  ['雲端即時報表', '你查看花費、成效與 Finding（這次的判斷）。'],
-  ['廣告健檢', '已有廣告時，可先由團隊檢視現況，再接續代操。'],
+  ['投放規劃', '依產品、目標與預算，規劃平台、受眾與素材。'],
+  ['素材與文案', '由團隊製作，用於投放測試，並依成效更換。'],
+  ['設定與投放', '由團隊在廣告平台完成設定並上線。'],
+  ['監控與優化', '團隊追蹤投放節奏與成效，並持續優化。'],
+  ['雲端即時報表', '客戶查看花費、轉換與 Finding 說明。'],
+  ['廣告健檢', '已投放的廣告，可由團隊檢視現況後接續代操。'],
 ];
 
 const roles = [
@@ -44,7 +44,7 @@ const roles = [
 ---
 <Base
   title="廣告代操"
-  description="廣告代操就是把規劃、投放與優化交給團隊。J Lab廣告研究所操作經驗 10 年以上，客戶以大型客戶為主。"
+  description="J Lab廣告研究所廣告代操：團隊負責規劃、投放與優化，並以雲端即時報表呈現成效。操作經驗 10 年以上。"
   breadcrumbs={[{ name: '服務總覽', href: '/services' }, { name: '廣告代操', href: '/services/managed' }]}
   jsonLd={faqJsonLd(faqs)}
 >
@@ -52,9 +52,9 @@ const roles = [
     <div class="container hero-banner-inner">
       <div class="hero-banner-copy">
         <p class="hero-brand"><span class="hero-tag">廣告代操</span></p>
-        <h1>完整代操，<br />讓廣告有人<em>負責到底</em></h1>
-        <p class="hero-define">有人幫你投、幫你看，也幫你調整。</p>
-        <p class="hero-lead">{facts.years}。{facts.clients}。</p>
+        <h1>廣告代操</h1>
+        <p class="hero-define">從廣告規劃、投放到成效優化，全程由專人負責，搭配即時報表掌握成效。</p>
+        <p class="hero-lead">{facts.clients}。</p>
         <div class="hero-ctas">
           <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢　→</a>
           <a class="btn btn-ghost-light" href={withBase('/agency')}>代理商合作</a>
@@ -84,8 +84,7 @@ const roles = [
   <section class="section" id="pain">
     <div class="container">
       <div class="section-head">
-        <h2>常見的狀況</h2>
-        <p class="lead">把投放交給團隊，是為了讓規劃、執行與說明都有人負責。</p>
+        <h2>常見狀況</h2>
       </div>
       <div class="grid cols-2 compact-2">
         {pains.map(([t, d]) => (
@@ -101,23 +100,22 @@ const roles = [
   <section class="section alt" id="fit">
     <div class="container">
       <div class="section-head">
-        <h2>比較適合誰，以及目前不提供什麼</h2>
+        <h2>服務對象</h2>
       </div>
       <div class="fit-grid">
         <div class="fit-yes">
           <h3>比較適合</h3>
           <ul>
             <li>需要專業團隊代操的大型客戶與品牌</li>
-            <li>想看報表、但不想自己盯後台的團隊</li>
-            <li>希望投放與優化有人負責的廣告代理商</li>
+            <li>需要以報表掌握成效的品牌團隊</li>
+            <li>需要投放與優化支援的廣告代理商</li>
           </ul>
         </div>
         <div class="fit-no">
-          <h3>目前不是這樣的服務</h3>
+          <h3>服務範圍說明</h3>
           <ul>
-            <li>不是讓你自己登入操作的自助投廣工具</li>
-            <li>不代客開立廣告帳號</li>
-            <li>若你是需要預約的店家，可先看開店神器</li>
+            <li>本服務不包含代客開立廣告帳號</li>
+            <li>需要 LINE 預約的店家，請見開店神器</li>
           </ul>
         </div>
       </div>
@@ -128,7 +126,7 @@ const roles = [
     <div class="container">
       <div class="section-head">
         <h2>服務範圍</h2>
-        <p class="lead">廣告由 J Lab廣告研究所的團隊完整代操。</p>
+        <p class="lead">規劃、素材、投放、優化與報表。</p>
       </div>
       <div class="grid cols-3">
         {scope.map(([t, d]) => (
@@ -148,8 +146,8 @@ const roles = [
   <div id="workflow">
     <WorkflowSteps
       dark
-      title="數據如何帶動投放"
-      lead="第一方數據是你自己帳號累積的結果，第三方數據是平台與外部能提供的訊號。AI 協助整理方向，團隊判斷後執行，你再從報表看到結果與 Finding。"
+      title="數據與 AI"
+      lead="第一方數據來自廣告帳號，第三方數據來自平台與外部訊號。AI 協助規劃與分析，團隊負責判斷與投放。"
     />
   </div>
 
@@ -160,8 +158,8 @@ const roles = [
   <section class="section" id="platforms">
     <div class="container">
       <div class="section-head">
-        <h2>各平台在投放裡的角色</h2>
-        <p class="lead">平台不是各自獨立的清單。團隊依目標決定誰負責引起興趣、誰承接搜尋、誰經營既有客人。</p>
+        <h2>平台分工</h2>
+        <p class="lead">依目標安排曝光、關鍵字廣告、短影音與再行銷。</p>
       </div>
       <div class="grid cols-2 compact-2">
         {roles.map((r) => {

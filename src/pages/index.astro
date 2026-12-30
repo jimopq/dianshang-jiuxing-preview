@@ -21,18 +21,18 @@ const posts = featuredIds.flatMap((id) => {
 });
 
 const pains = [
-  ['eye', '看不懂', '後台數字很多，看完還是不知道下一步。'],
-  ['users', '沒人盯', '廣告開了，卻沒有人持續調整。'],
-  ['chart', '說不清', '錢花了，卻講不清楚花去哪。'],
-  ['chat', '怕術語', '想找人幫忙，又怕一開口都是專有名詞。'],
+  ['eye', '報表難讀', '後台欄位多，不容易看出該先處理哪一項。'],
+  ['users', '缺乏人力', '廣告上線後，內部沒有專人持續優化。'],
+  ['chart', '花費不清', '預算已經支出，卻難以對上曝光與轉換。'],
+  ['chat', '名詞太多', '曝光、轉換、ROAS 需要有人說明。'],
 ];
 const compare = [
-  ['誰來做', '自己摸後台', '我們的團隊來做'],
-  ['經驗', '看內部有沒有人熟', '操作經驗 10 年以上'],
-  ['怎麼判斷', '自己讀各平台數字', 'AI 協助整理，團隊做最後判斷'],
-  ['怎麼看結果', '自己對後台', '打開報表就能看'],
+  ['執行', '自行操作廣告後台', '由代操團隊執行'],
+  ['經驗', '依內部人力而定', '操作經驗 10 年以上'],
+  ['判斷', '自行閱讀各平台數據', 'AI 協助分析，團隊做最終判斷'],
+  ['成效', '自行查看後台', '雲端即時報表'],
 ];
-const homeFaqs = faqs.filter((f) => ['廣告代操是什麼？', '我自己不會操作廣告後台，可以委託嗎？', '客戶怎麼看成效？', '費用怎麼算？'].includes(f.q));
+const homeFaqs = faqs.filter((f) => ['廣告代操是什麼？', '不熟悉廣告後台，可以委託嗎？', '客戶怎麼看成效？', '費用怎麼算？'].includes(f.q));
 const coverTone = ['gold', 'ink', 'coral'];
 ---
 <Base title={site.name} description={site.description}>
@@ -41,7 +41,7 @@ const coverTone = ['gold', 'ink', 'coral'];
   <section class="section" id="pain">
     <div class="container">
       <div class="section-head">
-        <h2>廣告的事，交給有人負責的團隊</h2>
+        <h2>常見投放問題</h2>
       </div>
       <div class="grid cols-2">
         {pains.map(([icon, t, d]) => (
@@ -65,12 +65,12 @@ const coverTone = ['gold', 'ink', 'coral'];
     <div class="container">
       <div class="promo-banner">
         <div>
-          <p class="kicker" style="color:var(--c-gold)">下一步</p>
-          <h2>你顧產品，投放交給我們</h2>
+          <p class="kicker" style="color:var(--c-gold)">代操服務</p>
+          <h2>廣告代操</h2>
           <ul class="promo-points">
-            <li>操作經驗 10 年以上</li>
-            <li>規劃、投放、調整都由團隊處理</li>
-            <li>報表讓你看得懂現在怎樣</li>
+            <li>規劃、投放與優化由團隊負責</li>
+            <li>AI 協助規劃與分析</li>
+            <li>雲端即時報表查看花費與轉換</li>
           </ul>
           <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢</a>
         </div>
@@ -81,28 +81,28 @@ const coverTone = ['gold', 'ink', 'coral'];
   <section class="section alt" id="who">
     <div class="container">
       <div class="section-head">
-        <h2>品牌、代理商，還有開店的人</h2>
-        <p class="lead">{facts.clients}。也歡迎代理商合作。</p>
+        <h2>服務對象</h2>
+        <p class="lead">{facts.clients}，並接受廣告代理商合作。</p>
       </div>
       <div class="who-grid">
         <div class="card who-card">
           <span class="icon-bubble"><Icon name="users" /></span>
-          <h3>想把廣告交出去的品牌</h3>
-          <p>需要有人持續規劃、投放，也想看得懂結果。</p>
+          <h3>品牌客戶</h3>
+          <p>需要專人負責規劃、投放與優化，並以報表掌握成效。</p>
         </div>
         <div class="card who-card">
           <span class="icon-bubble"><Icon name="spark" /></span>
           <h3>廣告代理商</h3>
-          <p>已經有客戶，想把投放交給我們的團隊。</p>
-          <p style="margin:0"><a class="more-link" href={withBase('/agency')}>看合作說明 →</a></p>
+          <p>已有客戶，希望由我們的團隊執行投放與優化。</p>
+          <p style="margin:0"><a class="more-link" href={withBase('/agency')}>代理商合作 →</a></p>
         </div>
       </div>
       <div class="store-entry" id="store-tools">
         <div>
           <p class="kicker">開店神器</p>
-          <h2>客人在 LINE 裡自己選時段</h2>
-          <p>常見問題先由 AI 回覆，設定我們幫你做好。</p>
-          <a class="btn btn-gold" href={withBase('/store-tools')}>看開店神器</a>
+          <h2>LINE 線上預約</h2>
+          <p>客人在 LINE 選擇時段，常見問題由 AI 回覆，設定由我們完成。</p>
+          <a class="btn btn-gold" href={withBase('/store-tools')}>開店神器</a>
         </div>
         <div class="store-phone" aria-hidden="true">
           <div class="store-phone-bar">晴日髮廊</div>
@@ -117,17 +117,17 @@ const coverTone = ['gold', 'ink', 'coral'];
   <section class="section" id="compare">
     <div class="container">
       <div class="section-head">
-        <h2>自己做，還是交給我們</h2>
+        <h2>自行投放與代操</h2>
       </div>
       <div class="compare-board">
         <div class="compare-col">
-          <h3>自己處理</h3>
+          <h3>自行投放</h3>
           {compare.map(([item, diy]) => (
             <div><span>{item}</span><b>{diy}</b></div>
           ))}
         </div>
         <div class="compare-col us">
-          <h3>交給我們</h3>
+          <h3>廣告代操</h3>
           {compare.map(([item, , us]) => (
             <div><span>{item}</span><b>{us}</b></div>
           ))}
@@ -137,8 +137,8 @@ const coverTone = ['gold', 'ink', 'coral'];
         {compare.map(([item, diy, us]) => (
           <div class="compare-row">
             <p>{item}</p>
-            <div><span>自己處理</span><b>{diy}</b></div>
-            <div class="us"><span>交給我們</span><b>{us}</b></div>
+            <div><span>自行投放</span><b>{diy}</b></div>
+            <div class="us"><span>廣告代操</span><b>{us}</b></div>
           </div>
         ))}
       </div>
@@ -151,7 +151,7 @@ const coverTone = ['gold', 'ink', 'coral'];
 
   <section class="section alt">
     <div class="container">
-      <div class="section-head"><h2>想先自己看懂一點</h2></div>
+      <div class="section-head"><h2>廣告教學文章</h2></div>
       <div class="grid cols-3">
         {posts.map((p, i) => (
           <a class="card article-tile" href={withBase(`/blog/${p.id}`)}>
@@ -160,16 +160,16 @@ const coverTone = ['gold', 'ink', 'coral'];
           </a>
         ))}
       </div>
-      <p style="margin-top:1.2rem"><a class="more-link" href={withBase('/blog')}>看所有文章 →</a></p>
+      <p style="margin-top:1.2rem"><a class="more-link" href={withBase('/blog')}>全部文章 →</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="container" style="max-width:760px">
       <Faq items={homeFaqs} title="常見問題" />
-      <p><a class="more-link" href={withBase('/faq')}>看更多問題 →</a></p>
+      <p><a class="more-link" href={withBase('/faq')}>更多問題 →</a></p>
     </div>
   </section>
 
-  <CtaBox title="想把廣告交給我們？" text="來信寫品牌、產品、目標和每月預算就可以。" />
+  <CtaBox />
 </Base>
