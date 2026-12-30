@@ -1,25 +1,21 @@
 ---
-import DataFlowVisual from './DataFlowVisual.astro';
+import HeroVisual from './HeroVisual.astro';
 import { withBase } from '../config/paths';
 ---
 <section class="hero-banner">
   <div class="container hero-banner-inner">
     <div class="hero-banner-copy">
-      <p class="hero-brand">
-        <span class="hero-tag">廣告代操</span>
-      </p>
-      <h1>交給專業團隊，<br />廣告投得<em>有方法</em></h1>
-      <p class="hero-lead">操作經驗 10 年以上。團隊負責規劃、投放與優化，並用雲端即時報表讓你看成效。</p>
-      <div class="hero-ctas">
-        <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢　→</a>
-        <a class="btn btn-ghost-light" href={withBase('/agency')}>代理商合作</a>
-      </div>
-      <ol class="hero-points">
-        <li><span>1</span>專業團隊</li>
-        <li><span>2</span>數據與演算法</li>
-        <li><span>3</span>雲端即時報表</li>
-      </ol>
+      <p class="hero-brand"><span class="hero-tag">廣告代操</span></p>
+      <h1>廣告交給團隊，<br />你只要<em>看懂結果</em></h1>
+      <p class="hero-define">有人幫你投、幫你看，也幫你調整。</p>
     </div>
-    <DataFlowVisual />
+    <HeroVisual />
+    <div class="hero-banner-actions">
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢</a>
+        <a class="btn btn-ghost-light" href="#report-demo">先看示範報表</a>
+      </div>
+      <p class="hero-years">操作經驗 10 年以上 · AI 協助規劃與分析</p>
+    </div>
   </div>
 </section>

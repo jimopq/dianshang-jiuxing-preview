@@ -11,17 +11,17 @@ import { withBase } from '../config/paths';
   description="J Lab廣告研究所是廣告代操服務。操作經驗 10 年以上，客戶以大型客戶為主，也歡迎廣告代理商合作。"
   breadcrumbs={[{ name: '關於', href: '/about' }]}
 >
-  <PageHero title="關於 J Lab廣告研究所" lead={`${facts.years}。廣告由專業團隊代操，${facts.clients}。`} />
+  <PageHero kicker="關於我們" title="關於 J Lab廣告研究所" lead={`${facts.years}。廣告由專業團隊代操，${facts.clients}。`} />
 
   <section class="section"><div class="container grid cols-2">
-    <div>
+    <div class="card">
       <h2>我們做什麼</h2>
-      <p>J Lab廣告研究所替客戶操作廣告。團隊負責規劃、投放與優化，客戶透過專業雲端即時報表看成效。</p>
+      <p>廣告代操，就是把想怎麼投、實際投放、看數字、再調整，交給一個團隊來做。J Lab廣告研究所替客戶操作廣告，你透過專業雲端即時報表看成效。</p>
       <p>判斷時會用到第一方與第三方數據，以及 AI 演算法。演算法協助團隊規劃與分析，投放仍由人員執行。</p>
     </div>
-    <div>
+    <div class="card">
       <h2>為什麼是代操</h2>
-      <p>大型客戶需要的是能負責過程的團隊：有人規劃、有人投放、有人盯著調整，並且用報表說清楚。</p>
+      <p>需要的是能負責過程的團隊：有人規劃、有人投放、有人盯著調整，並且用報表說清楚。</p>
       <p>{facts.years}。我們不提供代客開帳號。</p>
     </div>
   </div></section>
@@ -37,12 +37,18 @@ import { withBase } from '../config/paths';
     <p><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
   </div></section>
 
-  <section class="section alt"><div class="container">
+  <section class="section alt" id="store"><div class="container">
+    <h2>開店的人</h2>
+    <p>若你需要客人在 LINE 裡自己選時段，可以先看開店神器。想要更多新客，還能搭配廣告代操。</p>
+    <p><a class="more-link" href={withBase('/store-tools')}>看開店神器 →</a></p>
+  </div></section>
+
+  <section class="section"><div class="container">
     <h2>團隊</h2>
     <p>{facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化。</p>
   </div></section>
 
-  <section class="section"><div class="container">
+  <section class="section alt"><div class="container">
     <h2>品牌名稱</h2>
     <p>品牌名稱為「J Lab廣告研究所」。</p>
   </div></section>

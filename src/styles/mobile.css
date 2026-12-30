@@ -42,7 +42,6 @@
   .section-head { margin-bottom: .75rem; }
   .hero { padding: 1.2rem 0 1rem; }
   .hero-banner { padding: 1rem 0 1.05rem; }
-  .hero-banner .data-flow,
   .promo-blog-banner .data-flow { display: none; }
   .hero-ctas { margin: .75rem 0 .7rem; }
   .card { padding: .75rem .8rem; }
@@ -73,7 +72,8 @@
   .grid.cols-3,
   .grid.cols-4,
   .grid.compact-2 { grid-template-columns: 1fr 1fr; gap: .65rem; }
-  .grid:has(.post-card) { grid-template-columns: 1fr; }
+  .grid:has(.post-card),
+  .grid:has(.article-tile) { grid-template-columns: 1fr; }
   .workflow-list { grid-template-columns: 1fr 1fr; gap: .65rem; }
   .workflow-card .step-num { width: 1.7rem; height: 1.7rem; margin-bottom: .35rem; font-size: .85rem; }
   .workflow-card h3 { font-size: .98rem; }

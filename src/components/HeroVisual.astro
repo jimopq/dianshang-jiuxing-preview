@@ -1,0 +1,55 @@
+---
+/** 首屏示意儀表板。數字為虛構，無人物、無第三方標誌。 */
+---
+<div class="hero-visual" data-hero-visual aria-hidden="true">
+  <div class="hv-stage">
+    <span class="hv-chip hv-chip-a">Meta</span>
+    <span class="hv-chip hv-chip-b">Google</span>
+    <span class="hv-chip hv-chip-c">TikTok</span>
+    <span class="hv-chip hv-chip-d">LINE</span>
+
+    <div class="hv-back">
+      <p>投放走勢</p>
+      <svg viewBox="0 0 220 78" class="hv-chart">
+        <path class="hv-grid" d="M8 62 H212 M8 40 H212 M8 18 H212" />
+        <path class="hv-line" d="M8 54 C 36 50, 48 28, 72 34 S 112 58, 138 30 S 176 18, 212 24" />
+        <circle class="hv-dot" cx="212" cy="24" r="4" />
+      </svg>
+    </div>
+
+    <div class="hv-front">
+      <div class="hv-front-top">
+        <span>示意</span>
+        <small>ROAS</small>
+      </div>
+      <b data-count="4.51">0.00</b>
+      <p>每花 1 元，大約帶回多少營收</p>
+      <div class="hv-mini">
+        <div><span>花費</span><strong data-count="18">0</strong><em>萬</em></div>
+        <div><span>購買</span><strong data-count="421">0</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  const root = document.querySelector('[data-hero-visual]');
+  if (root) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll('[data-count]').forEach((el) => {
+      const target = Number(el.getAttribute('data-count'));
+      const decimals = String(el.getAttribute('data-count')).includes('.') ? 2 : 0;
+      if (reduce || !Number.isFinite(target)) {
+        el.textContent = target.toFixed(decimals);
+        return;
+      }
+      const start = performance.now();
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / 1100);
+        const eased = 1 - (1 - t) ** 3;
+        el.textContent = (target * eased).toFixed(decimals);
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+</script>

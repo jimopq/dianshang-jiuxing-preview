@@ -5,20 +5,19 @@ import { withBase } from '../config/paths';
 <section class="section report-demo-section" id="report-demo">
   <div class="container report-demo-wrap">
     <div class="section-head">
-      <p class="kicker">雲端即時報表</p>
-      <h2>跨平台投放訊號，收成一份即時報表</h2>
-      <p class="lead">Meta 與 Google 的花費、轉換與 ROAS 匯入同一畫面，團隊再依數據調整投放。</p>
-      <p class="report-demo-note">報表畫面示意，品牌與數字皆為虛構。</p>
+      <p class="kicker">示範報表</p>
+      <h2>點一點，看數字怎麼變</h2>
+      <p class="report-demo-note">畫面與數字都是示意，不是真實客戶成效。</p>
     </div>
 
     <div class="rd" data-report-demo>
       <div class="rd-top">
         <div>
-          <h3 class="rd-title">澄光選物 跨平台廣告成效報告</h3>
-          <p class="rd-sub">Meta + Google 跨平台投放成效總覽</p>
+          <h3 class="rd-title">澄光選物 成效報告</h3>
+          <p class="rd-sub">Meta + Google</p>
         </div>
         <div class="rd-meta">
-          <span class="rd-pill"><span class="rd-live" aria-hidden="true"></span>資料更新至 <strong class="rd-updated">2026/12/14</strong></span>
+          <span class="rd-pill"><span class="rd-live" aria-hidden="true"></span>更新至 <strong class="rd-updated">2026/12/14</strong></span>
           <span class="rd-pill rd-pill-gold">示意數據</span>
         </div>
       </div>
@@ -33,10 +32,22 @@ import { withBase } from '../config/paths';
 
       <div class="rd-kpis" data-kpis></div>
 
+      <div class="rd-plain" data-plain-summary>
+        <p>載入示意數據後，這裡會用一句話說明。</p>
+      </div>
+
+      <details class="rd-change">
+        <summary>
+          <span>這次改了什麼、為什麼</span>
+          <span class="rd-change-cue" aria-hidden="true"></span>
+        </summary>
+        <p>虛構品牌示範：搜尋廣告表現較好，再行銷的購買成本較低。團隊會把預算移往比較有效的地方，並更換表現較弱的素材。</p>
+      </details>
+
       <section class="rd-card">
         <div class="rd-sec-h">
-          <h3>廣告成效趨勢</h3>
-          <p data-trend-hint>每日數據｜預設花費 vs ROAS，最多選擇 2 項指標</p>
+          <h3>成效趨勢</h3>
+          <p data-trend-hint>每日數據</p>
         </div>
         <div class="rd-chips" data-chips></div>
         <div class="rd-chart"><canvas data-trend></canvas></div>
@@ -44,7 +55,7 @@ import { withBase } from '../config/paths';
 
       <section class="rd-card rd-finding">
         <div class="rd-sec-h">
-          <h3>Finding</h3>
+          <h3>這次的判斷</h3>
           <p data-finding-hint></p>
         </div>
         <ol data-finding></ol>
@@ -52,7 +63,7 @@ import { withBase } from '../config/paths';
       </section>
 
       <details class="rd-more">
-        <summary>展開受眾分析與波段比較</summary>
+        <summary>看受眾與波段比較</summary>
         <div class="rd-more-body">
           <section class="rd-card">
             <div class="rd-sec-h">
@@ -80,7 +91,7 @@ import { withBase } from '../config/paths';
     </div>
 
     <p class="report-demo-cta">
-      <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢　→</a>
+      <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢</a>
     </p>
   </div>
 </section>

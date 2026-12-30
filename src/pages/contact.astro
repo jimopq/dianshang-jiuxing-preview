@@ -1,45 +1,66 @@
 ---
 import Base from '../layouts/Base.astro';
 import CompanyInfo from '../components/CompanyInfo.astro';
+import PageHero from '../components/PageHero.astro';
 import { company, consultMailto, agencyMailto } from '../config/site';
+import { storeToolsMailto } from '../config/store-tools';
 import { withBase } from '../config/paths';
 ---
 <Base
   title="聯絡與代操諮詢"
-  description="預約 J Lab廣告研究所代操諮詢。來信說明品牌或公司、產品、目標與每月預算。廣告代理商也可以從這裡聯絡。"
+  description="預約 J Lab廣告研究所代操諮詢。來信說明品牌或公司、產品、目標與每月預算。廣告代理商與店家也可以從這裡聯絡。"
   breadcrumbs={[{ name: '聯絡', href: '/contact' }]}
 >
-  <section class="hero contact-hero"><div class="container">
-    <h1>預約代操諮詢</h1>
-    <p class="lead">來信告訴我們品牌或公司、產品、目標與每月預算。廣告代理商也可以從這裡聯絡。</p>
-    <p><a class="more-link" href={withBase('/agency')}>先看代理商合作說明 →</a></p>
-  </div></section>
+  <PageHero kicker="聯絡" title="預約代操諮詢" lead="來信寫品牌或公司、產品、目標與每月預算就可以。">
+    <p><a class="more-link" href={withBase('/agency')} style="color:#f7e3a3">先看代理商合作說明 →</a></p>
+  </PageHero>
   <section class="section"><div class="container grid cols-2">
     <div>
       <div class="card">
-        <h2>代操諮詢</h2>
-        <p>寫信給我們即可。下方按鈕會帶入一份簡短範本，方便你直接補上資料。</p>
+        <h2>來信可以先寫這些</h2>
+        <ul class="consult-covers">
+          <li>品牌或公司、產品</li>
+          <li>你想達成的目標</li>
+          <li>每月預算</li>
+          <li>若是代理商或店家，也可以直接註明</li>
+        </ul>
+        <p>我們會依這些資訊說明是否適合合作。費用與合作範圍，依雙方另行確認的合約或報價單為準。</p>
+      </div>
+      <div class="card mail-help">
+        <h2>幫你寫好信件草稿</h2>
+        <p>資料只留在你的瀏覽器，按下去會打開你自己的信箱。本站不會收下這些欄位。</p>
+        <form class="form" id="mail-composer">
+          <label for="mail-kind">我想談</label>
+          <select id="mail-kind">
+            <option value="consult">廣告代操</option>
+            <option value="agency">代理商合作</option>
+            <option value="store">開店神器</option>
+          </select>
+          <label for="mail-name">品牌、公司或店名</label>
+          <input id="mail-name" name="name" autocomplete="organization" />
+          <label for="mail-product">產品或服務</label>
+          <input id="mail-product" name="product" />
+          <label for="mail-goal">目標</label>
+          <input id="mail-goal" name="goal" />
+          <label for="mail-budget">每月預算（若已知）</label>
+          <input id="mail-budget" name="budget" />
+          <label for="mail-note">其他想說明的內容</label>
+          <textarea id="mail-note" name="note"></textarea>
+          <p style="margin-top:1rem"><button class="btn btn-gold" type="submit">用這些資料寫信</button></p>
+        </form>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h2>也可以直接寫信</h2>
+        <p>下方按鈕會帶入一份簡短範本，方便你直接補上資料。</p>
         <p class="copy-row">
           <span>Email：</span>
           <code id="contact-email">{company.email}</code>
           <button class="btn ghost copy-btn" type="button" data-copy="contact-email">複製 Email</button>
         </p>
-        {company.address && (
-          <p class="copy-row">
-            <span>地址：</span>
-            <code id="contact-address">{company.address}</code>
-            <button class="btn ghost copy-btn" type="button" data-copy="contact-address">複製地址</button>
-          </p>
-        )}
         <div class="btn-row" style="margin-top:1rem">
           <a class="btn" href={consultMailto}>寫信預約代操諮詢</a>
-        </div>
-      </div>
-      <div class="card" style="margin-top:1rem">
-        <h2>代理商合作</h2>
-        <p>若你是廣告代理商，想把投放與優化交給我們的團隊，也可以直接來信。</p>
-        <div class="btn-row">
-          <a class="btn" href={agencyMailto}>寫信洽談代理商合作</a>
+          <a class="btn ghost" href={agencyMailto}>寫信洽談代理商合作</a>
+          <a class="btn ghost" href={storeToolsMailto}>寫信洽詢開店神器</a>
         </div>
       </div>
     </div>
@@ -49,7 +70,7 @@ import { withBase } from '../config/paths';
       </div>
     </div>
   </div></section>
-  <script is:inline>
+  <script is:inline define:vars={{ email: company.email }}>
     document.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var id = btn.getAttribute('data-copy');
@@ -63,5 +84,24 @@ import { withBase } from '../config/paths';
         }
       });
     });
+    var form = document.getElementById('mail-composer');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var kind = document.getElementById('mail-kind').value;
+        var name = document.getElementById('mail-name').value.trim();
+        var product = document.getElementById('mail-product').value.trim();
+        var goal = document.getElementById('mail-goal').value.trim();
+        var budget = document.getElementById('mail-budget').value.trim();
+        var note = document.getElementById('mail-note').value.trim();
+        var subject = kind === 'agency' ? '代理商合作' : kind === 'store' ? '開店神器洽詢' : '代操諮詢';
+        var lines = kind === 'store'
+          ? ['店名：' + name, '產業／服務：' + product, '目標：' + goal, '是否需要廣告：', '目前怎麼接預約：' + note]
+          : kind === 'agency'
+            ? ['代理商名稱：' + name, '合作需求：' + product, '預計合作的平台或服務：' + goal, '每月預算（若已知）：' + budget, '', '其他想說明的內容：', note]
+            : ['品牌／公司：' + name, '產品：' + product, '目標：' + goal, '每月預算：' + budget, '', '其他想說明的內容：', note];
+        window.location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      });
+    }
   </script>
 </Base>

@@ -280,6 +280,12 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
       },
     ];
 
+    const plain = root.querySelector('[data-plain-summary]');
+    if (plain) {
+      const scope = `${wave === 'all' ? '全部波段' : wave}｜${platform === 'all' ? '全平台' : platform}`;
+      plain.innerHTML = `<p><b>${scope}</b> 花了 ${fmtNT(a.s)}，帶來 ${fmtInt(a.cv)} 筆購買。ROAS ${a.roas.toFixed(2)} 代表每花 1 元，大約帶回 ${a.roas.toFixed(2)} 元；CPA ${fmtNT(a.cpa)} 是平均一筆購買的廣告成本。</p>`;
+    }
+
     const box = root.querySelector('[data-kpis]')!;
     box.innerHTML = '';
     cards.forEach((card) => {

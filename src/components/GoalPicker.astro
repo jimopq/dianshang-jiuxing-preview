@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../config/paths';
+const goals = [
+  { id: 'see', icon: 'eye', label: '讓更多人先看到' },
+  { id: 'search', icon: 'search', label: '有人搜尋時被找到' },
+  { id: 'video', icon: 'play', label: '用短影片吸引注意' },
+  { id: 'return', icon: 'chat', label: '讓舊客人再回來' },
+];
+---
+<section class="section" id="goal-tool">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">小工具</p>
+      <h2>你現在最想先做到哪一件？</h2>
+    </div>
+    <div class="goal-picker" data-goal-picker>
+      <div class="goal-options" role="group" aria-label="選擇目標">
+        {goals.map((g, i) => (
+          <button type="button" data-goal={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <Icon name={g.icon} />
+            <span>{g.label}</span>
+          </button>
+        ))}
+      </div>
+      <div class="goal-result" data-goal-result>
+        <div class="goal-journey">
+          <span class="on">先被看見</span>
+          <i></i>
+          <span>有人點進來</span>
+          <i></i>
+          <span>再決定下一步</span>
+        </div>
+        <p class="kicker">可以先看</p>
+        <h3>Meta</h3>
+        <p>適合先讓新客人認識商品。</p>
+        <a class="more-link" href={withBase('/platforms/meta')}>看 Meta 說明 →</a>
+      </div>
+      <p class="tool-note">這是一般方向，實際投放仍由團隊依產品和目標規劃。</p>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector('[data-goal-picker]');
+  if (root) {
+    const result = root.querySelector('[data-goal-result]');
+    const copy = {
+      see: { title: 'Meta', text: '適合先讓新客人認識商品。', href: '/platforms/meta', on: 0 },
+      search: { title: 'Google', text: '適合已經有人在找的商品或品牌。', href: '/platforms/google', on: 1 },
+      video: { title: 'TikTok', text: '適合能用影片講清楚的商品。', href: '/platforms/tiktok', on: 0 },
+      return: { title: 'LINE', text: '適合把已經認識你的客人找回來。', href: '/platforms/line', on: 2 },
+    };
+    const labels = ['先被看見', '有人點進來', '再決定下一步'];
+    root.querySelectorAll('[data-goal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-goal');
+        const item = key && copy[key];
+        if (!item || !result) return;
+        root.querySelectorAll('[data-goal]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        const journey = labels.map((label, i) => `<span class="${i <= item.on ? 'on' : ''}">${label}</span>${i < 2 ? '<i></i>' : ''}`).join('');
+        result.innerHTML = `<div class="goal-journey">${journey}</div><p class="kicker">可以先看</p><h3>${item.title}</h3><p>${item.text}</p><a class="more-link" href="${item.href}">看 ${item.title} 說明 →</a>`;
+      });
+    });
+  }
+</script>

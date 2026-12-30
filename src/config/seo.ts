@@ -1,7 +1,7 @@
 import { withBase } from './paths';
 import { company, site } from './site';
 
-export type Faq = { q: string; a: string };
+export type Faq = { q: string; a: string; stage?: string };
 export type Crumb = { name: string; href: string };
 
 /** FAQPage JSON-LD */

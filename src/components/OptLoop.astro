@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'chart', title: '看數據', text: '先看自己帳號裡的結果，也參考平台上的訊號。' },
+  { icon: 'spark', title: '找出要改的地方', text: 'AI 幫忙整理方向，最後由團隊判斷。' },
+  { icon: 'check', title: '團隊調整投放', text: '設定和素材由我們來改，你不用進後台。' },
+  { icon: 'report', title: '用報表說明', text: '你看花費和成效，我們把下一步講清楚。' },
+];
+---
+<section class="section alt" id="loop">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">合作之後</p>
+      <h2>廣告投出去，還會一直調整</h2>
+      <p class="lead">AI 協助規劃與分析，最後由團隊判斷。</p>
+    </div>
+    <div class="opt-loop" data-opt-loop>
+      <div class="loop-stage">
+        <svg class="loop-svg" viewBox="0 0 320 320" aria-hidden="true">
+          <circle cx="160" cy="160" r="108" />
+          <circle class="loop-progress" cx="160" cy="160" r="108" data-loop-progress />
+        </svg>
+        {steps.map((step, i) => (
+          <button type="button" class={`loop-node n${i + 1}`} data-step={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {i === 0 || i === 3 ? <b>{step.title}</b> : null}
+            <span>{i + 1}</span>
+            {i === 1 || i === 2 ? <b>{step.title}</b> : null}
+          </button>
+        ))}
+        <div class="loop-core">
+          <Icon name="spark" />
+          <strong data-loop-core>看數據</strong>
+        </div>
+      </div>
+      <div class="loop-panel" data-loop-panel>
+        <p class="kicker">這一步在做什麼</p>
+        <h3>{steps[0].title}</h3>
+        <p>{steps[0].text}</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const root = document.querySelector('[data-opt-loop]');
+  if (root) {
+    const panel = root.querySelector('[data-loop-panel]');
+    const core = root.querySelector('[data-loop-core]');
+    const progress = root.querySelector('[data-loop-progress]');
+    const steps = [
+      ['看數據', '先看自己帳號裡的結果，也參考平台上的訊號。'],
+      ['找出要改的地方', 'AI 幫忙整理方向，最後由團隊判斷。'],
+      ['團隊調整投放', '設定和素材由我們來改，你不用進後台。'],
+      ['用報表說明', '你看花費和成效，我們把下一步講清楚。'],
+    ];
+    const circ = 2 * Math.PI * 108;
+    const paint = (i) => {
+      if (progress) {
+        progress.style.strokeDasharray = `${circ}`;
+        progress.style.strokeDashoffset = `${circ * (1 - (i + 1) / 4)}`;
+      }
+    };
+    paint(0);
+    root.querySelectorAll('[data-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.getAttribute('data-step'));
+        const item = steps[i];
+        if (!item || !panel) return;
+        root.querySelectorAll('[data-step]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        panel.innerHTML = `<p class="kicker">這一步在做什麼</p><h3>${item[0]}</h3><p>${item[1]}</p>`;
+        if (core) core.textContent = item[0];
+        paint(i);
+      });
+    });
+  }
+</script>

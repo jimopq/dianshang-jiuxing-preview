@@ -13,12 +13,13 @@ const plans: [string, string, string][] = [
   ['廣告健檢', '團隊檢視現有廣告，並可接續代操。', '/services/ad-checkup'],
   ['代理商合作', '歡迎廣告代理商洽談。', '/agency'],
 ];
-const rows: [string, string][] = [
-  ['廣告代操', '依合約或報價單'],
-  ['素材與文案', '依合約或報價單'],
-  ['廣告健檢', '依合約或報價單'],
-  ['雲端即時報表', '代操期間提供查看'],
-  ['代理商合作', '依合約或報價單'],
+const rows: [string, string, string][] = [
+  ['廣告代操', '團隊負責規劃、投放與優化', '依合約或報價單'],
+  ['素材與文案', '由團隊製作並用於投放', '依合約或報價單'],
+  ['廣告健檢', '先看現況，可接續代操', '依合約或報價單'],
+  ['雲端即時報表', '代操期間提供查看', '代操期間提供查看'],
+  ['代理商合作', '歡迎來信洽談', '依合約或報價單'],
+  ['開店神器', 'LINE 預約與 AI 回覆，給需要預約的店家', '方案洽詢'],
 ];
 const faqs = [
   { q: '價格是多少？', a: `費用${termsNote}` },
@@ -34,7 +35,7 @@ const faqs = [
   breadcrumbs={[{ name: '合作方式', href: '/pricing' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="合作方式" lead="廣告由團隊完整代操。" />
+  <PageHero kicker="合作方式" title="先看有哪些合作，費用再依合約確認" lead="廣告由團隊完整代操。下面把選項排在一起，方便比較。" />
 
   <section class="section"><div class="container">
     <div class="grid cols-2">
@@ -50,14 +51,15 @@ const faqs = [
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>費用</h2>
+    <h2>一眼比較</h2>
     <div class="tbl-wrap">
       <table class="tbl compare">
-        <thead><tr><th>項目</th><th>費用</th></tr></thead>
+        <thead><tr><th>項目</th><th>這項在做什麼</th><th>費用</th></tr></thead>
         <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
-    <p class="meta" style="margin-top:.8rem">費用、合作範圍、付款、退款與代理商條件，{termsNote}{invoiceNote}</p>
+    <p class="meta" style="margin-top:.8rem">費用、合作範圍、付款、退款與代理商條件，{termsNote}{invoiceNote}開店神器方案也先以洽詢說明，頁面上不列出金額。</p>
+    <p><a class="more-link" href={withBase('/store-tools')}>看開店神器 →</a></p>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">
