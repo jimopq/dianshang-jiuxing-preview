@@ -26,7 +26,7 @@ export const storeToolsPlans: StoreToolsPlan[] = [
   },
   {
     name: '預約＋廣告代操',
-    summary: '標準方案加上廣告代操。廣告代操費另洽。',
+    summary: '標準方案加上廣告代操。',
   },
 ];
 

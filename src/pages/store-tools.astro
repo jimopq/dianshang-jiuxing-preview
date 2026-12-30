@@ -62,9 +62,9 @@ const faqs = [
           <a class="btn btn-gold" href={storeToolsMailto}>洽詢開店神器</a>
           <a class="btn btn-ghost-light" href="#services">看三項服務</a>
         </div>
-        <p class="st-hero-note">服務由 J Lab廣告研究所提供。需要預約的店家都適用，不限產業。</p>
+        <p class="st-hero-note">服務由 J Lab廣告研究所提供。</p>
       </div>
-      <StoreToolsMockup />
+      <StoreToolsMockup showCaptions={false} />
     </div>
   </section>
 
@@ -126,7 +126,7 @@ const faqs = [
     <div class="container">
       <div class="section-head">
         <h2>適合哪些店家</h2>
-        <p class="lead">需要預約的店家都適合，例如：</p>
+        <p class="lead">適合需要預約的店家，例如：</p>
       </div>
       <ul class="st-fit">
         {fits.map((name) => <li>{name}</li>)}

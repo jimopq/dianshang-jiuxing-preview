@@ -46,8 +46,14 @@
 }
 
 .st-why { display: grid; gap: 1rem; }
+.st-plan {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 .st-plan-monthly { font-weight: 800; color: var(--c-ink); margin: -.4rem 0 .8rem; }
-.st-plan .btn { width: 100%; }
+.st-plan p:not(.st-plan-monthly) { flex: 1 1 auto; }
+.st-plan .btn { width: 100%; margin-top: auto; }
 
 .st-mock { margin: 0; }
 .st-mock-phones {
@@ -145,7 +151,7 @@
 .st-hero .st-phone { width: min(100%, 250px); }
 .st-hero .st-mock-phones { grid-template-columns: 1fr; }
 .st-hero .st-phone:not(.st-phone-main) { display: none; }
-.st-hero .st-phone-cap { color: rgba(245,245,243,.7); }
+.st-hero .st-phone-cap { display: none; }
 .st-hero .st-mock-note { color: var(--c-gold); }
 
 #pain, #services, #fit, #mockup, #why, #process, #plans, #faq { scroll-margin-top: 132px; }
@@ -155,10 +161,11 @@
   .st-plan .btn { min-height: 44px; }
   #mockup .st-mock-phones {
     display: flex;
+    align-items: flex-start;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     gap: .8rem;
-    padding: 0 .2rem .5rem;
+    padding: 0 .2rem 0;
     -webkit-overflow-scrolling: touch;
   }
   #mockup .st-phone {
@@ -166,8 +173,9 @@
     width: 198px;
     scroll-snap-align: center;
   }
-  #mockup .st-phone-screen { min-height: 248px; }
-  #mockup .st-mock-note { margin-top: .7rem; }
+  #mockup .st-phone-screen { min-height: 0; }
+  #mockup .st-phone-cap { margin-top: .4rem; }
+  #mockup .st-mock-note { margin-top: .65rem; }
   #mockup .st-mock-swipe {
     display: block;
     text-align: center;
