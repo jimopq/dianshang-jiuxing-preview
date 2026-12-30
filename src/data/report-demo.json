@@ -1,0 +1,1400 @@
+{
+  "config": {
+    "name": "澄光選物",
+    "title": "澄光選物 跨平台廣告成效報告",
+    "client_line": "示意數據",
+    "subtitle": "Meta + Google 跨平台投放成效總覽",
+    "currencySymbol": "NT$",
+    "flight_start": "2026-10-01",
+    "flight_end": "2026-12-20",
+    "total_budget": 540000,
+    "waves": [
+      {
+        "id": "Wave1",
+        "start": "2026-10-01",
+        "end": "2026-10-14",
+        "budget": 120000
+      },
+      {
+        "id": "Wave2",
+        "start": "2026-11-01",
+        "end": "2026-11-14",
+        "budget": 160000
+      },
+      {
+        "id": "Wave3",
+        "start": "2026-12-01",
+        "end": "2026-12-20",
+        "budget": 260000
+      }
+    ],
+    "conversion": {
+      "mode": "purchase",
+      "label": "購買"
+    },
+    "kpi": [
+      {
+        "metric": "roas",
+        "op": ">=",
+        "value": 4
+      },
+      {
+        "metric": "cpa",
+        "op": "<=",
+        "value": 500
+      }
+    ],
+    "audience": {
+      "wave": "Wave3",
+      "plan": {
+        "核心受眾": 0.5,
+        "類似受眾": 0.3,
+        "再行銷": 0.2
+      }
+    }
+  },
+  "daily": [
+    {
+      "date": "2026-10-01",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 25161,
+      "clicks": 393,
+      "spend": 4499,
+      "conversions": 7,
+      "conv_value": 12967
+    },
+    {
+      "date": "2026-10-01",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2557,
+      "clicks": 148,
+      "spend": 2239,
+      "conversions": 4,
+      "conv_value": 8035
+    },
+    {
+      "date": "2026-10-01",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 16621,
+      "clicks": 117,
+      "spend": 1131,
+      "conversions": 1,
+      "conv_value": 1773
+    },
+    {
+      "date": "2026-10-02",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 25732,
+      "clicks": 420,
+      "spend": 4744,
+      "conversions": 9,
+      "conv_value": 17364
+    },
+    {
+      "date": "2026-10-02",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2801,
+      "clicks": 171,
+      "spend": 2462,
+      "conversions": 5,
+      "conv_value": 9859
+    },
+    {
+      "date": "2026-10-02",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 17231,
+      "clicks": 111,
+      "spend": 1266,
+      "conversions": 1,
+      "conv_value": 1877
+    },
+    {
+      "date": "2026-10-03",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 22658,
+      "clicks": 346,
+      "spend": 4169,
+      "conversions": 6,
+      "conv_value": 11931
+    },
+    {
+      "date": "2026-10-03",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2435,
+      "clicks": 141,
+      "spend": 2252,
+      "conversions": 4,
+      "conv_value": 7977
+    },
+    {
+      "date": "2026-10-03",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 15843,
+      "clicks": 104,
+      "spend": 1166,
+      "conversions": 1,
+      "conv_value": 1826
+    },
+    {
+      "date": "2026-10-04",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 26163,
+      "clicks": 428,
+      "spend": 4808,
+      "conversions": 7,
+      "conv_value": 13867
+    },
+    {
+      "date": "2026-10-04",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2574,
+      "clicks": 158,
+      "spend": 2335,
+      "conversions": 5,
+      "conv_value": 10106
+    },
+    {
+      "date": "2026-10-04",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 18489,
+      "clicks": 131,
+      "spend": 1317,
+      "conversions": 2,
+      "conv_value": 3610
+    },
+    {
+      "date": "2026-10-05",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 24895,
+      "clicks": 377,
+      "spend": 4427,
+      "conversions": 8,
+      "conv_value": 15630
+    },
+    {
+      "date": "2026-10-05",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2848,
+      "clicks": 173,
+      "spend": 2608,
+      "conversions": 5,
+      "conv_value": 9988
+    },
+    {
+      "date": "2026-10-05",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 17515,
+      "clicks": 115,
+      "spend": 1194,
+      "conversions": 1,
+      "conv_value": 1751
+    },
+    {
+      "date": "2026-10-06",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 25335,
+      "clicks": 405,
+      "spend": 4696,
+      "conversions": 7,
+      "conv_value": 12818
+    },
+    {
+      "date": "2026-10-06",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 3081,
+      "clicks": 178,
+      "spend": 2684,
+      "conversions": 5,
+      "conv_value": 9509
+    },
+    {
+      "date": "2026-10-06",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 18816,
+      "clicks": 131,
+      "spend": 1264,
+      "conversions": 2,
+      "conv_value": 3649
+    },
+    {
+      "date": "2026-10-07",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 29115,
+      "clicks": 429,
+      "spend": 5013,
+      "conversions": 9,
+      "conv_value": 17940
+    },
+    {
+      "date": "2026-10-07",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2582,
+      "clicks": 145,
+      "spend": 2420,
+      "conversions": 4,
+      "conv_value": 8392
+    },
+    {
+      "date": "2026-10-07",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 19053,
+      "clicks": 126,
+      "spend": 1358,
+      "conversions": 2,
+      "conv_value": 3694
+    },
+    {
+      "date": "2026-10-08",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 26649,
+      "clicks": 417,
+      "spend": 4685,
+      "conversions": 9,
+      "conv_value": 17657
+    },
+    {
+      "date": "2026-10-08",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2742,
+      "clicks": 168,
+      "spend": 2505,
+      "conversions": 5,
+      "conv_value": 9571
+    },
+    {
+      "date": "2026-10-08",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 17152,
+      "clicks": 117,
+      "spend": 1214,
+      "conversions": 2,
+      "conv_value": 3437
+    },
+    {
+      "date": "2026-10-09",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 24666,
+      "clicks": 399,
+      "spend": 4546,
+      "conversions": 9,
+      "conv_value": 17142
+    },
+    {
+      "date": "2026-10-09",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2795,
+      "clicks": 164,
+      "spend": 2558,
+      "conversions": 5,
+      "conv_value": 9733
+    },
+    {
+      "date": "2026-10-09",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 17921,
+      "clicks": 121,
+      "spend": 1264,
+      "conversions": 1,
+      "conv_value": 1780
+    },
+    {
+      "date": "2026-10-10",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 26445,
+      "clicks": 404,
+      "spend": 4911,
+      "conversions": 9,
+      "conv_value": 16469
+    },
+    {
+      "date": "2026-10-10",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2735,
+      "clicks": 164,
+      "spend": 2453,
+      "conversions": 5,
+      "conv_value": 10243
+    },
+    {
+      "date": "2026-10-10",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 18087,
+      "clicks": 120,
+      "spend": 1315,
+      "conversions": 2,
+      "conv_value": 3564
+    },
+    {
+      "date": "2026-10-11",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 27440,
+      "clicks": 401,
+      "spend": 4808,
+      "conversions": 9,
+      "conv_value": 17892
+    },
+    {
+      "date": "2026-10-11",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2696,
+      "clicks": 159,
+      "spend": 2547,
+      "conversions": 5,
+      "conv_value": 9970
+    },
+    {
+      "date": "2026-10-11",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 18602,
+      "clicks": 128,
+      "spend": 1336,
+      "conversions": 2,
+      "conv_value": 3677
+    },
+    {
+      "date": "2026-10-12",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 26920,
+      "clicks": 406,
+      "spend": 4671,
+      "conversions": 8,
+      "conv_value": 15652
+    },
+    {
+      "date": "2026-10-12",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 2892,
+      "clicks": 161,
+      "spend": 2617,
+      "conversions": 5,
+      "conv_value": 9572
+    },
+    {
+      "date": "2026-10-12",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 18959,
+      "clicks": 128,
+      "spend": 1354,
+      "conversions": 2,
+      "conv_value": 3530
+    },
+    {
+      "date": "2026-10-13",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 26834,
+      "clicks": 399,
+      "spend": 4969,
+      "conversions": 8,
+      "conv_value": 15355
+    },
+    {
+      "date": "2026-10-13",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 3091,
+      "clicks": 191,
+      "spend": 2845,
+      "conversions": 6,
+      "conv_value": 12241
+    },
+    {
+      "date": "2026-10-13",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 17929,
+      "clicks": 120,
+      "spend": 1308,
+      "conversions": 2,
+      "conv_value": 3626
+    },
+    {
+      "date": "2026-10-14",
+      "wave": "Wave1",
+      "platform": "Meta",
+      "impressions": 26754,
+      "clicks": 410,
+      "spend": 4999,
+      "conversions": 9,
+      "conv_value": 16769
+    },
+    {
+      "date": "2026-10-14",
+      "wave": "Wave1",
+      "platform": "Google 關鍵字",
+      "impressions": 3057,
+      "clicks": 168,
+      "spend": 2669,
+      "conversions": 5,
+      "conv_value": 10139
+    },
+    {
+      "date": "2026-10-14",
+      "wave": "Wave1",
+      "platform": "Google 多媒體",
+      "impressions": 21191,
+      "clicks": 149,
+      "spend": 1458,
+      "conversions": 2,
+      "conv_value": 3577
+    },
+    {
+      "date": "2026-11-01",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 32246,
+      "clicks": 528,
+      "spend": 5928,
+      "conversions": 12,
+      "conv_value": 23773
+    },
+    {
+      "date": "2026-11-01",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3285,
+      "clicks": 191,
+      "spend": 2904,
+      "conversions": 6,
+      "conv_value": 11698
+    },
+    {
+      "date": "2026-11-01",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 21983,
+      "clicks": 152,
+      "spend": 1482,
+      "conversions": 2,
+      "conv_value": 3676
+    },
+    {
+      "date": "2026-11-02",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 30349,
+      "clicks": 451,
+      "spend": 5535,
+      "conversions": 10,
+      "conv_value": 18561
+    },
+    {
+      "date": "2026-11-02",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3731,
+      "clicks": 213,
+      "spend": 3232,
+      "conversions": 7,
+      "conv_value": 14488
+    },
+    {
+      "date": "2026-11-02",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 23372,
+      "clicks": 157,
+      "spend": 1588,
+      "conversions": 2,
+      "conv_value": 3758
+    },
+    {
+      "date": "2026-11-03",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 32888,
+      "clicks": 503,
+      "spend": 6051,
+      "conversions": 12,
+      "conv_value": 22718
+    },
+    {
+      "date": "2026-11-03",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3951,
+      "clicks": 243,
+      "spend": 3461,
+      "conversions": 8,
+      "conv_value": 15954
+    },
+    {
+      "date": "2026-11-03",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 22866,
+      "clicks": 158,
+      "spend": 1671,
+      "conversions": 2,
+      "conv_value": 3429
+    },
+    {
+      "date": "2026-11-04",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 32627,
+      "clicks": 531,
+      "spend": 5741,
+      "conversions": 11,
+      "conv_value": 20860
+    },
+    {
+      "date": "2026-11-04",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3717,
+      "clicks": 206,
+      "spend": 3191,
+      "conversions": 7,
+      "conv_value": 13320
+    },
+    {
+      "date": "2026-11-04",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 23678,
+      "clicks": 169,
+      "spend": 1594,
+      "conversions": 2,
+      "conv_value": 3471
+    },
+    {
+      "date": "2026-11-05",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 33062,
+      "clicks": 528,
+      "spend": 6130,
+      "conversions": 11,
+      "conv_value": 19890
+    },
+    {
+      "date": "2026-11-05",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3892,
+      "clicks": 242,
+      "spend": 3507,
+      "conversions": 9,
+      "conv_value": 17728
+    },
+    {
+      "date": "2026-11-05",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 25588,
+      "clicks": 183,
+      "spend": 1783,
+      "conversions": 2,
+      "conv_value": 3428
+    },
+    {
+      "date": "2026-11-06",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 35927,
+      "clicks": 587,
+      "spend": 6523,
+      "conversions": 14,
+      "conv_value": 26317
+    },
+    {
+      "date": "2026-11-06",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3704,
+      "clicks": 207,
+      "spend": 3258,
+      "conversions": 7,
+      "conv_value": 13348
+    },
+    {
+      "date": "2026-11-06",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 25475,
+      "clicks": 181,
+      "spend": 1744,
+      "conversions": 3,
+      "conv_value": 5194
+    },
+    {
+      "date": "2026-11-07",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 35240,
+      "clicks": 548,
+      "spend": 6362,
+      "conversions": 12,
+      "conv_value": 23322
+    },
+    {
+      "date": "2026-11-07",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3636,
+      "clicks": 226,
+      "spend": 3255,
+      "conversions": 7,
+      "conv_value": 14002
+    },
+    {
+      "date": "2026-11-07",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 24767,
+      "clicks": 162,
+      "spend": 1807,
+      "conversions": 2,
+      "conv_value": 3741
+    },
+    {
+      "date": "2026-11-08",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 32851,
+      "clicks": 529,
+      "spend": 6031,
+      "conversions": 12,
+      "conv_value": 23633
+    },
+    {
+      "date": "2026-11-08",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3633,
+      "clicks": 215,
+      "spend": 3264,
+      "conversions": 7,
+      "conv_value": 13509
+    },
+    {
+      "date": "2026-11-08",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 25830,
+      "clicks": 172,
+      "spend": 1856,
+      "conversions": 2,
+      "conv_value": 3724
+    },
+    {
+      "date": "2026-11-09",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 36207,
+      "clicks": 544,
+      "spend": 6410,
+      "conversions": 14,
+      "conv_value": 25627
+    },
+    {
+      "date": "2026-11-09",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3618,
+      "clicks": 217,
+      "spend": 3257,
+      "conversions": 8,
+      "conv_value": 16160
+    },
+    {
+      "date": "2026-11-09",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 24808,
+      "clicks": 175,
+      "spend": 1674,
+      "conversions": 2,
+      "conv_value": 3727
+    },
+    {
+      "date": "2026-11-10",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 35443,
+      "clicks": 559,
+      "spend": 6295,
+      "conversions": 12,
+      "conv_value": 22972
+    },
+    {
+      "date": "2026-11-10",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3742,
+      "clicks": 229,
+      "spend": 3543,
+      "conversions": 9,
+      "conv_value": 18837
+    },
+    {
+      "date": "2026-11-10",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 22393,
+      "clicks": 162,
+      "spend": 1638,
+      "conversions": 2,
+      "conv_value": 3751
+    },
+    {
+      "date": "2026-11-11",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 35090,
+      "clicks": 541,
+      "spend": 6471,
+      "conversions": 11,
+      "conv_value": 20064
+    },
+    {
+      "date": "2026-11-11",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 3998,
+      "clicks": 229,
+      "spend": 3525,
+      "conversions": 9,
+      "conv_value": 18505
+    },
+    {
+      "date": "2026-11-11",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 27656,
+      "clicks": 201,
+      "spend": 1848,
+      "conversions": 3,
+      "conv_value": 5369
+    },
+    {
+      "date": "2026-11-12",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 38562,
+      "clicks": 631,
+      "spend": 6849,
+      "conversions": 14,
+      "conv_value": 26206
+    },
+    {
+      "date": "2026-11-12",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 4246,
+      "clicks": 251,
+      "spend": 3656,
+      "conversions": 8,
+      "conv_value": 16737
+    },
+    {
+      "date": "2026-11-12",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 25969,
+      "clicks": 186,
+      "spend": 1806,
+      "conversions": 2,
+      "conv_value": 3742
+    },
+    {
+      "date": "2026-11-13",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 37891,
+      "clicks": 605,
+      "spend": 6952,
+      "conversions": 15,
+      "conv_value": 29109
+    },
+    {
+      "date": "2026-11-13",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 4165,
+      "clicks": 235,
+      "spend": 3822,
+      "conversions": 9,
+      "conv_value": 17179
+    },
+    {
+      "date": "2026-11-13",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 23993,
+      "clicks": 165,
+      "spend": 1724,
+      "conversions": 3,
+      "conv_value": 5277
+    },
+    {
+      "date": "2026-11-14",
+      "wave": "Wave2",
+      "platform": "Meta",
+      "impressions": 37982,
+      "clicks": 605,
+      "spend": 6518,
+      "conversions": 15,
+      "conv_value": 29166
+    },
+    {
+      "date": "2026-11-14",
+      "wave": "Wave2",
+      "platform": "Google 關鍵字",
+      "impressions": 4407,
+      "clicks": 244,
+      "spend": 3824,
+      "conversions": 10,
+      "conv_value": 20783
+    },
+    {
+      "date": "2026-11-14",
+      "wave": "Wave2",
+      "platform": "Google 多媒體",
+      "impressions": 25395,
+      "clicks": 169,
+      "spend": 1718,
+      "conversions": 2,
+      "conv_value": 3607
+    },
+    {
+      "date": "2026-12-01",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 34148,
+      "clicks": 550,
+      "spend": 6321,
+      "conversions": 15,
+      "conv_value": 27357
+    },
+    {
+      "date": "2026-12-01",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 3861,
+      "clicks": 241,
+      "spend": 3547,
+      "conversions": 10,
+      "conv_value": 19934
+    },
+    {
+      "date": "2026-12-01",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 24695,
+      "clicks": 168,
+      "spend": 1709,
+      "conversions": 2,
+      "conv_value": 3598
+    },
+    {
+      "date": "2026-12-02",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 38312,
+      "clicks": 592,
+      "spend": 6829,
+      "conversions": 16,
+      "conv_value": 29446
+    },
+    {
+      "date": "2026-12-02",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4086,
+      "clicks": 256,
+      "spend": 3829,
+      "conversions": 10,
+      "conv_value": 20656
+    },
+    {
+      "date": "2026-12-02",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 25571,
+      "clicks": 173,
+      "spend": 1760,
+      "conversions": 3,
+      "conv_value": 5132
+    },
+    {
+      "date": "2026-12-03",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 36784,
+      "clicks": 573,
+      "spend": 6562,
+      "conversions": 13,
+      "conv_value": 25688
+    },
+    {
+      "date": "2026-12-03",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4121,
+      "clicks": 252,
+      "spend": 3618,
+      "conversions": 9,
+      "conv_value": 17412
+    },
+    {
+      "date": "2026-12-03",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 23674,
+      "clicks": 159,
+      "spend": 1725,
+      "conversions": 2,
+      "conv_value": 3726
+    },
+    {
+      "date": "2026-12-04",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 37005,
+      "clicks": 613,
+      "spend": 6606,
+      "conversions": 14,
+      "conv_value": 26379
+    },
+    {
+      "date": "2026-12-04",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4214,
+      "clicks": 253,
+      "spend": 3844,
+      "conversions": 10,
+      "conv_value": 19215
+    },
+    {
+      "date": "2026-12-04",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 26277,
+      "clicks": 188,
+      "spend": 1789,
+      "conversions": 3,
+      "conv_value": 5505
+    },
+    {
+      "date": "2026-12-05",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 37295,
+      "clicks": 626,
+      "spend": 6439,
+      "conversions": 15,
+      "conv_value": 29637
+    },
+    {
+      "date": "2026-12-05",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4217,
+      "clicks": 265,
+      "spend": 3915,
+      "conversions": 11,
+      "conv_value": 22065
+    },
+    {
+      "date": "2026-12-05",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 25776,
+      "clicks": 177,
+      "spend": 1759,
+      "conversions": 3,
+      "conv_value": 5432
+    },
+    {
+      "date": "2026-12-06",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 38287,
+      "clicks": 599,
+      "spend": 6855,
+      "conversions": 17,
+      "conv_value": 32548
+    },
+    {
+      "date": "2026-12-06",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4235,
+      "clicks": 251,
+      "spend": 3831,
+      "conversions": 10,
+      "conv_value": 20118
+    },
+    {
+      "date": "2026-12-06",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 30631,
+      "clicks": 224,
+      "spend": 2063,
+      "conversions": 4,
+      "conv_value": 6901
+    },
+    {
+      "date": "2026-12-07",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 38461,
+      "clicks": 580,
+      "spend": 7003,
+      "conversions": 14,
+      "conv_value": 26359
+    },
+    {
+      "date": "2026-12-07",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4458,
+      "clicks": 263,
+      "spend": 4036,
+      "conversions": 11,
+      "conv_value": 21369
+    },
+    {
+      "date": "2026-12-07",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 25752,
+      "clicks": 181,
+      "spend": 1808,
+      "conversions": 3,
+      "conv_value": 5510
+    },
+    {
+      "date": "2026-12-08",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 35517,
+      "clicks": 557,
+      "spend": 6637,
+      "conversions": 15,
+      "conv_value": 27195
+    },
+    {
+      "date": "2026-12-08",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4147,
+      "clicks": 247,
+      "spend": 3910,
+      "conversions": 9,
+      "conv_value": 18707
+    },
+    {
+      "date": "2026-12-08",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 27575,
+      "clicks": 199,
+      "spend": 1900,
+      "conversions": 3,
+      "conv_value": 5158
+    },
+    {
+      "date": "2026-12-09",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 39387,
+      "clicks": 645,
+      "spend": 7038,
+      "conversions": 16,
+      "conv_value": 30821
+    },
+    {
+      "date": "2026-12-09",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4007,
+      "clicks": 242,
+      "spend": 3751,
+      "conversions": 9,
+      "conv_value": 17631
+    },
+    {
+      "date": "2026-12-09",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 28129,
+      "clicks": 200,
+      "spend": 1973,
+      "conversions": 3,
+      "conv_value": 5424
+    },
+    {
+      "date": "2026-12-10",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 44510,
+      "clicks": 735,
+      "spend": 7639,
+      "conversions": 22,
+      "conv_value": 43874
+    },
+    {
+      "date": "2026-12-10",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4533,
+      "clicks": 266,
+      "spend": 4004,
+      "conversions": 12,
+      "conv_value": 24773
+    },
+    {
+      "date": "2026-12-10",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 32344,
+      "clicks": 227,
+      "spend": 2160,
+      "conversions": 3,
+      "conv_value": 5331
+    },
+    {
+      "date": "2026-12-11",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 39731,
+      "clicks": 633,
+      "spend": 7054,
+      "conversions": 16,
+      "conv_value": 29317
+    },
+    {
+      "date": "2026-12-11",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4926,
+      "clicks": 293,
+      "spend": 4281,
+      "conversions": 11,
+      "conv_value": 22043
+    },
+    {
+      "date": "2026-12-11",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 29386,
+      "clicks": 202,
+      "spend": 2140,
+      "conversions": 3,
+      "conv_value": 5257
+    },
+    {
+      "date": "2026-12-12",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 41699,
+      "clicks": 656,
+      "spend": 7590,
+      "conversions": 20,
+      "conv_value": 38777
+    },
+    {
+      "date": "2026-12-12",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4520,
+      "clicks": 281,
+      "spend": 3909,
+      "conversions": 12,
+      "conv_value": 24805
+    },
+    {
+      "date": "2026-12-12",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 29427,
+      "clicks": 216,
+      "spend": 2144,
+      "conversions": 4,
+      "conv_value": 7439
+    },
+    {
+      "date": "2026-12-13",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 41389,
+      "clicks": 639,
+      "spend": 7212,
+      "conversions": 20,
+      "conv_value": 36941
+    },
+    {
+      "date": "2026-12-13",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4768,
+      "clicks": 299,
+      "spend": 4209,
+      "conversions": 12,
+      "conv_value": 23289
+    },
+    {
+      "date": "2026-12-13",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 29186,
+      "clicks": 192,
+      "spend": 1990,
+      "conversions": 3,
+      "conv_value": 5183
+    },
+    {
+      "date": "2026-12-14",
+      "wave": "Wave3",
+      "platform": "Meta",
+      "impressions": 43732,
+      "clicks": 680,
+      "spend": 7816,
+      "conversions": 18,
+      "conv_value": 33197
+    },
+    {
+      "date": "2026-12-14",
+      "wave": "Wave3",
+      "platform": "Google 關鍵字",
+      "impressions": 4700,
+      "clicks": 275,
+      "spend": 4337,
+      "conversions": 11,
+      "conv_value": 22304
+    },
+    {
+      "date": "2026-12-14",
+      "wave": "Wave3",
+      "platform": "Google 多媒體",
+      "impressions": 29929,
+      "clicks": 197,
+      "spend": 2012,
+      "conversions": 4,
+      "conv_value": 7524
+    }
+  ],
+  "adset": [
+    {
+      "period": "12/1-12/14",
+      "audience": "核心受眾",
+      "adset": "核心受眾 1",
+      "impressions": 152630,
+      "clicks": 2269,
+      "spend": 27530,
+      "conversions": 61
+    },
+    {
+      "period": "12/1-12/14",
+      "audience": "核心受眾",
+      "adset": "核心受眾 2",
+      "impressions": 152628,
+      "clicks": 2269,
+      "spend": 27532,
+      "conversions": 63
+    },
+    {
+      "period": "12/1-12/14",
+      "audience": "核心受眾",
+      "adset": "核心受眾 3",
+      "impressions": 152628,
+      "clicks": 2269,
+      "spend": 27532,
+      "conversions": 63
+    },
+    {
+      "period": "12/1-12/14",
+      "audience": "類似受眾",
+      "adset": "類似受眾 1",
+      "impressions": 159264,
+      "clicks": 2013,
+      "spend": 28729,
+      "conversions": 56
+    },
+    {
+      "period": "12/1-12/14",
+      "audience": "類似受眾",
+      "adset": "類似受眾 2",
+      "impressions": 159264,
+      "clicks": 2013,
+      "spend": 28729,
+      "conversions": 56
+    },
+    {
+      "period": "12/1-12/14",
+      "audience": "再行銷",
+      "adset": "再行銷 1",
+      "impressions": 109494,
+      "clicks": 2116,
+      "spend": 19751,
+      "conversions": 61
+    },
+    {
+      "period": "12/1-12/14",
+      "audience": "再行銷",
+      "adset": "再行銷 2",
+      "impressions": 109494,
+      "clicks": 2116,
+      "spend": 19751,
+      "conversions": 61
+    }
+  ],
+  "findings": [
+    {
+      "date": "2026-12-14",
+      "title": "ROAS 逐波提升，達標且成本下降",
+      "content": "Wave3 ROAS 4.51，高於目標 4.0；CPA NT$426，較 Wave2 下降 15.2%。"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Google 關鍵字效率最佳，建議加碼",
+      "content": "Google 關鍵字 ROAS 5.35，為三個平台最高；Google 多媒體 ROAS 2.86 相對偏低，建議將部分預算移往Google 關鍵字。"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "再行銷轉換成本最低",
+      "content": "再行銷 CPA NT$324，低於核心受眾的 NT$442；類似受眾 CPA NT$513，下週優先更換素材測試。"
+    }
+  ]
+}

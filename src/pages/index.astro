@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import CtaBox from '../components/CtaBox.astro';
 import PostCard from '../components/PostCard.astro';
 import HeroBanner from '../components/HeroBanner.astro';
+import ReportDemo from '../components/ReportDemo.astro';
 import Faq from '../components/Faq.astro';
 import Todo from '../components/Todo.astro';
 import { site, TODO, facts } from '../config/site';
@@ -44,6 +45,8 @@ const audience = [
 ---
 <Base title={site.name} description={site.description}>
   <HeroBanner />
+
+  <ReportDemo />
 
   <section class="section">
     <div class="container">
