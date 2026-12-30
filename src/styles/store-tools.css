@@ -173,7 +173,8 @@
 #pain, #services, #fit, #mockup, #why, #process, #plans, #faq { scroll-margin-top: 132px; }
 
 @media (max-width: 899px) {
-  .st-hero .st-mock { display: none; }
+  .st-hero .st-mock { display: block; margin-top: .4rem; }
+  .st-hero .st-phone { width: min(100%, 220px); }
   .st-plan .btn { min-height: 44px; }
   #mockup .st-mock-phones {
     display: flex;

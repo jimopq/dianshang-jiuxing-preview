@@ -159,9 +159,9 @@ export const footerGroups = [
 export const site = {
   name: 'J Lab廣告研究所',
   shortName: 'J Lab',
-  tagline: '專業團隊代操，投得有方法',
+  tagline: '廣告交給團隊，你看懂成效就好',
   description:
-    'J Lab廣告研究所提供廣告代操。操作經驗 10 年以上的團隊，結合第一方與第三方數據和 AI 演算法，替客戶規劃、投放與優化，並以雲端即時報表呈現成效。客戶以大型客戶為主，也歡迎廣告代理商合作。',
+    'J Lab廣告研究所提供廣告代操：把規劃、投放與優化交給操作經驗 10 年以上的團隊，並用雲端即時報表讓你看成效。客戶以大型客戶為主，也歡迎廣告代理商合作。',
   locale: 'zh-Hant-TW',
   // 正式網域（apex）。與 astro.config.mjs 的 site 一致；網站從網域根路徑提供。
   siteUrl: 'https://jlab.com.tw',

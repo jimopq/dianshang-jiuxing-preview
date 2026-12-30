@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import PageHero from '../components/PageHero.astro';
-import { faqs } from '../config/faq';
+import { faqs, faqStages } from '../config/faq';
 import { faqJsonLd } from '../config/seo';
 import { withBase } from '../config/paths';
 import CompanyInfo from '../components/CompanyInfo.astro';
@@ -10,13 +10,18 @@ import { company } from '../config/site';
 ---
 <Base
   title="常見問題"
-  description="J Lab廣告研究所常見問題：代操服務、大型客戶、代理商合作、費用與發票。不提供代客開帳號。"
+  description="J Lab廣告研究所常見問題：開始之前、合作進行中，以及費用與聯絡。"
   breadcrumbs={[{ name: '常見問題', href: '/faq' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="常見問題" />
+  <PageHero kicker="依階段來看" title="常見問題" lead="先看開始之前，再看合作進行中，最後是費用與聯絡。" />
   <section class="section"><div class="container" style="max-width:760px">
-    <Faq items={faqs} title="" />
+    {faqStages.map((stage) => (
+      <div class="faq-stage">
+        <h3>{stage.title}</h3>
+        <Faq items={faqs.filter((f) => f.stage === stage.id)} title="" />
+      </div>
+    ))}
     <p style="margin-top:1.5rem">還有其他問題？<a href={withBase('/contact')}>預約代操諮詢</a>，或來信 <a href={`mailto:${company.email}`}>{company.email}</a>。</p>
     <div class="card" style="margin-top:1.2rem">
       <CompanyInfo heading="公司資訊" />

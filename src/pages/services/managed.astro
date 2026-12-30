@@ -5,7 +5,7 @@ import Faq from '../../components/Faq.astro';
 import ReportDemo from '../../components/ReportDemo.astro';
 import WorkflowSteps from '../../components/WorkflowSteps.astro';
 import ProcessSteps from '../../components/ProcessSteps.astro';
-import DataFlowVisual from '../../components/DataFlowVisual.astro';
+import HeroVisual from '../../components/HeroVisual.astro';
 import { addons } from '../../config/addons';
 import { platforms } from '../../config/platforms';
 import { faqJsonLd } from '../../config/seo';
@@ -20,7 +20,7 @@ const faqs = [
 ];
 
 const pains = [
-  ['內部沒有投放人力', '大型品牌常需要有人持續規劃、投放與調整，而不是把後台交給窗口自己摸索。'],
+  ['內部沒有投放人力', '需要有人持續規劃、投放與調整，而不是把後台交給窗口自己摸索。'],
   ['數字看得到，判斷卻不清楚', '花費與轉換散在各平台後台，缺少一份能說明下一步的報表。'],
   ['素材與受眾難以持續測試', '沒有穩定節奏時，廣告容易停在同一組設定，成效也難以比較。'],
   ['代理商需要可交付的投放', '已有客戶的代理商，可以把投放與優化交給有經驗的團隊執行。'],
@@ -31,7 +31,7 @@ const scope = [
   ['素材與文案', '由團隊準備並用於投放測試，再依成效替換。'],
   ['設定與投放', '由團隊在廣告平台設定並開始投放。'],
   ['監控與優化', '團隊盯投放節奏與成效，並執行調整。'],
-  ['雲端即時報表', '客戶查看花費、成效與 Finding 中的判斷。'],
+  ['雲端即時報表', '你查看花費、成效與 Finding（這次的判斷）。'],
   ['廣告健檢', '已有廣告時，可先由團隊檢視現況，再接續代操。'],
 ];
 
@@ -44,7 +44,7 @@ const roles = [
 ---
 <Base
   title="廣告代操"
-  description="J Lab廣告研究所廣告代操：操作經驗 10 年以上的團隊，結合第一方與第三方數據和 AI，負責規劃、投放與優化，並以雲端即時報表呈現成效。客戶以大型客戶為主。"
+  description="廣告代操就是把規劃、投放與優化交給團隊。J Lab廣告研究所操作經驗 10 年以上，客戶以大型客戶為主。"
   breadcrumbs={[{ name: '服務總覽', href: '/services' }, { name: '廣告代操', href: '/services/managed' }]}
   jsonLd={faqJsonLd(faqs)}
 >
@@ -53,13 +53,14 @@ const roles = [
       <div class="hero-banner-copy">
         <p class="hero-brand"><span class="hero-tag">廣告代操</span></p>
         <h1>完整代操，<br />讓廣告有人<em>負責到底</em></h1>
-        <p class="hero-lead">{facts.years}。{facts.clients}。團隊依數據規劃、投放與優化，客戶以雲端即時報表查看成效。</p>
+        <p class="hero-define">廣告代操，就是把想怎麼投、實際投放、看數字、再調整，交給一個團隊來做。</p>
+        <p class="hero-lead">{facts.years}。{facts.clients}。團隊依數據規劃、投放與優化，你用雲端即時報表查看成效。</p>
         <div class="hero-ctas">
           <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢　→</a>
           <a class="btn btn-ghost-light" href={withBase('/agency')}>代理商合作</a>
         </div>
       </div>
-      <DataFlowVisual />
+      <HeroVisual />
     </div>
   </section>
 
@@ -67,6 +68,7 @@ const roles = [
     <div class="container">
       <ul>
         <li><a href="#pain">常見狀況</a></li>
+        <li><a href="#fit">適合誰</a></li>
         <li><a href="#scope">服務範圍</a></li>
         <li><a href="#workflow">數據與 AI</a></li>
         <li><a href="#report-demo">報表示意</a></li>
@@ -96,7 +98,33 @@ const roles = [
     </div>
   </section>
 
-  <section class="section alt" id="scope">
+  <section class="section alt" id="fit">
+    <div class="container">
+      <div class="section-head">
+        <h2>比較適合誰，以及目前不提供什麼</h2>
+      </div>
+      <div class="fit-grid">
+        <div class="fit-yes">
+          <h3>比較適合</h3>
+          <ul>
+            <li>需要專業團隊代操的大型客戶與品牌</li>
+            <li>想看報表、但不想自己盯後台的團隊</li>
+            <li>希望投放與優化有人負責的廣告代理商</li>
+          </ul>
+        </div>
+        <div class="fit-no">
+          <h3>目前不是這樣的服務</h3>
+          <ul>
+            <li>不是讓你自己登入操作的自助投廣工具</li>
+            <li>不代客開立廣告帳號</li>
+            <li>若你是需要預約的店家，可先看開店神器</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scope">
     <div class="container">
       <div class="section-head">
         <h2>服務範圍</h2>
@@ -121,7 +149,7 @@ const roles = [
     <WorkflowSteps
       dark
       title="數據如何帶動投放"
-      lead="第一方與第三方數據進入規劃，AI 協助整理方向，團隊判斷後執行，客戶再從報表看到結果與 Finding。"
+      lead="第一方數據是你自己帳號累積的結果，第三方數據是平台與外部能提供的訊號。AI 協助整理方向，團隊判斷後執行，你再從報表看到結果與 Finding。"
     />
   </div>
 

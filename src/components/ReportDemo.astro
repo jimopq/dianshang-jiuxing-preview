@@ -6,9 +6,20 @@ import { withBase } from '../config/paths';
   <div class="container report-demo-wrap">
     <div class="section-head">
       <p class="kicker">雲端即時報表</p>
-      <h2>跨平台投放訊號，收成一份即時報表</h2>
-      <p class="lead">Meta 與 Google 的花費、轉換與 ROAS 匯入同一畫面，團隊再依數據調整投放。</p>
-      <p class="report-demo-note">報表畫面示意，品牌與數字皆為虛構。</p>
+      <h2>先看一份示範報表，數字旁邊有白話說明</h2>
+      <p class="lead">你可以切換波段和平台。下面的摘要會用日常用語說明：花了多少、大概帶回多少、每一筆購買花多少。</p>
+      <p class="report-demo-note">報表畫面示意，品牌與數字皆為虛構，不是真實客戶成效。</p>
+    </div>
+
+    <div class="one-pager">
+      <p><span class="badge-fake">示意／虛構</span></p>
+      <h3>一頁看懂：這次改了什麼、為什麼</h3>
+      <p>以虛構品牌「澄光選物」示範。第三波示意結果裡，搜尋廣告效率較好，再行銷的購買成本較低；團隊會把預算往比較有效的地方移動，並替換表現較弱的素材。</p>
+      <ul>
+        <li>改了什麼：把部分預算移往 Google 關鍵字，並準備更換類似受眾的素材。</li>
+        <li>為什麼：示意數據裡，關鍵字 ROAS 較高，再行銷 CPA 較低。</li>
+        <li>你會看到什麼：花費、成效，以及 Finding（這次的判斷）。</li>
+      </ul>
     </div>
 
     <div class="rd" data-report-demo>
@@ -31,6 +42,11 @@ import { withBase } from '../config/paths';
         <p class="rd-cmp" data-cmp-note></p>
       </div>
 
+      <div class="rd-plain" data-plain-summary>
+        <h3>這些數字在說什麼</h3>
+        <p>載入示意數據後，這裡會用白話說明目前選到的波段。</p>
+      </div>
+
       <div class="rd-kpis" data-kpis></div>
 
       <section class="rd-card">
@@ -44,7 +60,7 @@ import { withBase } from '../config/paths';
 
       <section class="rd-card rd-finding">
         <div class="rd-sec-h">
-          <h3>Finding</h3>
+          <h3>這次的判斷（Finding）</h3>
           <p data-finding-hint></p>
         </div>
         <ol data-finding></ol>

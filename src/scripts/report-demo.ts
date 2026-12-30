@@ -125,9 +125,9 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
 
   const metrics = [
     { k: 'spend', lbl: '花費', c: '#2E2E2E', fmt: (v: number) => fmtNT(v), ax: (v: number) => (v >= 1000 ? `NT$${v / 1000}k` : `NT$${v}`) },
-    { k: 'roas', lbl: 'ROAS', c: '#D9A91F', fmt: (v: number) => v.toFixed(2), ax: (v: number) => String(v) },
+    { k: 'roas', lbl: 'ROAS（每1元帶回）', c: '#D9A91F', fmt: (v: number) => v.toFixed(2), ax: (v: number) => String(v) },
     { k: 'conversions', lbl: '購買', c: '#2E9E6A', fmt: (v: number) => fmtInt(v), ax: (v: number) => String(v) },
-    { k: 'cpa', lbl: 'CPA', c: '#C77D3A', fmt: (v: number) => fmtNT(v), ax: (v: number) => `NT$${v}` },
+    { k: 'cpa', lbl: 'CPA（每筆成本）', c: '#C77D3A', fmt: (v: number) => fmtNT(v), ax: (v: number) => `NT$${v}` },
     { k: 'clicks', lbl: '點擊', c: '#5B7FD6', fmt: (v: number) => fmtInt(v), ax: (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : String(v)) },
   ];
 
@@ -249,7 +249,7 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
       },
       {
         key: 'roas',
-        lbl: 'ROAS',
+        lbl: 'ROAS（每花 1 元，帶回多少營收）',
         value: a.roas,
         format: (v: number) => v.toFixed(2),
         cmp: a.roas,
@@ -269,7 +269,7 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
       },
       {
         key: 'cpa',
-        lbl: 'CPA',
+        lbl: 'CPA（平均一筆購買的廣告成本）',
         value: a.cpa,
         format: (v: number) => fmtNT(v),
         cmp: a.cpa,
@@ -279,6 +279,15 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
         ok: a.cpa <= 500,
       },
     ];
+
+    const plain = root.querySelector('[data-plain-summary]');
+    if (plain) {
+      const scope = `${wave === 'all' ? '全部波段' : wave}｜${platform === 'all' ? '全平台' : platform}`;
+      plain.innerHTML = `<h3>這些數字在說什麼</h3>
+        <p>目前看的是 <b>${scope}</b> 的示意數據。這段期間廣告花了 <b>${fmtNT(a.s)}</b>，帶來 <b>${fmtInt(a.cv)}</b> 筆購買。</p>
+        <p><b>ROAS ${a.roas.toFixed(2)}</b> 的意思是：每花 1 元廣告，大約帶回 ${a.roas.toFixed(2)} 元營收。</p>
+        <p><b>CPA ${fmtNT(a.cpa)}</b> 的意思是：平均每一筆購買，大約花了這麼多廣告費。</p>`;
+    }
 
     const box = root.querySelector('[data-kpis]')!;
     box.innerHTML = '';
@@ -451,7 +460,7 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
       const end = DATA_THROUGH < W.end ? DATA_THROUGH : W.end;
       return `<tr><td>${w}</td><td>${md(W.start)}–${md(end)}</td><td>${fmtNT(a.s)}</td><td>${fmtInt(a.cv)}</td><td>${fmtNT(a.cpa)}</td><td>${a.roas.toFixed(2)}</td></tr>`;
     }).join('');
-    table.innerHTML = `<thead><tr><th>波段</th><th>期間</th><th>花費</th><th>購買</th><th>CPA</th><th>ROAS</th></tr></thead><tbody>${rows}</tbody>`;
+    table.innerHTML = `<thead><tr><th>波段</th><th>期間</th><th>花費</th><th>購買</th><th>CPA（每筆成本）</th><th>ROAS（每1元帶回）</th></tr></thead><tbody>${rows}</tbody>`;
   };
 
   const render = () => {

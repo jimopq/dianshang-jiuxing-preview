@@ -12,9 +12,9 @@ import { facts } from '../../config/site';
 import { withBase } from '../../config/paths';
 
 const why = [
-  ['專業團隊', `${facts.years}。規劃、投放、優化都由團隊負責。`],
+  ['有經驗的團隊', `${facts.years}。規劃、投放、優化都由團隊負責。`],
   ['數據與演算法', '結合第一方與第三方數據，並用 AI 演算法協助判斷。'],
-  ['雲端即時報表', '客戶看成效，不用自己讀一整個廣告後台。'],
+  ['看得懂的報表', '你看成效，不用自己讀一整個廣告後台。'],
   ['大型客戶與代理商', `${facts.clients}。也歡迎廣告代理商合作。`],
 ];
 const faqs = [
@@ -29,15 +29,15 @@ const faqs = [
   breadcrumbs={[{ name: '服務總覽', href: '/services' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="代操服務" lead={`${facts.years}。由團隊規劃、投放、優化，客戶用雲端即時報表看成效。`} />
+  <PageHero kicker="代操服務" title="把廣告交給團隊來做" lead={`${facts.years}。由團隊規劃、投放、優化，你用雲端即時報表看成效。`} />
 
   <section class="section"><div class="container">
     <h2>服務內容</h2>
     <div class="grid cols-3" style="margin-bottom:1.6rem">
       {addons.map((a) => <a class="card link-card" href={withBase(`/services/${a.slug}`)}><h3>{a.name}</h3><p class="meta" style="margin:0">{a.short}</p></a>)}
     </div>
-    <h3>團隊使用的能力</h3>
-    <p>下面這些是代操團隊的工作方式，或客戶查看成效的報表。</p>
+    <h3>團隊怎麼工作，以及你能看的報表</h3>
+    <p>下面這些是代操團隊的工作方式，或你查看成效的報表。</p>
     <div class="grid cols-4" style="margin-bottom:1.6rem">
       {aiTools.map((t) => <a class="card link-card" href={withBase(`/ai-tools/${t.slug}`)}><h3>{t.name}</h3><p class="meta" style="margin:0">{t.short}</p></a>)}
     </div>
@@ -57,6 +57,7 @@ const faqs = [
   <section class="section"><div class="container">
     <p class="meta">不包含代客開帳號。</p>
     <p><a class="more-link" href={withBase('/agency')}>廣告代理商請看合作說明 →</a></p>
+    <p><a class="more-link" href={withBase('/store-tools')}>需要預約的店家，可看開店神器 →</a></p>
   </div></section>
 
   <section class="section alt"><div class="container" style="max-width:760px"><Faq items={faqs} /></div></section>
