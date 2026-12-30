@@ -85,7 +85,7 @@ const roles = [
         <h2>常見的狀況</h2>
         <p class="lead">把投放交給團隊，是為了讓規劃、執行與說明都有人負責。</p>
       </div>
-      <div class="grid cols-2">
+      <div class="grid cols-2 compact-2">
         {pains.map(([t, d]) => (
           <div class="card pain-card">
             <h3>{t}</h3>
@@ -135,7 +135,7 @@ const roles = [
         <h2>各平台在投放裡的角色</h2>
         <p class="lead">平台不是各自獨立的清單。團隊依目標決定誰負責引起興趣、誰承接搜尋、誰經營既有客人。</p>
       </div>
-      <div class="grid cols-2">
+      <div class="grid cols-2 compact-2">
         {roles.map((r) => {
           const p = platforms.find((x) => x.slug === r.slug)!;
           return (

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/extra.css';
+import '../styles/mobile.css';
 import { site, nav, footerGroups } from '../config/site';
 import { breadcrumbJsonLd, organizationJsonLd, type Crumb } from '../config/seo';
 import { withBase } from '../config/paths';
@@ -32,6 +33,7 @@ const isActive = (href: string) => {
   return current === target || current.startsWith(`${target}/`);
 };
 const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(href));
+const showMobileCta = !stripSlash(pathname).endsWith('/contact');
 ---
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -61,7 +63,7 @@ const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(h
 
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>
-  <body>
+  <body class:list={[showMobileCta && 'has-mobile-cta']}>
     <a class="skip" href="#main">跳到主要內容</a>
     <header class="site-header">
       <div class="container header-inner">
@@ -139,13 +141,29 @@ const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(h
       </div>
     </footer>
 
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    {showMobileCta && (
+      <div class="mobile-cta" id="mobile-cta" hidden>
+        <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢</a>
+      </div>
+    )}
+
     <script is:inline>
       (function () {
         var t = document.getElementById('nav-toggle');
         var n = document.getElementById('main-nav');
-        t.addEventListener('click', function () {
-          var open = n.classList.toggle('open');
+        var backdrop = document.getElementById('nav-backdrop');
+        function setMenu(open) {
+          n.classList.toggle('open', open);
           t.setAttribute('aria-expanded', open ? 'true' : 'false');
+          t.textContent = open ? '關閉' : '選單';
+          document.body.classList.toggle('nav-open', open);
+          if (backdrop) backdrop.hidden = !open;
+          updateMobileCta();
+        }
+        t.addEventListener('click', function () {
+          setMenu(!n.classList.contains('open'));
         });
         var items = n.querySelectorAll('.has-sub');
         function closeAll(except) {
@@ -164,16 +182,45 @@ const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(h
             closeAll(li);
           });
         });
+        n.addEventListener('click', function (e) {
+          if (e.target.closest('a') && window.matchMedia('(max-width: 899px)').matches) setMenu(false);
+        });
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             closeAll(null);
-            n.classList.remove('open');
-            t.setAttribute('aria-expanded', 'false');
+            setMenu(false);
           }
         });
         document.addEventListener('click', function (e) {
-          if (!n.contains(e.target) && !t.contains(e.target)) closeAll(null);
+          if (!n.contains(e.target) && !t.contains(e.target)) {
+            closeAll(null);
+            if (window.matchMedia('(max-width: 899px)').matches) setMenu(false);
+          }
         });
+        if (backdrop) backdrop.addEventListener('click', function () { setMenu(false); });
+
+        var bar = document.getElementById('mobile-cta');
+        function updateMobileCta() {
+          if (!bar) return;
+          if (!window.matchMedia('(max-width: 899px)').matches || document.body.classList.contains('nav-open')) {
+            bar.hidden = true;
+            document.body.classList.remove('cta-visible');
+            return;
+          }
+          var heroCta = document.querySelector('.hero-ctas .btn, .hero-banner .btn');
+          var past = heroCta ? heroCta.getBoundingClientRect().bottom < 8 : window.scrollY > 240;
+          var blocked = false;
+          document.querySelectorAll('.cta-box, .site-footer, .report-demo-cta').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight - 8 && r.bottom > 64) blocked = true;
+          });
+          var show = past && !blocked;
+          bar.hidden = !show;
+          document.body.classList.toggle('cta-visible', show);
+        }
+        window.addEventListener('scroll', updateMobileCta, { passive: true });
+        window.addEventListener('resize', updateMobileCta);
+        updateMobileCta();
       })();
     </script>
   </body>

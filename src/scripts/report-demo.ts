@@ -172,6 +172,7 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
     b.addEventListener('click', () => {
       wave = w;
       render();
+      b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
     waveSeg.appendChild(b);
   });
@@ -185,6 +186,7 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
       render();
       renderAudience();
       renderWaveTable();
+      b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
     platSeg.appendChild(b);
   });
