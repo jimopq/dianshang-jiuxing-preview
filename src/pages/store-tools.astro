@@ -1,0 +1,236 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import StoreToolsMockup from '../components/StoreToolsMockup.astro';
+import { faqJsonLd } from '../config/seo';
+import { withBase } from '../config/paths';
+import {
+  planShowsPrices,
+  showStoreToolsPrices,
+  storeToolsFeeNote,
+  storeToolsMailto,
+  storeToolsPlans,
+} from '../config/store-tools';
+import '../styles/store-tools.css';
+
+const pains = [
+  '服務做到一半，訊息一直跳，回晚了客人就跑了。',
+  '下班後還在一來一回對時間。',
+  '時段留好了，客人卻沒出現。',
+];
+
+const services = [
+  {
+    title: 'LINE 線上預約',
+    text: '客人在店家的 LINE 裡選時段，不用另外下載 App。預約後有確認與提醒，降低忘記赴約的機會。店家在後台查看預約。',
+  },
+  {
+    title: 'LINE AI 自動回覆',
+    text: '常見問題由 AI 先回覆，減少重複回答的時間。',
+  },
+  {
+    title: '代設定與教學',
+    text: '圖文選單與預約設定由我們完成，並遠端教學。',
+  },
+];
+
+const fits = ['美髮', '美甲美睫', '霧眉', 'SPA 按摩', '汽車美容'];
+const planIncludes = ['LINE 選時段預約', '預約確認與提醒', '後台查看預約', 'AI 自動回覆', '代設定與遠端教學'];
+
+const faqs = [
+  { q: '客人需要下載 App 嗎？', a: '不用，直接在店家的 LINE 裡預約。' },
+  { q: '我不會設定怎麼辦？', a: '設定由我們協助完成，並遠端教你使用。' },
+  { q: '可以線上收訂金嗎？', a: '目前沒有線上付款，訂金需由店家自行確認。' },
+  { q: '用了就不會被放鳥嗎？', a: '無法保證。系統提供預約確認與提醒，降低客人忘記赴約的機會。' },
+  { q: '可以只做預約，不投廣告嗎？', a: '可以，廣告代操是另外搭配的服務。' },
+];
+---
+<Base
+  title="開店神器"
+  description="店家的開店神器：客人在 LINE 裡自己選時段，常見問題由 AI 先回覆。設定由 J Lab廣告研究所協助完成，想要更多新客還能搭配廣告代操。"
+  breadcrumbs={[{ name: '開店神器', href: '/store-tools' }]}
+  jsonLd={faqJsonLd(faqs)}
+  mobileCtaLabel="洽詢開店神器"
+  mobileCtaHref={storeToolsMailto}
+>
+  <section class="hero-banner st-hero">
+    <div class="container hero-banner-inner">
+      <div class="hero-banner-copy">
+        <p class="st-kicker">店家的開店神器</p>
+        <h1>手上在忙，LINE 預約照樣接得住</h1>
+        <p class="hero-lead">客人在 LINE 裡自己選時段，常見問題由 AI 先回覆。設定由我們幫你做好，想要更多新客，還能搭配廣告代操。</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href={storeToolsMailto}>洽詢開店神器</a>
+          <a class="btn btn-ghost-light" href="#services">看三項服務</a>
+        </div>
+        <p class="st-hero-note">服務由 J Lab廣告研究所提供。</p>
+      </div>
+      <StoreToolsMockup showCaptions={false} />
+    </div>
+  </section>
+
+  <nav class="anchor-nav" aria-label="本頁段落">
+    <div class="container">
+      <ul>
+        <li><a href="#pain">店家狀況</a></li>
+        <li><a href="#services">三項服務</a></li>
+        <li><a href="#fit">適合店家</a></li>
+        <li><a href="#mockup">示意畫面</a></li>
+        <li><a href="#process">導入流程</a></li>
+        <li><a href="#plans">方案</a></li>
+        <li><a href="#faq">常見問題</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" id="pain">
+    <div class="container">
+      <div class="section-head">
+        <h2>店家常遇到的問題</h2>
+        <p class="lead">客人還在等回覆時，手上的服務往往停不下來。</p>
+      </div>
+      <div class="grid cols-3">
+        {pains.map((text) => (
+          <div class="card pain-card">
+            <p style="margin:0">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>三項服務</h2>
+        <p class="lead">預約、回覆與設定，先把每天會碰到的事接住。</p>
+      </div>
+      <div class="grid cols-3">
+        {services.map((item, i) => (
+          <div class="card">
+            <div class="st-service-num">{i + 1}</div>
+            <h3>{item.title}</h3>
+            <p style="margin:0">{item.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="card st-addon">
+        <p class="kicker">加值</p>
+        <h3>可搭配廣告代操</h3>
+        <p>想要更多新客，還能搭配 J Lab 廣告代操，把新客人帶進 LINE 預約。</p>
+        <p style="margin:0"><a class="more-link" href={withBase('/services/managed')}>看廣告代操 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fit">
+    <div class="container">
+      <div class="section-head">
+        <h2>適合哪些店家</h2>
+        <p class="lead">適合需要預約的店家，例如：</p>
+      </div>
+      <ul class="st-fit">
+        {fits.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="mockup">
+    <div class="container">
+      <div class="section-head">
+        <h2>預約流程示意</h2>
+        <p class="lead">客人從店家的對話進來，改成點選時段。下面畫面只用來說明流程。</p>
+      </div>
+      <StoreToolsMockup />
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-head">
+        <h2>為什麼不自己回 LINE 就好</h2>
+      </div>
+      <div class="st-why">
+        <div class="card">
+          <p style="margin:0">客人還不多，自己回就夠了。常常邊做邊回、晚上還在喬時間，或有人沒來空著一格，才需要系統幫忙。</p>
+        </div>
+        <div class="card">
+          <p style="margin:0">客人一樣從你的 LINE 進來，只是選時間改成點選，不用一句一句問「哪天方便」。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="process">
+    <div class="container">
+      <div class="section-head">
+        <h2>導入流程</h2>
+      </div>
+      <ol class="workflow-list">
+        <li class="card workflow-card">
+          <div class="step-num">1</div>
+          <h3>聯絡我們</h3>
+          <p>說明服務項目與營業時間。</p>
+        </li>
+        <li class="card workflow-card">
+          <div class="step-num">2</div>
+          <h3>協助完成設定</h3>
+          <p>我們協助完成設定。</p>
+        </li>
+        <li class="card workflow-card">
+          <div class="step-num">3</div>
+          <h3>試約後再開放</h3>
+          <p>店家試約一次，確認沒問題再開放給客人。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="plans">
+    <div class="container">
+      <div class="section-head">
+        <h2>方案</h2>
+        <p class="lead">{showStoreToolsPrices ? '依店家需求選擇方案。' : '三個方案都包含以下服務，費用請來信洽詢。'}</p>
+      </div>
+      <ul class="st-plan-includes">
+        {planIncludes.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="grid cols-3">
+        {storeToolsPlans.map((plan) => (
+          <div class="card st-plan">
+            <h3>{plan.name}</h3>
+            {planShowsPrices(plan) ? (
+              <>
+                <div class="price-tag">建置費 {plan.setupFee}</div>
+                <p class="st-plan-monthly">月費 {plan.monthlyFee}{plan.monthlyNote ? `（${plan.monthlyNote}）` : ''}</p>
+              </>
+            ) : (
+              <div class="price-tag">方案洽詢</div>
+            )}
+            <p>{plan.summary}</p>
+            <a class="btn ghost" href={storeToolsMailto}>洽詢開店神器</a>
+          </div>
+        ))}
+      </div>
+      <p class="meta" style="margin-top:1rem">{storeToolsFeeNote}</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="container" style="max-width:760px">
+      <Faq items={faqs} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>先聊聊你現在怎麼接預約，適合再導入。</h2>
+        <p>來信時可先寫店名、產業、服務人數、目前怎麼接預約，以及是否需要廣告。</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href={storeToolsMailto}>洽詢開店神器</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

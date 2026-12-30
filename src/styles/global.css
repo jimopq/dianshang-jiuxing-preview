@@ -180,3 +180,13 @@ a.more-link { display: inline-block; box-sizing: border-box; min-height: 44px; m
   .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: block; }
   .has-sub:hover .sub-toggle { transform: rotate(180deg); }
 }
+/* 主選單多一項後，在 900–1280 略收間距，避免擠出或換行 */
+@media (min-width: 900px) and (max-width: 1280px) {
+  .header-inner { gap: .6rem; }
+  .logo { flex: 0 0 auto; }
+  .logo-text { font-size: .98rem; }
+  .main-nav { min-width: 0; }
+  .main-nav > ul { gap: .12rem; flex-wrap: nowrap; }
+  .main-nav a { padding: .45rem .38rem; font-size: .94rem; white-space: nowrap; }
+  .sub-toggle { padding: 0 .18rem; }
+}

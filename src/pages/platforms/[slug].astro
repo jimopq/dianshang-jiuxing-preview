@@ -59,5 +59,13 @@ const posts = p.posts.map((id) => all.find((x) => x.id === id)).filter(Boolean);
     <div class="note" style="margin-top:1rem"><p style="margin:0">J Lab廣告研究所不提供代客開帳號。</p></div>
   </div></section>
 
+  {p.slug === 'line' && (
+    <section class="section alt"><div class="container" style="max-width:760px">
+      <h2>店家的 LINE 預約</h2>
+      <p>若你是需要預約的店家，想讓客人在 LINE 裡自己選時段，可另看開店神器。本頁說明的是 LINE 廣告，不是預約設定。</p>
+      <p style="margin:0"><a class="more-link" href={withBase('/store-tools')}>看開店神器 →</a></p>
+    </div></section>
+  )}
+
   <CtaBox />
 </Base>
