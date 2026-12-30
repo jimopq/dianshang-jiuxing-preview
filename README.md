@@ -108,7 +108,8 @@ draft: false
 | 代操範圍與價格 | 服務方式已定為全程代操；價格、是否可單買素材或健檢，仍為方案洽詢 | `src/config/addons.ts`、`pricing.astro` |
 | 官方夥伴資格／客戶 logo | 首頁與 /about 為佔位，未宣稱任何認證 | `index.astro`、`about.astro` |
 | 團隊成員、客戶案例 | 佔位 | `about.astro` |
-| 公司資訊（名稱、地址、Email、電話、統編） | 頁尾顯示【待確認】 | `site.ts` 的 `company` |
+| 公司資訊（名稱、Email、統編） | 已填入：境勻國際有限公司、統一編號 90680295、Email `service@jj-smarthome.com`（聯絡資訊做成 mailto） | `site.ts` 的 `company` |
+| 公司地址、電話 | 尚未提供，公司資訊區塊先隱藏這兩列；在 `company.address` / `company.phone` 填入後會自動顯示 | `site.ts` 的 `company` |
 | 隱私權政策、服務條款 | 佔位草稿【待確認：需法務確認】 | `privacy.astro`、`terms.astro` |
 | 最新消息發布日期 | 佔位消息標【待確認：發布日期】 | `src/content/news/` |
 | 客戶查看報表的入口 | /ai-tools/reports、/app 標【待確認：客戶查看報表的入口】，沒有登入 | `site.ts` 的 `TODO.portal` |

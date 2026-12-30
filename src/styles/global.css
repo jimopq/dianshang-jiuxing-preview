@@ -170,7 +170,7 @@ a.more-link { display: inline-block; box-sizing: border-box; min-height: 44px; m
 @media (min-width: 720px) {
   .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr 1.4fr; }
+  .footer-grid { grid-template-columns: 1.45fr 0.95fr 0.95fr 1fr 1.9fr; }
   .logo-wall { grid-template-columns: repeat(4, 1fr); }
   .post-nav { grid-template-columns: 1fr 1fr; }
   .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }

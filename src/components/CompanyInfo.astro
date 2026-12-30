@@ -1,0 +1,26 @@
+---
+import Todo from './Todo.astro';
+import { companyInfoRows, TODO } from '../config/site';
+
+interface Props {
+  heading?: string;
+}
+
+const { heading } = Astro.props;
+const rows = companyInfoRows();
+---
+<div class="company-info">
+  {heading && <h3>{heading}</h3>}
+  <ul>
+    {rows.map((row) => (
+      <li>
+        {row.label}：
+        {row.value ? (
+          row.href ? <a href={row.href}>{row.value}</a> : row.value
+        ) : (
+          <Todo>{TODO.company}</Todo>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>

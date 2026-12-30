@@ -30,6 +30,15 @@
 .chips a[aria-current="page"], .chips a:hover { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
 .hero .badge { margin-bottom: .6rem; }
 .compare th:first-child, .compare td:first-child { font-weight: 700; }
+.company-info ul { list-style: none; padding: 0; margin: 0; }
+.company-info li { margin: 0 0 .25rem; }
+.company-info h3 { margin-top: 0; }
+.site-footer .company-info a {
+  display: inline;
+  min-height: 0;
+  min-width: 0;
+  white-space: nowrap;
+}
 
 /* Banner 圖片（Codex／ChatGPT 產圖，圖中無文字；標題皆為 HTML） */
 .hero-photo { position: relative; overflow: hidden; padding: 4rem 0 3.6rem; background: #f3ece4; }

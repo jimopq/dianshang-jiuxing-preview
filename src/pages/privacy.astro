@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Todo from '../components/Todo.astro';
-import { TODO } from '../config/site';
+import CompanyInfo from '../components/CompanyInfo.astro';
+import { TODO, company } from '../config/site';
 ---
 <Base title="隱私權政策（草稿）" description="J Lab廣告研究所隱私權政策佔位草稿，內容待法務確認。" breadcrumbs={[{ name: '隱私權政策', href: '/privacy' }]}>
   <PageHero title="隱私權政策"><p><Todo>{TODO.legal}</Todo></p></PageHero>
@@ -15,6 +16,7 @@ import { TODO } from '../config/site';
     <h2>網站分析與 Cookie</h2>
     <p>網站目前未啟用追蹤工具。日後若使用，會在此更新。<Todo>{TODO.tracking}</Todo></p>
     <h2>聯絡方式</h2>
-    <p>公司資訊待確認。<Todo>{TODO.company}</Todo></p>
+    <p>本站由{company.name}營運。如需就個人資料或本政策聯絡我們，請來信 <a href={`mailto:${company.email}`}>{company.email}</a>。</p>
+    <CompanyInfo />
   </div></section>
 </Base>

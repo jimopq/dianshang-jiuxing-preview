@@ -29,14 +29,46 @@ export const facts = {
   clients: '客戶以大型客戶為主',
 } as const;
 
-/** 公司資訊：全部【待確認】，留空時畫面會顯示黃色標籤。確認後直接填入字串。 */
+/**
+ * 公司資訊。已確認的欄位直接顯示；地址與電話尚未提供，留空時畫面隱藏這兩列。
+ * 之後只要填入 address / phone，頁尾與各公司資訊區塊就會自動出現。
+ * 公司名稱、Email、統一編號若留空，畫面仍顯示【待確認：公司資訊】。
+ */
 export const company = {
-  name: '', // 公司名稱
-  address: '', // 地址
-  email: '', // Email
-  phone: '', // 電話
-  taxId: '', // 統一編號
+  name: '境勻國際有限公司',
+  address: '', // 地址尚未提供，確認後填入
+  email: 'service@jj-smarthome.com',
+  phone: '', // 電話尚未提供，確認後填入
+  taxId: '90680295',
 };
+
+export type CompanyRowKey = 'name' | 'address' | 'email' | 'phone' | 'taxId';
+
+export type CompanyRow = {
+  key: CompanyRowKey;
+  label: string;
+  value: string;
+  href?: string;
+};
+
+const optionalCompanyKeys = new Set<CompanyRowKey>(['address', 'phone']);
+
+/** 公司資訊列。地址、電話未填時略過，方便日後補上。 */
+export function companyInfoRows(): CompanyRow[] {
+  const rows: CompanyRow[] = [
+    { key: 'name', label: '公司名稱', value: company.name },
+    { key: 'address', label: '地址', value: company.address },
+    {
+      key: 'email',
+      label: 'Email',
+      value: company.email,
+      href: company.email ? `mailto:${company.email}` : undefined,
+    },
+    { key: 'phone', label: '電話', value: company.phone },
+    { key: 'taxId', label: '統一編號', value: company.taxId },
+  ];
+  return rows.filter((row) => row.value || !optionalCompanyKeys.has(row.key));
+}
 
 /** 主導覽（含下拉）。href 為各群組的總覽頁。 */
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };

@@ -1,5 +1,5 @@
 import type { Faq } from './seo';
-import { TODO, facts } from './site';
+import { TODO, facts, company } from './site';
 
 /** 全站 FAQ。代客開帳號已確定不提供；發票與廣告費支付方式仍不承諾。 */
 export const faqs: Faq[] = [
@@ -53,5 +53,13 @@ export const faqs: Faq[] = [
   {
     q: 'AI 會自己決定怎麼投放嗎？',
     a: '不會取代團隊。AI 演算法用來協助規劃與優化，投放仍由 J Lab廣告研究所的團隊負責操作與判斷。',
+  },
+  {
+    q: 'J Lab廣告研究所的營運公司是誰？',
+    a: `J Lab廣告研究所由${company.name}營運，統一編號 ${company.taxId}。`,
+  },
+  {
+    q: '如何用 Email 聯絡？',
+    a: `客服與商務洽詢請來信 ${company.email}。`,
   },
 ];
