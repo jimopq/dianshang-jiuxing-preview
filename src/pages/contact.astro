@@ -1,49 +1,78 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import CompanyInfo from '../components/CompanyInfo.astro';
-import { site, TODO } from '../config/site';
+import { company, consultMailto, agencyMailto, invoiceNote } from '../config/site';
 import { withBase } from '../config/paths';
 ---
-<Base title="聯絡與代操諮詢" description="預約 J Lab廣告研究所代操諮詢。請說明產品、預算與目標。廣告代理商也請用這個表單，並註明合作需求。表單目前不會送出。" breadcrumbs={[{ name: '聯絡', href: '/contact' }]}>
-  <section class="hero"><div class="container">
+<Base
+  title="聯絡與代操諮詢"
+  description="預約 J Lab廣告研究所代操諮詢。請來信說明品牌或公司、產品、目標與每月預算。廣告代理商請使用代理商合作主旨。"
+  breadcrumbs={[{ name: '聯絡', href: '/contact' }]}
+>
+  <section class="hero contact-hero"><div class="container">
     <h1>預約代操諮詢</h1>
-    <p class="lead">告訴我們你賣什麼、預算大約多少。若是廣告代理商，請在內容註明想合作的方式。</p>
+    <p class="lead">請來信說明品牌或公司、產品、目標與每月預算。若是廣告代理商，請使用代理商合作的來信按鈕。</p>
     <p><a class="more-link" href={withBase('/agency')}>先看代理商合作說明 →</a></p>
   </div></section>
   <section class="section"><div class="container grid cols-2">
     <div>
-      <div class="note" style="margin-bottom:1rem">
-        <p style="margin:0">這個表單目前<strong>不會送出到任何地方</strong>。<Todo>{TODO.form}</Todo></p>
+      <div class="card">
+        <h2>代操諮詢</h2>
+        <p>按下按鈕會開啟你的郵件軟體，並帶入主旨與內容範本。請補上資料後寄出。</p>
+        <p class="copy-row">
+          <span>Email：</span>
+          <code id="contact-email">{company.email}</code>
+          <button class="btn ghost copy-btn" type="button" data-copy="contact-email">複製 Email</button>
+        </p>
+        {company.address && (
+          <p class="copy-row">
+            <span>地址：</span>
+            <code id="contact-address">{company.address}</code>
+            <button class="btn ghost copy-btn" type="button" data-copy="contact-address">複製地址</button>
+          </p>
+        )}
+        <div class="btn-row" style="margin-top:1rem">
+          <a class="btn" href={consultMailto}>寄信預約代操諮詢</a>
+        </div>
       </div>
-      <!-- 【待確認：表單接收方式】Email、Google 表單或資料庫；action 暫時留空 -->
-      <form class="form" action={site.formAction} method="post" onsubmit="return false;">
-        <label for="name">姓名／稱呼</label>
-        <input id="name" name="name" type="text" autocomplete="name" required />
-        <label for="contact">Email 或 LINE ID</label>
-        <input id="contact" name="contact" type="text" required />
-        <label for="product">你賣什麼？代理商可填服務對象</label>
-        <input id="product" name="product" type="text" />
-        <label for="budget">每月廣告預算（概略）</label>
-        <input id="budget" name="budget" type="text" />
-        <label for="message">想詢問的內容</label>
-        <textarea id="message" name="message" placeholder="一般代操或代理商合作，請在這裡說明。"></textarea>
-        <p style="margin-top:1rem"><button class="btn" type="submit">送出諮詢（尚未啟用）</button></p>
-      </form>
+      <div class="card" style="margin-top:1rem">
+        <h2>代理商合作</h2>
+        <p>代理商請來信時使用這個主旨，方便我們分辨合作洽詢。</p>
+        <a class="btn" href={agencyMailto}>寄信洽談代理商合作</a>
+      </div>
+      <div class="card" style="margin-top:1rem">
+        <h3>來信可先寫這些</h3>
+        <ul>
+          <li>品牌／公司</li>
+          <li>產品</li>
+          <li>目標</li>
+          <li>每月預算</li>
+        </ul>
+      </div>
     </div>
     <div>
       <div class="card">
         <CompanyInfo heading="公司資訊" />
       </div>
       <div class="card" style="margin-top:1rem">
-        <h3>LINE 官方帳號</h3>
-        <p>也可以透過 LINE 詢問。連結尚未設定。</p>
-        <a class="btn ghost" href={site.lineUrl}>加入 LINE</a> <Todo>{TODO.line}</Todo>
-      </div>
-      <div class="card" style="margin-top:1rem">
-        <h3>我們不做的事</h3>
-        <p style="margin:0">不提供代客開帳號，也不把代開廣告帳號列為可洽詢項目。發票尚未決定，不承諾開立。</p>
+        <h3>服務說明</h3>
+        <p style="margin:0">不提供代客開帳號。{invoiceNote}</p>
       </div>
     </div>
   </div></section>
+  <script is:inline>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-copy');
+        var el = id && document.getElementById(id);
+        if (!el) return;
+        var text = el.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = '已複製';
+          });
+        }
+      });
+    });
+  </script>
 </Base>

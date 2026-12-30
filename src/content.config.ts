@@ -23,7 +23,6 @@ const news = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    // true 時畫面顯示【待確認：發布日期】黃色標籤
     dateTbd: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),

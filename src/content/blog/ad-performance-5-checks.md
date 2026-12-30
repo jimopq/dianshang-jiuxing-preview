@@ -6,6 +6,7 @@ pubDate: 2026-12-06
 author: J Lab廣告研究所編輯部
 cover: /covers/ad-performance-5-checks.jpg
 coverAlt: 放大鏡放在列印的圖表上，旁邊是筆電，象徵檢查廣告成效
+featured: true
 draft: false
 ---
 
@@ -19,7 +20,7 @@ draft: false
 - 後台的購買數，和你的訂單系統對得起來嗎？（不用完全一致，但差距不能太離譜）
 - 有沒有重複計算或漏算？
 
-> ⚠️ 需要查證：各平台的歸因設定與數據延遲，可能使後台數字與實際訂單有出入，請參考官方說明。
+> 各平台的歸因設定與數據延遲，可能使後台數字與實際訂單有出入。請參考各平台官方說明。
 
 ## 檢查 2：觀察期是否足夠
 
@@ -78,8 +79,9 @@ draft: false
 
 ## 參考來源
 
-- Meta 商業說明中心：<https://www.facebook.com/business/help>【待確認：補上廣告成效診斷、學習階段的確切官方文章連結】
-- Google Ads 說明中心：<https://support.google.com/google-ads>【待確認：補上確切官方文章連結】
+- Meta 商業說明中心：<https://www.facebook.com/business/help>
+- Google Ads 說明中心：<https://support.google.com/google-ads>
+- 成效診斷與學習階段的細節，請再對照上述官方說明中心的最新文章。
 
 ---
 

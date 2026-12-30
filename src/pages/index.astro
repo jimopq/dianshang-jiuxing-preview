@@ -6,29 +6,27 @@ import PostCard from '../components/PostCard.astro';
 import HeroBanner from '../components/HeroBanner.astro';
 import ReportDemo from '../components/ReportDemo.astro';
 import Faq from '../components/Faq.astro';
-import Todo from '../components/Todo.astro';
-import { site, TODO, facts } from '../config/site';
+import WorkflowSteps from '../components/WorkflowSteps.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import { site, facts } from '../config/site';
 import { withBase } from '../config/paths';
 import { faqs } from '../config/faq';
 import { aiTools } from '../config/ai-tools';
 import { platforms } from '../config/platforms';
 import { addons } from '../config/addons';
 
-const all = (await getCollection('blog', (p) => !p.data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id),
-);
-const posts = (all.filter((p) => p.data.featured).length ? all.filter((p) => p.data.featured) : all).slice(0, 3);
+const featuredIds = ['ad-report-6-metrics', 'ad-performance-5-checks', 'google-search-ads-for-ecommerce'];
+const all = await getCollection('blog', (p) => !p.data.draft);
+const posts = featuredIds.flatMap((id) => {
+  const post = all.find((p) => p.id === id);
+  return post ? [post] : [];
+});
 
 const pillars = [
-  ['操作經驗與專業團隊', `${facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化，客戶不用自己操作後台。`],
+  ['操作經驗與專業團隊', `${facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化。`],
   ['第一方與第三方數據', '團隊結合廣告第一方數據與第三方數據，判斷受眾與調整方向。'],
-  ['AI 演算法', '規劃與優化時使用 AI 演算法，由團隊判斷後執行，不是讓客戶自己產出建議再投放。'],
-  ['專業雲端即時報表', '代操期間以雲端即時報表讓客戶看成效。查看入口尚未公布。'],
-];
-const steps = [
-  '預約代操諮詢，說明產品、預算與目標。',
-  '團隊規劃受眾、素材與設定，並開始投放、優化。',
-  '用專業雲端即時報表讓你看成效。',
+  ['AI 演算法', '規劃與優化時使用 AI 演算法，由團隊判斷後執行。'],
+  ['專業雲端即時報表', '代操期間以雲端即時報表讓客戶看成效。'],
 ];
 const compare: [string, string, string][] = [
   ['誰操作', '客戶自己研究後台', 'J Lab廣告研究所的專業團隊'],
@@ -45,6 +43,23 @@ const audience = [
 ---
 <Base title={site.name} description={site.description}>
   <HeroBanner />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>我們跟誰合作</h2>
+        <p class="lead">{facts.clients}。{facts.years}。</p>
+      </div>
+      <div class="grid cols-4">{audience.map((a) => <div class="card"><p style="margin:0">{a}</p></div>)}</div>
+      <div class="card agency-card">
+        <h3>廣告代理商合作</h3>
+        <p>也歡迎廣告代理商合作。由 J Lab廣告研究所的團隊負責投放與優化。</p>
+        <p style="margin:0"><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <WorkflowSteps />
 
   <ReportDemo />
 
@@ -67,17 +82,9 @@ const audience = [
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container">
-      <div class="section-head">
-        <h2>團隊代為規劃、投放、優化</h2>
-        <p class="lead">客戶看的是雲端即時報表，不是自己去操作廣告。</p>
-      </div>
-      <div class="grid cols-3">
-        {steps.map((s, i) => <div class="card"><div class="step-num">{i + 1}</div><p style="margin:0">{s}</p></div>)}
-      </div>
-    </div>
-  </section>
+  <div class="section-alt-wrap">
+    <ProcessSteps />
+  </div>
 
   <section class="section promo-soft">
     <div class="container">
@@ -91,22 +98,7 @@ const audience = [
 
   <section class="section">
     <div class="container">
-      <div class="section-head">
-        <h2>我們跟誰合作</h2>
-        <p class="lead">{facts.clients}。名稱與數量需授權後才公開，這裡不列名單。</p>
-      </div>
-      <div class="grid cols-4">{audience.map((a) => <div class="card"><p style="margin:0">{a}</p></div>)}</div>
-      <div class="card" style="margin-top:1rem">
-        <h3>廣告代理商合作</h3>
-        <p>也歡迎廣告代理商合作。由 J Lab廣告研究所的團隊負責投放與優化。合作條件、分潤與價格尚未公布。</p>
-        <p style="margin:0"><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="container">
-      <div class="section-head"><h2>服務內容</h2><p class="lead">全部由團隊代操，不是自助工具加購。</p></div>
+      <div class="section-head"><h2>服務內容</h2><p class="lead">廣告由 J Lab廣告研究所的團隊完整代操。</p></div>
       <h3>代操服務</h3>
       <div class="grid cols-3" style="margin-bottom:1.4rem">
         {addons.map((a) => <a class="card link-card" href={withBase(`/services/${a.slug}`)}><h3>{a.name}</h3><p class="meta" style="margin:0">{a.short}</p></a>)}
@@ -122,7 +114,7 @@ const audience = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <div class="section-head"><h2>交給團隊，而不是自己盯後台</h2></div>
       <div class="tbl-wrap">
@@ -134,22 +126,9 @@ const audience = [
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container">
-      <div class="section-head"><h2>認證與客戶標章</h2></div>
-      <div class="note"><p style="margin:0">目前未宣稱任何官方認證或夥伴資格。{facts.clients}，但客戶名稱、logo 與案例需取得授權後才會放上，網站不公布未授權的客戶數量。<Todo>{TODO.partner}</Todo><Todo>{TODO.clients}</Todo></p></div>
-      <div class="logo-wall" style="margin-top:1rem">
-        <div class="logo-slot">官方認證位置<br />{TODO.partner}</div>
-        <div class="logo-slot">官方認證位置<br />{TODO.partner}</div>
-        <div class="logo-slot">客戶 logo（需授權）<br />{TODO.clients}</div>
-        <div class="logo-slot">客戶 logo（需授權）<br />{TODO.clients}</div>
-      </div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container">
-      <div class="section-head"><h2>精選文章</h2><p class="lead">廣告知識整理，方便了解平台與成效。投放本身由團隊代操。</p></div>
+      <div class="section-head"><h2>精選文章</h2><p class="lead">報表解讀、成效檢查與跨平台規劃。投放本身由團隊代操。</p></div>
       <div class="grid cols-3">{posts.map((p) => <PostCard post={p} />)}</div>
       <p style="margin-top:1.2rem"><a class="more-link" href={withBase('/blog')}>看所有文章 →</a></p>
     </div>

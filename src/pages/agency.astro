@@ -1,23 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import CtaButtons from '../components/CtaButtons.astro';
-import Todo from '../components/Todo.astro';
 import CompanyInfo from '../components/CompanyInfo.astro';
-import { TODO, facts, company } from '../config/site';
+import { facts, company, termsNote, invoiceNote, agencyMailto } from '../config/site';
 import { withBase } from '../config/paths';
 ---
 <Base
   title="代理商合作"
-  description="J Lab廣告研究所歡迎廣告代理商合作。由我們的團隊負責投放與優化。合作條件與價格尚未公布，請預約代操諮詢。"
+  description="J Lab廣告研究所歡迎廣告代理商合作。由我們的團隊負責投放與優化。合作條件依雙方另行確認的合約或報價單為準。"
   breadcrumbs={[{ name: '代理商合作', href: '/agency' }]}
 >
   <PageHero title="代理商合作" lead="廣告代理商也可以跟 J Lab廣告研究所合作。由我們的團隊負責規劃、投放與優化。" />
 
   <section class="section"><div class="container" style="max-width:760px">
     <h2>適合怎麼合作</h2>
-    <p>如果你是廣告代理商，已經有自己的客戶，希望投放與優化交給 J Lab廣告研究所的團隊，可以從預約諮詢開始。</p>
-    <p>{facts.years}。{facts.clients}。我們不在這裡列出客戶名稱或數量。</p>
+    <p>如果你是廣告代理商，已經有自己的客戶，希望投放與優化交給 J Lab廣告研究所的團隊，可以從來信諮詢開始。</p>
+    <p>{facts.years}。{facts.clients}。</p>
     <h2>合作時團隊會做的事</h2>
     <ul>
       <li>依個案規劃受眾、素材與投放。</li>
@@ -28,14 +26,16 @@ import { withBase } from '../config/paths';
     <h2>營運公司與聯絡</h2>
     <p>J Lab廣告研究所由{company.name}營運。商務洽詢可寄信至 <a href={`mailto:${company.email}`}>{company.email}</a>，或到聯絡頁預約諮詢。</p>
     <CompanyInfo />
-    <h2>網站上不寫的內容</h2>
-    <p>合作條件、分潤比例、方案價格都尚未公布。確認前不會把這些寫成已定案的內容。<Todo>{TODO.price}</Todo></p>
-    <p>J Lab廣告研究所不提供代客開帳號，也不代開廣告帳號。發票尚未決定，不承諾開立。<Todo>{TODO.invoice}</Todo></p>
+    <h2>合作條件</h2>
+    <p>合作條件、費用與分工，{termsNote}</p>
+    <p>J Lab廣告研究所不提供代客開帳號，也不代開廣告帳號。{invoiceNote}</p>
     <div class="cta-box">
       <h2>想談代理商合作</h2>
-      <p>請到聯絡頁預約代操諮詢，並註明是代理商合作。表單目前不會送出。</p>
-      <CtaButtons />
-      <p style="margin:1rem 0 0"><a class="more-link" href={withBase('/contact')}>前往聯絡頁 →</a></p>
+      <p>請來信說明代理商名稱與合作需求。</p>
+      <div class="btn-row">
+        <a class="btn" href={agencyMailto}>寄信洽談代理商合作</a>
+        <a class="btn ghost" href={withBase('/contact')}>前往聯絡頁</a>
+      </div>
     </div>
   </div></section>
 </Base>

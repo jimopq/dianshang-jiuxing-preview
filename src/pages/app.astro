@@ -1,28 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import Todo from '../components/Todo.astro';
 import Faq from '../components/Faq.astro';
 import CtaButtons from '../components/CtaButtons.astro';
-import { TODO } from '../config/site';
+import { invoiceNote, termsNote } from '../config/site';
 import { faqJsonLd } from '../config/seo';
 import { withBase } from '../config/paths';
 
 const faqs = [
-  { q: '這裡是讓客戶自己操作廣告的會員中心嗎？', a: '不是。J Lab廣告研究所不提供自助投廣後台。這一頁說明的是代操客戶如何查看成效。' },
-  { q: '現在可以註冊或登入嗎？', a: '不行。本站沒有登入，也沒有候補名單。', todo: TODO.portal },
-  { q: '可以在這裡儲值或請你們開廣告帳號嗎？', a: '不行。J Lab廣告研究所不代客開帳號，也不代客儲值。發票尚未決定，不承諾開立。', todo: [TODO.invoice, TODO.adSpend] },
+  { q: '這裡是讓客戶自己操作廣告的會員中心嗎？', a: '這一頁說明的是代操客戶如何查看成效。廣告仍由團隊操作。' },
+  { q: '現在可以註冊或登入嗎？', a: '本站沒有登入。代操期間，客戶以雲端即時報表查看成效。' },
+  { q: '可以在這裡儲值或請你們開廣告帳號嗎？', a: `不行。J Lab廣告研究所不代客開帳號，也不代客儲值。廣告費支付方式${termsNote}${invoiceNote}` },
 ];
 ---
 <Base
   title="客戶成效查看"
-  description="代操客戶透過專業雲端即時報表查看成效。本頁不是自助投廣會員中心，目前沒有登入。"
+  description="代操客戶透過專業雲端即時報表查看成效。廣告仍由團隊操作。"
   breadcrumbs={[{ name: '客戶成效查看', href: '/app' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="客戶成效查看" lead="代操期間，客戶用專業雲端即時報表看成效。廣告仍由團隊操作。">
-    <span slot="badge" class="badge soon">查看入口尚未公布</span>
-  </PageHero>
+  <PageHero title="客戶成效查看" lead="代操期間，客戶用專業雲端即時報表看成效。廣告仍由團隊操作。" />
   <section class="section"><div class="container">
     <div class="grid cols-2">
       <div class="card">
@@ -34,18 +31,17 @@ const faqs = [
         <p>看報表是為了掌握狀況。設定、素材與預算調整由 J Lab廣告研究所的團隊負責。</p>
       </div>
       <div class="card">
-        <h2>這裡沒有的東西</h2>
+        <h2>本頁不提供的項目</h2>
         <ul>
           <li>給客戶自己投放的 AI 工具</li>
           <li>會員自行操作的廣告後台</li>
           <li>代客開帳號、儲值或線上付款</li>
         </ul>
-        <p>查看入口與時程尚未公布。<Todo>{TODO.portal}</Todo></p>
       </div>
     </div>
     <div class="cta-box" style="margin-top:1.6rem">
       <h2>想先了解代操</h2>
-      <p>請預約代操諮詢。本頁不能註冊，也不能送出資料。</p>
+      <p>請預約代操諮詢。</p>
       <CtaButtons />
       <p><a class="more-link" href={withBase('/ai-tools/reports')}>看雲端即時報表說明 →</a></p>
     </div>

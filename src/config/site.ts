@@ -1,26 +1,7 @@
 /**
- * 全站集中設定。所有【待確認】項目都在這裡，日後只改這個檔案。
+ * 全站集中設定。
  * 2026-12-15：定位改為全程代操。不提供代客開帳號。
  */
-
-/** 畫面上顯示「【待確認】」黃色標籤時使用的文字 */
-export const TODO = {
-  price: '【待確認：方案與價格】',
-  invoice: '【待確認：發票】',
-  adSpend: '【待確認：廣告費支付方式】',
-  form: '【待確認：表單接收方式】',
-  line: '【待確認：LINE 連結】',
-  industry: '【待確認：優先產業】',
-  tracking: '【待確認：追蹤碼】',
-  partner: '【待確認：是否有官方夥伴資格】',
-  team: '【待確認：團隊成員資料】',
-  clients: '【待確認：客戶授權與 logo】',
-  newsDate: '【待確認：發布日期】',
-  legal: '【待確認：需法務確認】',
-  company: '【待確認：公司資訊】',
-  tax: '【待確認：稅務需會計師確認】',
-  portal: '【待確認：客戶查看報表的入口】',
-} as const;
 
 /** Jim 於 2026-12-15 確認、可以寫上網站的事實。不要改成更精確的年數，也不要補客戶數。 */
 export const facts = {
@@ -28,10 +9,15 @@ export const facts = {
   clients: '客戶以大型客戶為主',
 } as const;
 
+/** 費用、範圍、付款、退款與代理商條件的統一說法 */
+export const termsNote = '依雙方另行確認的合約或報價單為準。';
+
+/** 發票說法，與服務條款一致 */
+export const invoiceNote = '統一發票依相關稅法規定開立。';
+
 /**
  * 公司資訊。已確認的欄位直接顯示；地址與電話尚未提供，留空時畫面隱藏這兩列。
  * 之後只要填入 address / phone，頁尾與各公司資訊區塊就會自動出現。
- * 公司名稱、Email、統一編號若留空，畫面仍顯示【待確認：公司資訊】。
  */
 export const company = {
   name: '境勻國際有限公司',
@@ -68,6 +54,22 @@ export function companyInfoRows(): CompanyRow[] {
   ];
   return rows.filter((row) => row.value || !optionalCompanyKeys.has(row.key));
 }
+
+function mailtoHref(subject: string, body: string): string {
+  return `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+/** 代操諮詢：預填主旨與內容範本 */
+export const consultMailto = mailtoHref(
+  '代操諮詢',
+  ['品牌／公司：', '產品：', '目標：', '每月預算：', '', '其他想說明的內容：', ''].join('\n'),
+);
+
+/** 代理商合作：另設主旨 */
+export const agencyMailto = mailtoHref(
+  '代理商合作',
+  ['代理商名稱：', '合作需求：', '預計合作的平台或服務：', '每月預算（若已知）：', '', '其他想說明的內容：', ''].join('\n'),
+);
 
 /** 主導覽（含下拉）。href 為各群組的總覽頁。 */
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
@@ -163,18 +165,13 @@ export const site = {
   siteUrl: 'https://jlab.com.tw',
   // Logo 已換成 J lab. 字標；色系為炭黑、暖灰白與金色（色碼在 src/styles/global.css）
   logoText: '廣告研究所',
-  // 【待確認：LINE 連結】確定後填入 https://lin.ee/xxxx；目前 href="#"
-  lineUrl: '#',
-  // 【待確認：表單接收方式】Email、Google 表單或資料庫；目前 action 留空、不送出
-  formAction: '',
-  // 主行動已定為預約代操諮詢，不再提供「免費試用 AI 投放規劃」
+  // 主行動已定為預約代操諮詢
   ctaConsult: { label: '預約代操諮詢', href: '/contact' },
-  // 【待確認：追蹤碼】GA4 / Meta Pixel 先不放任何真實 ID，見 src/layouts/Base.astro 註解
   ga4Id: '',
   metaPixelId: '',
 } as const;
 
-/** 文章分類（知識整理；不是自助工具分類頁） */
+/** 文章分類（知識整理） */
 export const categories = ['新手入門', 'Meta 廣告', 'Google 廣告', '素材與文案', 'AI 工具'] as const;
 
 export const categorySlug: Record<string, string> = {

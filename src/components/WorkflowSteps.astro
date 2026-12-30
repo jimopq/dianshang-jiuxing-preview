@@ -1,0 +1,32 @@
+---
+import { dataWorkflow } from '../config/workflow';
+
+interface Props {
+  dark?: boolean;
+  title?: string;
+  lead?: string;
+}
+const {
+  dark = false,
+  title = '數據、判斷與報表，走同一條路',
+  lead = '從數據到報表，四個步驟連在一起。',
+} = Astro.props;
+---
+<section class:list={['section', dark && 'workflow-dark']}>
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">工作方式</p>
+      <h2>{title}</h2>
+      <p class="lead">{lead}</p>
+    </div>
+    <ol class="workflow-list">
+      {dataWorkflow.map((step, i) => (
+        <li class="card workflow-card">
+          <div class="step-num">{i + 1}</div>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

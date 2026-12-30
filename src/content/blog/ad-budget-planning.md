@@ -6,7 +6,7 @@ pubDate: 2026-12-14
 author: J Lab廣告研究所編輯部
 cover: /covers/ad-budget-planning.jpg
 coverAlt: 桌上的計算機、存錢筒、硬幣和筆記本，象徵規劃廣告預算
-featured: true
+featured: false
 draft: false
 ---
 
@@ -43,7 +43,7 @@ draft: false
 
 另一個角度是看轉換率：如果點擊一次要付 CPC 元，網站轉換率是 r，那成交一筆的成本 ≈ CPC ÷ r。例如 CPC 10 元、轉換率 2%，CPA 大約 500 元，就超過上面的目標，代表要優化素材、落地頁或受眾，而不是單純加預算。
 
-> ⚠️ 需要查證：各平台的出價與預算機制（每日預算、總預算、學習期所需的轉換量等）會調整。請以官方說明為準，不要把這篇文章的算式當成保證。
+> 各平台的出價與預算機制（每日預算、總預算、學習期所需的轉換量等）會調整。請以官方說明為準，不要把這篇文章的算式當成保證。
 
 ## 新手測試期的預算原則
 
@@ -62,8 +62,9 @@ draft: false
 
 ## 參考來源
 
-- Meta 商業說明中心：<https://www.facebook.com/business/help>【待確認：補上預算與出價的確切官方文章連結】
-- Google Ads 說明中心：<https://support.google.com/google-ads>【待確認：補上預算與出價的確切官方文章連結】
+- Meta 商業說明中心：<https://www.facebook.com/business/help>
+- Google Ads 說明中心：<https://support.google.com/google-ads>
+- 預算與出價的細節，請再對照上述官方說明中心的最新文章。
 
 ---
 

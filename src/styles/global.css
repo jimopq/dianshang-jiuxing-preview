@@ -11,8 +11,6 @@
   --c-bg: #ffffff;
   --c-bg-alt: #f5f5f3;
   --c-border: #e4e2dc;
-  --c-todo-bg: #fde047;
-  --c-todo-text: #422006;
   --radius: 14px;
   --maxw: 1080px;
 }
@@ -42,21 +40,6 @@ p { margin: 0 0 1em; }
 .lead { font-size: 1.1rem; color: var(--c-muted); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 8px; top: 8px; background: #fff; padding: .5rem 1rem; z-index: 100; }
-
-/* 【待確認】黃色標籤 */
-.todo {
-  display: inline-block;
-  background: var(--c-todo-bg);
-  color: var(--c-todo-text);
-  font-size: .78rem;
-  font-weight: 700;
-  line-height: 1.4;
-  padding: .1em .55em;
-  border-radius: 6px;
-  border: 1px dashed #a16207;
-  vertical-align: middle;
-  margin: 0 .2em;
-}
 
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--c-border); backdrop-filter: blur(6px); }

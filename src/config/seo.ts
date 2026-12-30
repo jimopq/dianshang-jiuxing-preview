@@ -1,7 +1,7 @@
 import { withBase } from './paths';
 import { company, site } from './site';
 
-export type Faq = { q: string; a: string; todo?: string | string[] };
+export type Faq = { q: string; a: string };
 export type Crumb = { name: string; href: string };
 
 /** FAQPage JSON-LD */
@@ -14,7 +14,7 @@ export function faqJsonLd(faqs: Faq[]) {
       name: f.q,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: f.todo ? `${f.a}${Array.isArray(f.todo) ? f.todo.join('') : f.todo}` : f.a,
+        text: f.a,
       },
     })),
   };

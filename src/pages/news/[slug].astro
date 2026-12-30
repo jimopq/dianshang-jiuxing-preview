@@ -1,8 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Todo from '../../components/Todo.astro';
-import { TODO } from '../../config/site';
 import { withBase } from '../../config/paths';
 
 export async function getStaticPaths() {
@@ -19,7 +17,7 @@ const fmt = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long' });
   breadcrumbs={[{ name: '最新消息', href: '/news' }, { name: n.data.title, href: `/news/${n.id}` }]}
 >
   <article class="section"><div class="container article">
-    <p class="meta">{n.data.dateTbd ? <Todo>{TODO.newsDate}</Todo> : fmt.format(n.data.pubDate)}</p>
+    <p class="meta"><time datetime={n.data.pubDate.toISOString()}>{fmt.format(n.data.pubDate)}</time></p>
     <h1>{n.data.title}</h1>
     <div class="prose"><Content /></div>
     <p><a class="more-link" href={withBase('/news')}>← 回到最新消息</a></p>

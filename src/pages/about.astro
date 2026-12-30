@@ -2,9 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
-import Todo from '../components/Todo.astro';
 import CompanyInfo from '../components/CompanyInfo.astro';
-import { TODO, facts, company } from '../config/site';
+import { facts, company, termsNote } from '../config/site';
 import { withBase } from '../config/paths';
 ---
 <Base
@@ -18,57 +17,41 @@ import { withBase } from '../config/paths';
     <div>
       <h2>我們做什麼</h2>
       <p>J Lab廣告研究所替客戶操作廣告。團隊負責規劃、投放與優化，客戶透過專業雲端即時報表看成效。</p>
-      <p>判斷時會用到第一方與第三方數據，以及 AI 演算法。演算法是團隊的工具，不是讓客戶自己產出建議再投放的產品。</p>
+      <p>判斷時會用到第一方與第三方數據，以及 AI 演算法。演算法協助團隊規劃與分析，投放仍由人員執行。</p>
     </div>
     <div>
       <h2>為什麼是代操</h2>
-      <p>大型客戶需要的是能負責結果過程的團隊：有人規劃、有人投放、有人盯著調整，並且用報表說清楚。</p>
-      <p>{facts.years}。我們不把「自己投廣告」當成產品，也不提供代客開帳號。</p>
+      <p>大型客戶需要的是能負責過程的團隊：有人規劃、有人投放、有人盯著調整，並且用報表說清楚。</p>
+      <p>{facts.years}。我們不提供代客開帳號。</p>
     </div>
   </div></section>
 
   <section class="section alt" id="clients"><div class="container">
     <h2>客戶</h2>
-    <div class="note"><p style="margin:0">{facts.clients}。客戶名稱、logo、產業名單、案例與客戶數量，都要取得授權後才公開。此頁不放未確認的名單。<Todo>{TODO.clients}</Todo></p></div>
+    <p>{facts.clients}。客戶名稱、logo、產業名單、案例與客戶數量，需取得授權後才公開。</p>
   </div></section>
 
   <section class="section" id="agency"><div class="container">
     <h2>代理商合作</h2>
-    <p>也歡迎廣告代理商合作。若你已經有客戶，希望由 J Lab廣告研究所的團隊負責投放與優化，可以預約諮詢。</p>
-    <p>合作條件、分潤與價格尚未公布，網站上不寫這些數字。<Todo>{TODO.price}</Todo></p>
+    <p>也歡迎廣告代理商合作。若你已經有客戶，希望由 J Lab廣告研究所的團隊負責投放與優化，可以來信諮詢。</p>
+    <p>合作條件{termsNote}</p>
     <p><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
   </div></section>
 
   <section class="section alt"><div class="container">
-    <h2>團隊 <Todo>{TODO.team}</Todo></h2>
-    <p>{facts.years}。個別成員的姓名、職稱與照片尚未公開。</p>
-    <div class="grid cols-3">
-      {[1, 2, 3].map(() => <div class="card"><div class="logo-slot">成員照片與介紹<br />{TODO.team}</div></div>)}
-    </div>
+    <h2>團隊</h2>
+    <p>{facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化。</p>
   </div></section>
 
   <section class="section"><div class="container">
     <h2>品牌名稱</h2>
-    <p>品牌名稱為「J Lab廣告研究所」。服務是否擴及電商以外的產業，尚未決定。<Todo>{TODO.industry}</Todo></p>
+    <p>品牌名稱為「J Lab廣告研究所」。</p>
   </div></section>
 
   <section class="section"><div class="container">
     <h2>營運公司</h2>
     <p>J Lab廣告研究所由{company.name}營運。</p>
     <CompanyInfo />
-  </div></section>
-
-  <section class="section alt"><div class="container">
-    <h2>合作夥伴認證 <Todo>{TODO.partner}</Todo></h2>
-    <div class="note"><p style="margin:0">J Lab廣告研究所目前<strong>未宣稱</strong>任何平台的官方認證或夥伴資格。此區塊保留給確認後的資訊。<Todo>{TODO.partner}</Todo></p></div>
-    <div class="logo-wall" style="margin-top:1rem">
-      {[1, 2, 3, 4].map(() => <div class="logo-slot">認證標章位置<br />{TODO.partner}</div>)}
-    </div>
-  </div></section>
-
-  <section class="section"><div class="container">
-    <h2>客戶案例</h2>
-    <div class="card"><p style="margin:0">尚無公開案例。只會放取得授權的真實案例，不放示意客戶。<Todo>{TODO.clients}</Todo></p></div>
   </div></section>
 
   <CtaBox />
