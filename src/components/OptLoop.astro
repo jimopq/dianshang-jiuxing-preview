@@ -12,6 +12,7 @@ const steps = [
     <div class="section-head">
       <p class="kicker">合作之後</p>
       <h2>廣告投出去，還會一直調整</h2>
+      <p class="lead">AI 協助規劃與分析，最後由團隊判斷。</p>
     </div>
     <div class="opt-loop" data-opt-loop>
       <div class="loop-stage">
@@ -21,8 +22,9 @@ const steps = [
         </svg>
         {steps.map((step, i) => (
           <button type="button" class={`loop-node n${i + 1}`} data-step={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            {i === 0 || i === 3 ? <b>{step.title}</b> : null}
             <span>{i + 1}</span>
-            <b>{step.title}</b>
+            {i === 1 || i === 2 ? <b>{step.title}</b> : null}
           </button>
         ))}
         <div class="loop-core">

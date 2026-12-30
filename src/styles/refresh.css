@@ -200,11 +200,18 @@
 .opt-loop { grid-template-columns: 1fr; align-items: center; }
 .loop-stage {
   position: relative;
-  width: min(100%, 340px);
-  aspect-ratio: 1;
+  width: min(100%, 360px);
+  height: 360px;
   margin: 0 auto;
 }
-.loop-svg { width: 100%; height: 100%; }
+.loop-svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 168px;
+  height: 168px;
+  transform: translate(-50%, -50%);
+}
 .loop-svg circle { fill: none; stroke: #e6d8c0; stroke-width: 8; }
 .loop-progress {
   stroke: #d4a017;
@@ -215,7 +222,7 @@
 }
 .loop-node {
   position: absolute;
-  width: 92px;
+  width: 88px;
   border: 0;
   background: transparent;
   padding: 0;
@@ -225,9 +232,9 @@
   text-align: center;
 }
 .loop-node span {
-  width: 42px;
-  height: 42px;
-  margin: 0 auto .3rem;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto .25rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -239,13 +246,29 @@
 }
 .loop-node b { display: block; font-size: .78rem; line-height: 1.25; }
 .loop-node[aria-pressed="true"] span { background: var(--c-ink); color: #fff; border-color: var(--c-ink); transform: scale(1.06); }
-.loop-node.n1 { top: 0; left: 50%; transform: translateX(-50%); }
-.loop-node.n2 { top: 50%; right: -6px; transform: translateY(-50%); }
-.loop-node.n3 { bottom: 0; left: 50%; transform: translateX(-50%); }
-.loop-node.n4 { top: 50%; left: -6px; transform: translateY(-50%); }
+.loop-node.n1 { top: 28px; left: 50%; transform: translateX(-50%); }
+.loop-node.n2 {
+  top: 50%;
+  right: 18px;
+  width: 78px;
+  transform: translateY(-28%);
+}
+.loop-node.n3 { bottom: 28px; left: 50%; transform: translateX(-50%); }
+.loop-node.n4 {
+  top: 50%;
+  left: 18px;
+  width: 78px;
+  transform: translateY(-28%);
+}
+.loop-node.n1 span, .loop-node.n4 span { margin-top: .2rem; }
+.loop-node.n2 span, .loop-node.n3 span { margin-bottom: .2rem; }
 .loop-core {
   position: absolute;
-  inset: 28%;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #1a1612;
   color: #fff;
@@ -256,7 +279,7 @@
   text-align: center;
   padding: .6rem;
 }
-.loop-core strong { font-size: .92rem; }
+.loop-core strong { font-size: .78rem; line-height: 1.2; padding: 0 .35rem; }
 .loop-panel { transition: opacity .25s ease, transform .25s ease; }
 
 .goal-journey {
@@ -276,7 +299,20 @@
 .goal-journey span.on { background: var(--c-ink); color: #fff; }
 .goal-journey i { width: 18px; height: 2px; background: #d4a017; display: block; }
 
-.compare-board { display: grid; gap: .8rem; }
+.compare-board { display: none; }
+.compare-rows { display: grid; gap: .7rem; }
+.compare-row {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 18px;
+  padding: .8rem .9rem;
+  box-shadow: var(--shadow);
+}
+.compare-row p { margin: 0 0 .45rem; font-weight: 800; }
+.compare-row div { display: grid; grid-template-columns: 4.6rem 1fr; gap: .4rem; align-items: start; margin-top: .3rem; }
+.compare-row span { color: var(--c-muted); font-size: .78rem; font-weight: 800; }
+.compare-row .us span { color: #8a6a12; }
+.compare-row b { font-size: .95rem; }
 .compare-col {
   background: var(--c-card);
   border: 1px solid var(--c-border);
@@ -362,9 +398,46 @@
 .article-cover-art.coral { background: linear-gradient(145deg, #3a241c, #e07a4c); }
 .article-tile h3 { margin: 0; font-size: 1.02rem; }
 
-.rd-change { margin: .2rem 0 .85rem; }
-.rd-change summary { cursor: pointer; font-weight: 800; min-height: 44px; display: flex; align-items: center; }
-.rd-change p { margin: .2rem 0 .6rem; color: var(--c-muted); }
+.rd-change {
+  margin: .2rem 0 .85rem;
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  background: #fffdf8;
+  padding: 0 .9rem;
+}
+.rd-change summary {
+  cursor: pointer;
+  font-weight: 800;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  list-style: none;
+}
+.rd-change summary::-webkit-details-marker { display: none; }
+.rd-change-cue {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  position: relative;
+}
+.rd-change-cue::before,
+.rd-change-cue::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 2px;
+}
+.rd-change-cue::before { width: 12px; height: 2px; }
+.rd-change-cue::after { width: 2px; height: 12px; }
+.rd-change[open] .rd-change-cue::after { display: none; }
+.rd-change p { margin: 0 0 .8rem; color: var(--c-muted); }
 
 .hv-stage { position: relative; width: min(100%, 340px); height: 280px; }
 .hv-chip {
@@ -551,14 +624,29 @@
   .hero-banner-copy { order: 1; }
   .hero-visual { order: 2; }
   .hero-banner-actions { order: 3; }
-  .loop-node.n2 { right: -2px; }
-  .loop-node.n4 { left: -2px; }
+  .goal-options { display: grid; grid-template-columns: 1fr 1fr; }
+  .goal-options button { width: 100%; min-height: 48px; padding: .45rem .55rem; font-size: .86rem; }
+  .loop-stage { width: min(100%, 340px); height: 348px; }
+  .loop-svg { width: 156px; height: 156px; }
+  .loop-core { width: 76px; height: 76px; }
+}
+@media (max-width: 379px) {
+  .loop-stage { height: 340px; }
+  .loop-svg { width: 148px; height: 148px; }
+  .loop-node b { font-size: .72rem; }
+  .loop-node.n2, .loop-node.n4 { width: 70px; }
 }
 @media (min-width: 720px) {
-  .compare-board, .who-grid, .fit-grid { grid-template-columns: 1fr 1fr; }
+  .compare-board { display: grid; grid-template-columns: 1fr 1fr; }
+  .compare-rows { display: none; }
+  .who-grid, .fit-grid { grid-template-columns: 1fr 1fr; }
   .promo-banner { padding: 1.8rem 1.7rem; }
   .store-entry { grid-template-columns: 1.3fr .7fr; align-items: center; }
-  .opt-loop { grid-template-columns: 340px 1fr; }
+  .opt-loop { grid-template-columns: 380px 1fr; }
+  .loop-stage { width: 400px; height: 380px; }
+  .loop-svg { width: 188px; height: 188px; }
+  .loop-core { width: 96px; height: 96px; }
+  .loop-node.n2, .loop-node.n4 { width: 92px; }
   .timeline { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .timeline li { padding: 3rem 0 0; }
   .timeline li::before { left: 2.2rem; right: -1rem; top: 1.05rem; bottom: auto; width: auto; height: 2px; }

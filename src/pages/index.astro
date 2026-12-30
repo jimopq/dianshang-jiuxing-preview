@@ -29,7 +29,7 @@ const pains = [
 const compare = [
   ['誰來做', '自己摸後台', '我們的團隊來做'],
   ['經驗', '看內部有沒有人熟', '操作經驗 10 年以上'],
-  ['怎麼判斷', '自己讀各平台數字', '看完數據再決定怎麼調'],
+  ['怎麼判斷', '自己讀各平台數字', 'AI 協助整理，團隊做最後判斷'],
   ['怎麼看結果', '自己對後台', '打開報表就能看'],
 ];
 const homeFaqs = faqs.filter((f) => ['廣告代操是什麼？', '我自己不會操作廣告後台，可以委託嗎？', '客戶怎麼看成效？', '費用怎麼算？'].includes(f.q));
@@ -132,6 +132,15 @@ const coverTone = ['gold', 'ink', 'coral'];
             <div><span>{item}</span><b>{us}</b></div>
           ))}
         </div>
+      </div>
+      <div class="compare-rows">
+        {compare.map(([item, diy, us]) => (
+          <div class="compare-row">
+            <p>{item}</p>
+            <div><span>自己處理</span><b>{diy}</b></div>
+            <div class="us"><span>交給我們</span><b>{us}</b></div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
