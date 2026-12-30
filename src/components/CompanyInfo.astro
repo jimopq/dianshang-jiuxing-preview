@@ -1,6 +1,5 @@
 ---
-import Todo from './Todo.astro';
-import { companyInfoRows, TODO } from '../config/site';
+import { companyInfoRows } from '../config/site';
 
 interface Props {
   heading?: string;
@@ -15,11 +14,7 @@ const rows = companyInfoRows();
     {rows.map((row) => (
       <li>
         {row.label}：
-        {row.value ? (
-          row.href ? <a href={row.href}>{row.value}</a> : row.value
-        ) : (
-          <Todo>{TODO.company}</Todo>
-        )}
+        {row.href ? <a href={row.href}>{row.value}</a> : row.value}
       </li>
     ))}
   </ul>

@@ -2,9 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBox from '../../components/CtaBox.astro';
-import Todo from '../../components/Todo.astro';
 import { platforms } from '../../config/platforms';
-import { TODO } from '../../config/site';
 import { withBase } from '../../config/paths';
 ---
 <Base
@@ -23,7 +21,7 @@ import { withBase } from '../../config/paths';
       ))}
     </div>
     <div class="note" style="margin-top:1.4rem">
-      <p style="margin:0">指南內容為原創整理，平台規則以官方說明為準，不確定處會標「⚠️ 需要查證」。J Lab廣告研究所不提供代客開帳號。發票與廣告費支付方式尚未決定，不承諾。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p>
+      <p style="margin:0">指南內容為原創整理，平台規則以官方說明為準。J Lab廣告研究所不提供代客開帳號。</p>
     </div>
   </div></section>
   <CtaBox />

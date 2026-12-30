@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
-import Todo from '../components/Todo.astro';
-import { TODO, facts } from '../config/site';
+import { facts } from '../config/site';
 import { withBase } from '../config/paths';
 
 const items = [
-  ['操作經驗與專業團隊', `${facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化。${facts.clients}。成員名單尚未公開。`],
-  ['第一方與第三方數據', '團隊結合廣告帳號的第一方數據與第三方數據，用來判斷受眾和調整方向。網站不宣稱特定資料量或資料供應商。'],
-  ['AI 演算法', '規劃與優化時使用 AI 演算法。結果由團隊判斷後執行，客戶不用自己操作產生器或後台。'],
-  ['專業雲端即時報表', '代操期間讓客戶查看成效。這是報表，不是讓客戶自己改廣告的工具。查看入口尚未公布。'],
+  ['操作經驗與專業團隊', `${facts.years}。廣告由 J Lab廣告研究所的團隊規劃、投放與優化。${facts.clients}。`],
+  ['第一方與第三方數據', '團隊結合廣告帳號的第一方數據與第三方數據，用來判斷受眾和調整方向。'],
+  ['AI 演算法', '規劃與優化時使用 AI 演算法。結果由團隊判斷後執行。'],
+  ['專業雲端即時報表', '代操期間讓客戶查看成效。這是報表，廣告調整仍由團隊執行。'],
 ];
 ---
 <Base title="代操的四個重點" description="J Lab廣告研究所代操的四個重點：操作經驗與專業團隊、第一方與第三方數據、AI 演算法、專業雲端即時報表。" breadcrumbs={[{ name: '四個重點', href: '/features' }]}>
@@ -22,10 +21,7 @@ const items = [
       {items.map(([t, d]) => <div class="card pillar"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
     </div>
     <div class="note" style="margin-top:1.5rem">
-      <p style="margin:0">J Lab廣告研究所不提供代客開帳號。發票尚未決定，不承諾開立。廣告費支付方式尚未決定，不承諾代收或儲值。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p>
-    </div>
-    <div class="note" style="margin-top:1rem">
-      <p style="margin:0">客戶查看報表的入口尚未公布，本站沒有登入。<Todo>{TODO.portal}</Todo> 團隊成員資料尚未公開。<Todo>{TODO.team}</Todo></p>
+      <p style="margin:0">J Lab廣告研究所不提供代客開帳號。</p>
     </div>
     <p><a class="more-link" href={withBase('/services')}>看代操服務 →</a></p>
   </div></section>

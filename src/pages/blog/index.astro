@@ -31,6 +31,7 @@ const count = (c: string) => posts.filter((p) => p.data.category === c).length;
   {featured.length > 0 && (
     <section class="section alt"><div class="container">
       <h2>精選文章</h2>
+      <p class="lead">報表解讀、成效檢查與跨平台規劃。</p>
       <div class="grid cols-3">{featured.map((p) => <PostCard post={p} />)}</div>
     </div></section>
   )}

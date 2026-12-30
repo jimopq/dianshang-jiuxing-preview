@@ -3,28 +3,26 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBox from '../../components/CtaBox.astro';
 import Faq from '../../components/Faq.astro';
-import Todo from '../../components/Todo.astro';
 import { addons } from '../../config/addons';
 import { faqJsonLd } from '../../config/seo';
-import { TODO } from '../../config/site';
 
 export function getStaticPaths() {
-  return addons.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+  return addons.filter((a) => a.slug !== 'managed').map((a) => ({ params: { slug: a.slug }, props: { a } }));
 }
 const { a } = Astro.props;
 ---
 <Base
   title={a.name}
-  description={`${a.short} 方案洽詢，價格尚未公布。`}
+  description={a.short}
   breadcrumbs={[{ name: '服務總覽', href: '/services' }, { name: a.name, href: `/services/${a.slug}` }]}
   jsonLd={faqJsonLd(a.faqs)}
 >
   <PageHero title={a.name} lead={a.short}>
-    <p><span class="badge">方案洽詢</span> <Todo>{TODO.price}</Todo></p>
+    <p><span class="badge">方案洽詢</span></p>
   </PageHero>
 
   <section class="section"><div class="container">
-    <div class="note"><p style="margin:0">{a.note} 沒有公開價格。<Todo>{TODO.price}</Todo></p></div>
+    <div class="note"><p style="margin:0">{a.note}</p></div>
     <h2 style="margin-top:2rem">常見的狀況</h2>
     <div class="grid cols-3">{a.pain.map((x) => <div class="card"><p style="margin:0">{x}</p></div>)}</div>
   </div></section>
@@ -40,5 +38,5 @@ const { a } = Astro.props;
   </div></section>
 
   <section class="section alt"><div class="container" style="max-width:760px"><Faq items={a.faqs} /></div></section>
-  <CtaBox title="想談這項代操？" text="預約諮詢時說明產品、預算與目標。價格確認前不會在網站公布。" />
+  <CtaBox title="想談這項代操？" text="來信說明產品、預算與目標。" />
 </Base>

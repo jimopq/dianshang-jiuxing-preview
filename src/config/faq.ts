@@ -1,7 +1,7 @@
 import type { Faq } from './seo';
-import { TODO, facts, company } from './site';
+import { facts, company, termsNote, invoiceNote } from './site';
 
-/** 全站 FAQ。代客開帳號已確定不提供；發票與廣告費支付方式仍不承諾。 */
+/** 全站 FAQ。代客開帳號已確定不提供。 */
 export const faqs: Faq[] = [
   {
     q: 'J Lab廣告研究所是什麼？',
@@ -13,18 +13,15 @@ export const faqs: Faq[] = [
   },
   {
     q: '你們的客戶是哪些人？',
-    a: `${facts.clients}。客戶名稱、產業名單、logo 與客戶數量，需取得授權後才會公開，網站上不放未確認的名單。`,
-    todo: TODO.clients,
+    a: `${facts.clients}。客戶名稱、產業名單、logo 與客戶數量，需取得授權後才會公開。`,
   },
   {
     q: '廣告代理商可以合作嗎？',
-    a: '歡迎。代理商可預約諮詢，討論由 J Lab廣告研究所的團隊負責投放與優化。合作條件、分潤與價格都尚未公布。',
-    todo: TODO.price,
+    a: '歡迎。代理商可來信洽詢，由 J Lab廣告研究所的團隊負責投放與優化。',
   },
   {
     q: '需要多少預算才能開始？',
-    a: '預算取決於產品與目標，網站上沒有公開門檻。歡迎透過諮詢說明現況，我們會協助評估是否適合。',
-    todo: TODO.price,
+    a: '預算取決於產品與目標。歡迎來信說明現況，我們會協助評估是否適合。',
   },
   {
     q: 'J Lab廣告研究所會代客開立廣告帳號嗎？',
@@ -32,23 +29,19 @@ export const faqs: Faq[] = [
   },
   {
     q: '可以開發票嗎？',
-    a: '發票尚未決定，目前不承諾開立發票。',
-    todo: TODO.invoice,
+    a: invoiceNote,
   },
   {
     q: '費用怎麼算？',
-    a: '方案與價格尚未公布，請洽詢。網站上不會列出未確認的價格。',
-    todo: TODO.price,
+    a: `費用${termsNote}`,
   },
   {
     q: '客戶怎麼看成效？',
-    a: '代操期間以專業雲端即時報表讓客戶查看成效。對外的查看入口與開放時程尚未公布，本站沒有登入功能。',
-    todo: TODO.portal,
+    a: '代操期間以專業雲端即時報表讓客戶查看成效。本站沒有登入功能。',
   },
   {
-    q: '廣告費是付給 J Lab廣告研究所嗎？',
-    a: '廣告費的支付方式尚未決定。目前不承諾代收廣告費，也不提供儲值。',
-    todo: TODO.adSpend,
+    q: '廣告費怎麼支付？',
+    a: `廣告費的支付方式${termsNote}`,
   },
   {
     q: 'AI 會自己決定怎麼投放嗎？',

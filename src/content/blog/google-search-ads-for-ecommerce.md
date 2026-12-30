@@ -6,6 +6,7 @@ pubDate: 2026-12-13
 author: J Lab廣告研究所編輯部
 cover: /covers/google-search-ads-for-ecommerce.jpg
 coverAlt: 筆電顯示模糊的搜尋結果頁，旁邊擺著商品和出貨紙箱
+featured: true
 draft: false
 ---
 
@@ -43,7 +44,7 @@ draft: false
 - **品類＋商品字**：測試少量、意圖明確的關鍵字，不要一次放太多。
 - **加入否定關鍵字**：排除你不想要的搜尋，例如不是你賣的相關字，避免浪費預算。
 
-> ⚠️ 需要查證：Google 的關鍵字比對類型、購物廣告（商品資訊提供）、效益最大化廣告活動等產品名稱與設定方式經常更新。電商店家也可以研究 Google 購物廣告與商家中心，請以官方最新說明為準。
+> Google 的關鍵字比對類型、購物廣告（商品資訊提供）、效益最大化廣告活動等產品名稱與設定方式經常更新。電商店家也可以研究 Google 購物廣告與商家中心，請以官方最新說明為準。
 
 ## 衡量成效時看什麼
 
@@ -51,8 +52,9 @@ draft: false
 
 ## 參考來源
 
-- Google Ads 說明中心：<https://support.google.com/google-ads>【待確認：補上搜尋廣告、購物廣告、否定關鍵字的確切官方文章連結】
-- Google Merchant Center 說明：<https://support.google.com/merchants>【待確認：補上確切官方文章連結】
+- Google Ads 說明中心：<https://support.google.com/google-ads>
+- Google Merchant Center 說明：<https://support.google.com/merchants>
+- 搜尋廣告、購物廣告與否定關鍵字的細節，請再對照上述官方說明。
 
 ---
 

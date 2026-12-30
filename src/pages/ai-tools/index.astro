@@ -5,13 +5,13 @@ import CtaBox from '../../components/CtaBox.astro';
 import Faq from '../../components/Faq.astro';
 import { aiTools } from '../../config/ai-tools';
 import { faqJsonLd } from '../../config/seo';
-import { TODO } from '../../config/site';
+import { termsNote } from '../../config/site';
 import { withBase } from '../../config/paths';
 
 const faqs = [
-  { q: '這些是給客戶自己用的 AI 工具嗎？', a: '不是。投放規劃、文案與預算監控由代操團隊使用。雲端即時報表是給客戶看成效的，不是讓客戶自己改廣告。' },
-  { q: '現在可以登入試用嗎？', a: '不行。本站沒有自助工具，也沒有候補名單。客戶查看報表的入口尚未公布。', todo: TODO.portal },
-  { q: '需要另外付費嗎？', a: '方案洽詢，目前沒有公開價格。', todo: TODO.price },
+  { q: '這些能力由誰使用？', a: '投放規劃、文案與預算監控由代操團隊使用。雲端即時報表是給客戶看成效的，廣告調整仍由團隊執行。' },
+  { q: '現在可以登入試用嗎？', a: '本站沒有提供登入試用。代操期間，客戶以雲端即時報表查看成效。' },
+  { q: '需要另外付費嗎？', a: `費用${termsNote}` },
 ];
 ---
 <Base
@@ -20,7 +20,7 @@ const faqs = [
   breadcrumbs={[{ name: '代操能力', href: '/ai-tools' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="代操能力" lead="這些是團隊用來規劃、製作與監控的能力，加上客戶查看成效的報表。不是自助投廣工具。" />
+  <PageHero title="代操能力" lead="這些是團隊用來規劃、製作與監控的能力，加上客戶查看成效的報表。" />
   <section class="section"><div class="container">
     <div class="grid cols-2">
       {aiTools.map((t) => (
@@ -35,5 +35,5 @@ const faqs = [
   <section class="section alt"><div class="container" style="max-width:760px">
     <Faq items={faqs} />
   </div></section>
-  <CtaBox title="想了解團隊怎麼做？" text="預約代操諮詢。這裡不能註冊，也不能試用工具。" />
+  <CtaBox title="想了解團隊怎麼做？" text="預約代操諮詢，說明產品、預算與目標。" />
 </Base>

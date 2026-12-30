@@ -1,10 +1,9 @@
 ---
 import '../styles/global.css';
 import '../styles/extra.css';
-import { site, nav, footerGroups, TODO } from '../config/site';
+import { site, nav, footerGroups } from '../config/site';
 import { breadcrumbJsonLd, organizationJsonLd, type Crumb } from '../config/seo';
 import { withBase } from '../config/paths';
-import Todo from '../components/Todo.astro';
 import CompanyInfo from '../components/CompanyInfo.astro';
 
 interface Props {
@@ -61,13 +60,6 @@ const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(h
     <meta name="twitter:image" content={ogImage} />
 
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
-
-    {/*
-      【待確認：追蹤碼】GA4 / Meta Pixel 追蹤碼尚未提供。
-      請勿放入任何真實 ID，待 Jim 確認後再於此處加入：
-      - GA4：gtag.js 片段，Measurement ID = G-XXXXXXX（佔位）
-      - Meta Pixel：Pixel 基礎碼，Pixel ID = 0000000000（佔位）
-    */}
   </head>
   <body>
     <a class="skip" href="#main">跳到主要內容</a>
@@ -133,15 +125,13 @@ const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(h
         <div>
           <CompanyInfo heading="公司資訊" />
           <ul>
-            <li><a href={site.lineUrl}>LINE 官方帳號</a><Todo>{TODO.line}</Todo></li>
-            <li><a href={withBase('/contact')}>填寫諮詢表單</a></li>
+            <li><a href={withBase('/contact')}>預約代操諮詢</a></li>
           </ul>
         </div>
       </div>
       <div class="container">
         <p class="meta footer-legal">
           <a href={withBase('/privacy')}>隱私權政策</a>
-          <Todo>{TODO.legal}</Todo>
           <span aria-hidden="true">・</span>
           <a href={withBase('/terms')}>服務條款</a>
         </p>

@@ -7,19 +7,18 @@ import { platforms } from '../config/platforms';
 import { withBase } from '../config/paths';
 
 const all = await getCollection('blog', (p) => !p.data.draft);
-const path = ['first-facebook-ad-checklist', 'ad-budget-planning', 'ad-report-6-metrics', 'ad-performance-5-checks']
+const path = ['ad-report-6-metrics', 'ad-performance-5-checks', 'ad-budget-planning', 'google-search-ads-for-ecommerce']
   .map((id) => all.find((p) => p.id === id))
   .filter(Boolean);
-const planned = ['新手投廣告課程', '直播講座', '教學影片'];
 ---
 <Base
   title="學習資源"
-  description="J Lab廣告研究所的廣告學習資源：入門文章、平台指南與常見問題。實際投放由團隊代操。"
+  description="J Lab廣告研究所的廣告學習資源：報表、成效、預算、平台指南與常見問題。實際投放由團隊代操。"
   breadcrumbs={[{ name: '學習資源', href: '/resources' }]}
 >
   <PageHero title="學習資源" lead="想先了解廣告觀念，可以從這些文章讀起。投放本身由團隊代操。" />
   <section class="section"><div class="container">
-    <h2>新手路線</h2>
+    <h2>建議閱讀</h2>
     <ol>{path.map((p) => <li><a href={withBase(`/blog/${p.id}`)}>{p.data.title}</a></li>)}</ol>
   </div></section>
   <section class="section alt"><div class="container">
@@ -28,12 +27,6 @@ const planned = ['新手投廣告課程', '直播講座', '教學影片'];
       {platforms.map((p) => <a class="card link-card" href={withBase(`/platforms/${p.slug}`)}><h3>{p.name}</h3></a>)}
     </div>
     <p style="margin-top:1rem">有疑問？看看<a href={withBase('/faq')}>常見問題</a>。</p>
-  </div></section>
-  <section class="section"><div class="container">
-    <h2>規劃中的內容</h2>
-    <div class="grid cols-3">
-      {planned.map((t) => <div class="card"><h3>{t}</h3><span class="badge soon">規劃中</span></div>)}
-    </div>
   </div></section>
   <CtaBox />
 </Base>

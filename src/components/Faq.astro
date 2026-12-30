@@ -1,5 +1,4 @@
 ---
-import Todo from './Todo.astro';
 const { items, title = '常見問題' } = Astro.props;
 ---
 <div class="faq">
@@ -7,7 +6,7 @@ const { items, title = '常見問題' } = Astro.props;
   {items.map((f) => (
     <details>
       <summary>{f.q}</summary>
-      <p>{f.a}{(Array.isArray(f.todo) ? f.todo : f.todo ? [f.todo] : []).map((t) => <Todo>{t}</Todo>)}</p>
+      <p>{f.a}</p>
     </details>
   ))}
 </div>

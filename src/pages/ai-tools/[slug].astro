@@ -22,7 +22,7 @@ const isReport = tool.slug === 'reports';
   <PageHero title={tool.name} lead={tool.short} />
 
   <section class="section"><div class="container">
-    <div class="note"><p style="margin:0">{isReport ? '以下說明客戶在代操期間如何看成效。範例數字是虛構的，本站沒有登入。' : '以下說明代操團隊怎麼工作。這不是開放給客戶自己操作的工具，畫面上的例子都是示意。'}</p></div>
+    <div class="note"><p style="margin:0">{isReport ? '以下說明客戶在代操期間如何看成效。範例數字是虛構的。' : '以下說明代操團隊怎麼工作。畫面上的例子都是示意。'}</p></div>
     <h2 style="margin-top:2rem">常見的狀況</h2>
     <div class="grid cols-3">{tool.pain.map((p) => <div class="card"><p style="margin:0">{p}</p></div>)}</div>
   </div></section>

@@ -5,10 +5,8 @@ import PageHero from '../../components/PageHero.astro';
 import CtaBox from '../../components/CtaBox.astro';
 import Faq from '../../components/Faq.astro';
 import PostCard from '../../components/PostCard.astro';
-import Todo from '../../components/Todo.astro';
 import { platforms } from '../../config/platforms';
 import { faqJsonLd } from '../../config/seo';
-import { TODO } from '../../config/site';
 import { withBase } from '../../config/paths';
 
 export function getStaticPaths() {
@@ -53,12 +51,12 @@ const posts = p.posts.map((id) => all.find((x) => x.id === id)).filter(Boolean);
   <section class="section alt"><div class="container">
     <h2>相關知識文章</h2>
     <div class="grid cols-3">{posts.map((post) => <PostCard post={post} />)}</div>
-    <p class="meta" style="margin-top:1rem">官方資料來源：{p.officialName}（<a href={p.officialUrl} rel="noopener">{p.officialUrl}</a>）<Todo>【待確認：補上確切官方文章連結】</Todo></p>
+    <p class="meta" style="margin-top:1rem">官方資料來源：{p.officialName}（<a href={p.officialUrl} rel="noopener">{p.officialUrl}</a>）。平台規則以官方最新說明為準。</p>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">
     <Faq items={p.faqs} />
-    <div class="note" style="margin-top:1rem"><p style="margin:0">J Lab廣告研究所不提供代客開帳號。發票與廣告費支付方式尚未決定，不承諾。<Todo>{TODO.invoice}</Todo><Todo>{TODO.adSpend}</Todo></p></div>
+    <div class="note" style="margin-top:1rem"><p style="margin:0">J Lab廣告研究所不提供代客開帳號。</p></div>
   </div></section>
 
   <CtaBox />
