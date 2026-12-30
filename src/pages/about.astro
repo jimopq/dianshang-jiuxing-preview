@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
 import Todo from '../components/Todo.astro';
-import { TODO, facts } from '../config/site';
+import CompanyInfo from '../components/CompanyInfo.astro';
+import { TODO, facts, company } from '../config/site';
 import { withBase } from '../config/paths';
 ---
 <Base
@@ -49,6 +50,12 @@ import { withBase } from '../config/paths';
   <section class="section"><div class="container">
     <h2>品牌名稱</h2>
     <p>品牌名稱為「J Lab廣告研究所」。服務是否擴及電商以外的產業，尚未決定。<Todo>{TODO.industry}</Todo></p>
+  </div></section>
+
+  <section class="section"><div class="container">
+    <h2>營運公司</h2>
+    <p>J Lab廣告研究所由{company.name}營運。</p>
+    <CompanyInfo />
   </div></section>
 
   <section class="section alt"><div class="container">

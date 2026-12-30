@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
+import CompanyInfo from '../components/CompanyInfo.astro';
 import { site, TODO } from '../config/site';
 import { withBase } from '../config/paths';
 ---
@@ -32,6 +33,9 @@ import { withBase } from '../config/paths';
     </div>
     <div>
       <div class="card">
+        <CompanyInfo heading="公司資訊" />
+      </div>
+      <div class="card" style="margin-top:1rem">
         <h3>LINE 官方帳號</h3>
         <p>也可以透過 LINE 詢問。連結尚未設定。</p>
         <a class="btn ghost" href={site.lineUrl}>加入 LINE</a> <Todo>{TODO.line}</Todo>

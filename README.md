@@ -99,7 +99,7 @@ draft: false
 | 發票 | 尚未決定，不承諾 | `site.ts` 的 `TODO.invoice` |
 | 廣告費支付／儲值 | 尚未決定，不承諾代收或儲值 | `site.ts` 的 `TODO.adSpend` |
 | 部署位置 | GitHub Pages（GitHub Actions workflow）。自訂網域需在 repo Settings > Pages 設定；未裝任何 adapter | `.github/workflows/pages.yml`、`public/CNAME` |
-| 主色 | 中性暫定色；logo 已換成 J lab. 字標 | `src/styles/global.css`、`public/logo.png` |
+| 主色 | 炭黑 `#2E2E2E`、暖灰白 `#F5F5F3`、白、金色 `#F2C94C`／`#D9A91F`；logo 為 J lab. 字標 | `src/styles/global.css`、`public/logo.png` |
 | 諮詢表單接收方式 | action 留空，不會送出 | `site.ts` 的 `formAction`、`contact.astro` |
 | LINE 官方帳號連結 | `href="#"` | `site.ts` 的 `lineUrl` |
 | 首頁行動呼籲 | 已定為「預約代操諮詢」 | `site.ts` 的 `ctaConsult` |
@@ -108,7 +108,8 @@ draft: false
 | 代操範圍與價格 | 服務方式已定為全程代操；價格、是否可單買素材或健檢，仍為方案洽詢 | `src/config/addons.ts`、`pricing.astro` |
 | 官方夥伴資格／客戶 logo | 首頁與 /about 為佔位，未宣稱任何認證 | `index.astro`、`about.astro` |
 | 團隊成員、客戶案例 | 佔位 | `about.astro` |
-| 公司資訊（名稱、地址、Email、電話、統編） | 頁尾顯示【待確認】 | `site.ts` 的 `company` |
+| 公司資訊（名稱、Email、統編） | 已填入：境勻國際有限公司、統一編號 90680295、Email `service@jj-smarthome.com`（聯絡資訊做成 mailto） | `site.ts` 的 `company` |
+| 公司地址、電話 | 尚未提供，公司資訊區塊先隱藏這兩列；在 `company.address` / `company.phone` 填入後會自動顯示 | `site.ts` 的 `company` |
 | 隱私權政策、服務條款 | 佔位草稿【待確認：需法務確認】 | `privacy.astro`、`terms.astro` |
 | 最新消息發布日期 | 佔位消息標【待確認：發布日期】 | `src/content/news/` |
 | 客戶查看報表的入口 | /ai-tools/reports、/app 標【待確認：客戶查看報表的入口】，沒有登入 | `site.ts` 的 `TODO.portal` |

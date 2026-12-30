@@ -5,6 +5,8 @@ import PageHero from '../components/PageHero.astro';
 import { faqs } from '../config/faq';
 import { faqJsonLd } from '../config/seo';
 import { withBase } from '../config/paths';
+import CompanyInfo from '../components/CompanyInfo.astro';
+import { company } from '../config/site';
 ---
 <Base
   title="常見問題"
@@ -15,6 +17,9 @@ import { withBase } from '../config/paths';
   <PageHero title="常見問題" />
   <section class="section"><div class="container" style="max-width:760px">
     <Faq items={faqs} title="" />
-    <p style="margin-top:1.5rem">還有其他問題？<a href={withBase('/contact')}>預約代操諮詢</a>。</p>
+    <p style="margin-top:1.5rem">還有其他問題？<a href={withBase('/contact')}>預約代操諮詢</a>，或來信 <a href={`mailto:${company.email}`}>{company.email}</a>。</p>
+    <div class="card" style="margin-top:1.2rem">
+      <CompanyInfo heading="公司資訊" />
+    </div>
   </div></section>
 </Base>

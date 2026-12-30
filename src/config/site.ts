@@ -8,7 +8,6 @@ export const TODO = {
   price: '【待確認：方案與價格】',
   invoice: '【待確認：發票】',
   adSpend: '【待確認：廣告費支付方式】',
-  brand: '【待確認：主色】',
   form: '【待確認：表單接收方式】',
   line: '【待確認：LINE 連結】',
   industry: '【待確認：優先產業】',
@@ -29,14 +28,46 @@ export const facts = {
   clients: '客戶以大型客戶為主',
 } as const;
 
-/** 公司資訊：全部【待確認】，留空時畫面會顯示黃色標籤。確認後直接填入字串。 */
+/**
+ * 公司資訊。已確認的欄位直接顯示；地址與電話尚未提供，留空時畫面隱藏這兩列。
+ * 之後只要填入 address / phone，頁尾與各公司資訊區塊就會自動出現。
+ * 公司名稱、Email、統一編號若留空，畫面仍顯示【待確認：公司資訊】。
+ */
 export const company = {
-  name: '', // 公司名稱
-  address: '', // 地址
-  email: '', // Email
-  phone: '', // 電話
-  taxId: '', // 統一編號
+  name: '境勻國際有限公司',
+  address: '', // 地址尚未提供，確認後填入
+  email: 'service@jj-smarthome.com',
+  phone: '', // 電話尚未提供，確認後填入
+  taxId: '90680295',
 };
+
+export type CompanyRowKey = 'name' | 'address' | 'email' | 'phone' | 'taxId';
+
+export type CompanyRow = {
+  key: CompanyRowKey;
+  label: string;
+  value: string;
+  href?: string;
+};
+
+const optionalCompanyKeys = new Set<CompanyRowKey>(['address', 'phone']);
+
+/** 公司資訊列。地址、電話未填時略過，方便日後補上。 */
+export function companyInfoRows(): CompanyRow[] {
+  const rows: CompanyRow[] = [
+    { key: 'name', label: '公司名稱', value: company.name },
+    { key: 'address', label: '地址', value: company.address },
+    {
+      key: 'email',
+      label: 'Email',
+      value: company.email,
+      href: company.email ? `mailto:${company.email}` : undefined,
+    },
+    { key: 'phone', label: '電話', value: company.phone },
+    { key: 'taxId', label: '統一編號', value: company.taxId },
+  ];
+  return rows.filter((row) => row.value || !optionalCompanyKeys.has(row.key));
+}
 
 /** 主導覽（含下拉）。href 為各群組的總覽頁。 */
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
@@ -130,7 +161,7 @@ export const site = {
   locale: 'zh-Hant-TW',
   // 正式網域（apex）。與 astro.config.mjs 的 site 一致；網站從網域根路徑提供。
   siteUrl: 'https://jlab.com.tw',
-  // Logo 已換成 J lab. 字標；主色仍為暫定中性色（色碼在 src/styles/global.css）
+  // Logo 已換成 J lab. 字標；色系為炭黑、暖灰白與金色（色碼在 src/styles/global.css）
   logoText: '廣告研究所',
   // 【待確認：LINE 連結】確定後填入 https://lin.ee/xxxx；目前 href="#"
   lineUrl: '#',

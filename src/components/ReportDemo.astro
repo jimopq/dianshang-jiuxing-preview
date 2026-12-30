@@ -1,0 +1,90 @@
+---
+import reportDemo from '../data/report-demo.json';
+import { withBase } from '../config/paths';
+---
+<section class="section report-demo-section" id="report-demo">
+  <div class="container report-demo-wrap">
+    <div class="section-head">
+      <p class="kicker">雲端即時報表</p>
+      <h2>跨平台投放訊號，收成一份即時報表</h2>
+      <p class="lead">Meta 與 Google 的花費、轉換與 ROAS 匯入同一畫面，團隊再依數據調整投放。</p>
+      <p class="report-demo-note">報表畫面示意，品牌與數字皆為虛構。</p>
+    </div>
+
+    <div class="rd" data-report-demo>
+      <div class="rd-top">
+        <div>
+          <h3 class="rd-title">澄光選物 跨平台廣告成效報告</h3>
+          <p class="rd-sub">Meta + Google 跨平台投放成效總覽</p>
+        </div>
+        <div class="rd-meta">
+          <span class="rd-pill"><span class="rd-live" aria-hidden="true"></span>資料更新至 <strong class="rd-updated">2026/12/14</strong></span>
+          <span class="rd-pill rd-pill-gold">示意數據</span>
+        </div>
+      </div>
+
+      <div class="rd-toolbar">
+        <div class="rd-segs">
+          <div class="rd-seg" data-wave-seg></div>
+          <div class="rd-seg rd-seg-plat" data-plat-seg></div>
+        </div>
+        <p class="rd-cmp" data-cmp-note></p>
+      </div>
+
+      <div class="rd-kpis" data-kpis></div>
+
+      <section class="rd-card">
+        <div class="rd-sec-h">
+          <h3>廣告成效趨勢</h3>
+          <p data-trend-hint>每日數據｜預設花費 vs ROAS，最多選擇 2 項指標</p>
+        </div>
+        <div class="rd-chips" data-chips></div>
+        <div class="rd-chart"><canvas data-trend></canvas></div>
+      </section>
+
+      <section class="rd-card rd-finding">
+        <div class="rd-sec-h">
+          <h3>Finding</h3>
+          <p data-finding-hint></p>
+        </div>
+        <ol data-finding></ol>
+        <div class="rd-fstats" data-fstats></div>
+      </section>
+
+      <details class="rd-more">
+        <summary>展開受眾分析與波段比較</summary>
+        <div class="rd-more-body">
+          <section class="rd-card">
+            <div class="rd-sec-h">
+              <h3>受眾分析</h3>
+              <p data-aud-hint></p>
+            </div>
+            <div class="rd-aud">
+              <div class="rd-donut">
+                <canvas data-donut></canvas>
+                <div class="rd-donut-c"><b data-donut-c></b><span>Wave3 花費</span></div>
+              </div>
+              <div class="rd-split" data-split></div>
+            </div>
+          </section>
+          <section class="rd-card">
+            <div class="rd-sec-h">
+              <h3>波段比較</h3>
+              <p>各波段累計成效</p>
+            </div>
+            <div class="rd-tbl"><table data-wave-tbl></table></div>
+          </section>
+        </div>
+      </details>
+    </div>
+
+    <p class="report-demo-cta">
+      <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢　→</a>
+    </p>
+  </div>
+</section>
+
+<script type="application/json" id="report-demo-data" set:html={JSON.stringify(reportDemo)} />
+<script>
+  import '../scripts/report-demo.ts';
+</script>
