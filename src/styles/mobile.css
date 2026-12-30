@@ -1,0 +1,109 @@
+/* 手機與平板：只在較窄畫面生效，桌機維持原本版面。 */
+.mobile-cta { display: none; }
+.rd-scroll-hint { display: none; }
+
+@media (max-width: 899px) {
+  html { scroll-padding-bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px)); }
+  body.has-mobile-cta { padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px)); }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .mobile-cta { display: none; }
+
+  .mobile-cta {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: .55rem 1rem calc(.55rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(28,28,28,.94);
+    border-top: 1px solid rgba(242,201,76,.35);
+  }
+  .mobile-cta .btn { display: block; width: 100%; min-height: 44px; }
+
+  .section { padding: 1.7rem 0; }
+  .section-head { margin-bottom: 1rem; }
+  .hero { padding: 1.6rem 0 1.3rem; }
+  .hero-banner { padding: 1.15rem 0 1.2rem; }
+  .hero-banner .data-flow,
+  .promo-blog-banner .data-flow { display: none; }
+  .hero-ctas { margin: .9rem 0 .8rem; }
+  .hero-ctas .btn { min-height: 44px; }
+  .card { padding: 1rem; }
+  .cta-box { margin: 1.2rem 0; padding: 1.05rem; }
+
+  h1, h2, h3 { text-wrap: pretty; overflow-wrap: anywhere; }
+  .hero-banner h1 { font-size: clamp(1.65rem, 7.4vw, 2.05rem); }
+
+  .main-nav {
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1.2rem;
+  }
+  .sub-toggle { min-width: 44px; min-height: 44px; }
+  .main-nav a { min-height: 44px; display: flex; align-items: center; }
+
+  .breadcrumb a,
+  .breadcrumb span { display: inline-flex; align-items: center; min-height: 44px; }
+  .toc a { display: flex; align-items: center; min-height: 44px; }
+  .prose a, .faq a, .company-info a { padding-block: .35rem; }
+  .copy-btn { min-height: 44px; }
+  .btn { min-height: 44px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: .4rem 1rem; }
+  .footer-grid > div:first-child,
+  .footer-grid > div:last-child { grid-column: 1 / -1; }
+  .site-footer { padding: 1.4rem 0 1.2rem; }
+  .site-footer .footer-grid > div:first-child p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .anchor-nav { top: 60px; }
+  .anchor-nav ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .anchor-nav ul::-webkit-scrollbar { display: none; }
+  .anchor-nav a { white-space: nowrap; scroll-snap-align: start; }
+  .anchor-nav::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1.6rem;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0), #fff);
+  }
+  #pain, #scope, #workflow, #report-demo, #platforms, #process, #fees, #agency, #faq { scroll-margin-top: 118px; }
+
+  .rd { padding: .85rem; border-radius: 16px; }
+  .rd-seg button, .rd-chip { min-height: 44px; }
+  .rd-seg button { white-space: normal; }
+  .rd-kpi-mid { min-height: 0; }
+  .rd-kpi-v { min-height: 0; font-size: 1.25rem; }
+  .rd-chart { height: 230px; }
+  .rd-delta { white-space: normal; }
+  .rd-scroll-hint { display: block; margin: .2rem 0 .35rem; color: var(--c-muted); font-size: .8rem; }
+  .rd-tbl { -webkit-overflow-scrolling: touch; }
+  .rd-tbl th, .rd-tbl td { padding: .45rem .35rem; font-size: .8rem; }
+  .rd-more summary { min-height: 44px; }
+
+  .tbl-wrap, .prose table { -webkit-overflow-scrolling: touch; }
+  .contact-hero { padding-bottom: .4rem; }
+  .contact-hero + .section { padding-top: .6rem; }
+  .btn-row .btn { width: 100%; }
+  .copy-row code { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 430px) {
+  .container { padding-left: .9rem; padding-right: .9rem; }
+  .hero-points { gap: .4rem; }
+}

@@ -159,13 +159,14 @@ a.more-link { display: inline-block; box-sizing: border-box; min-height: 44px; m
 @media (min-width: 720px) {
   .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
   .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .footer-grid { grid-template-columns: 1.45fr 0.95fr 0.95fr 1fr 1.9fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
   .logo-wall { grid-template-columns: repeat(4, 1fr); }
   .post-nav { grid-template-columns: 1fr 1fr; }
   .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
   .section { padding: 3.8rem 0; }
 }
 @media (min-width: 900px) {
+  .footer-grid { grid-template-columns: 1.45fr 0.95fr 0.95fr 1fr 1.9fr; }
   .nav-toggle { display: none; }
   .main-nav { display: block; position: static; border: 0; padding: 0; background: none; }
   .main-nav { max-height: none; overflow: visible; }
