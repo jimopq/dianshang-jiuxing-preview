@@ -4,8 +4,8 @@
   "description": "J Lab廣告研究所提供廣告代操。操作經驗 10 年以上的團隊，替客戶規劃、投放與優化。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#0f766e",
+  "background_color": "#f5f5f3",
+  "theme_color": "#1c1c1c",
   "lang": "zh-Hant-TW",
   "icons": [
     { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },

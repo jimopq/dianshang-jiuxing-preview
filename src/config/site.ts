@@ -8,7 +8,6 @@ export const TODO = {
   price: '【待確認：方案與價格】',
   invoice: '【待確認：發票】',
   adSpend: '【待確認：廣告費支付方式】',
-  brand: '【待確認：主色】',
   form: '【待確認：表單接收方式】',
   line: '【待確認：LINE 連結】',
   industry: '【待確認：優先產業】',
@@ -162,7 +161,7 @@ export const site = {
   locale: 'zh-Hant-TW',
   // 正式網域（apex）。與 astro.config.mjs 的 site 一致；網站從網域根路徑提供。
   siteUrl: 'https://jlab.com.tw',
-  // Logo 已換成 J lab. 字標；主色仍為暫定中性色（色碼在 src/styles/global.css）
+  // Logo 已換成 J lab. 字標；色系為炭黑、暖灰白與金色（色碼在 src/styles/global.css）
   logoText: '廣告研究所',
   // 【待確認：LINE 連結】確定後填入 https://lin.ee/xxxx；目前 href="#"
   lineUrl: '#',

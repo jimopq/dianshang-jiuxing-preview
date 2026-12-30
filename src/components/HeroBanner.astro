@@ -1,0 +1,27 @@
+---
+import AnalyticsVisual from './AnalyticsVisual.astro';
+import { withBase } from '../config/paths';
+---
+<section class="hero-banner">
+  <div class="container hero-banner-inner">
+    <div class="hero-banner-copy">
+      <p class="hero-brand">
+        <img src={withBase('/logo-white.png')} alt="" width="56" height="45" />
+        <span>廣告研究所</span>
+        <span class="hero-tag">廣告代操</span>
+      </p>
+      <h1>交給專業團隊，<br />廣告投得<em>有方法</em></h1>
+      <p class="hero-lead">操作經驗 10 年以上。團隊負責規劃、投放與優化，並用雲端即時報表讓你看成效。</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢　→</a>
+        <a class="btn btn-ghost-light" href={withBase('/agency')}>代理商合作</a>
+      </div>
+      <ol class="hero-points">
+        <li><span>1</span>專業團隊</li>
+        <li><span>2</span>數據與演算法</li>
+        <li><span>3</span>雲端即時報表</li>
+      </ol>
+    </div>
+    <AnalyticsVisual />
+  </div>
+</section>

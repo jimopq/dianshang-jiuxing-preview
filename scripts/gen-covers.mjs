@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const covers = [
-  ['first-facebook-ad-checklist', '#0f766e', '準備清單'],
+  ['first-facebook-ad-checklist', '#2e2e2e', '準備清單'],
   ['ad-budget-planning', '#b45309', '預算'],
   ['google-search-ads-for-ecommerce', '#1d4ed8', '搜尋'],
   ['ad-report-6-metrics', '#7c3aed', '數字'],
@@ -30,6 +30,6 @@ for (const [slug, color, word] of covers) {
 
 writeFileSync(
   'public/og-default.svg',
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0f766e"/><text x="100" y="300" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="72" font-weight="800" fill="#fff">J Lab廣告研究所</text><text x="100" y="390" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="40" fill="#fff">交給專業團隊，廣告投得有方法</text></svg>\n`,
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#1c1c1c"/><text x="100" y="300" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="72" font-weight="800" fill="#fff">J Lab廣告研究所</text><text x="100" y="390" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="40" fill="#f2c94c">交給專業團隊，廣告投得有方法</text></svg>\n`,
 );
 console.log('done');

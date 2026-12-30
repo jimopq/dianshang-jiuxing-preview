@@ -99,7 +99,7 @@ draft: false
 | 發票 | 尚未決定，不承諾 | `site.ts` 的 `TODO.invoice` |
 | 廣告費支付／儲值 | 尚未決定，不承諾代收或儲值 | `site.ts` 的 `TODO.adSpend` |
 | 部署位置 | GitHub Pages（GitHub Actions workflow）。自訂網域需在 repo Settings > Pages 設定；未裝任何 adapter | `.github/workflows/pages.yml`、`public/CNAME` |
-| 主色 | 中性暫定色；logo 已換成 J lab. 字標 | `src/styles/global.css`、`public/logo.png` |
+| 主色 | 炭黑 `#2E2E2E`、暖灰白 `#F5F5F3`、白、金色 `#F2C94C`／`#D9A91F`；logo 為 J lab. 字標 | `src/styles/global.css`、`public/logo.png` |
 | 諮詢表單接收方式 | action 留空，不會送出 | `site.ts` 的 `formAction`、`contact.astro` |
 | LINE 官方帳號連結 | `href="#"` | `site.ts` 的 `lineUrl` |
 | 首頁行動呼籲 | 已定為「預約代操諮詢」 | `site.ts` 的 `ctaConsult` |
