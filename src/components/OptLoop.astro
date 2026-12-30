@@ -1,22 +1,39 @@
 ---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'chart', title: '看數據', text: '先看自己帳號裡的結果，也參考平台上的訊號。' },
+  { icon: 'spark', title: '找出要改的地方', text: 'AI 幫忙整理方向，最後由團隊判斷。' },
+  { icon: 'check', title: '團隊調整投放', text: '設定和素材由我們來改，你不用進後台。' },
+  { icon: 'report', title: '用報表說明', text: '你看花費和成效，我們把下一步講清楚。' },
+];
 ---
 <section class="section alt" id="loop">
   <div class="container">
     <div class="section-head">
-      <p class="kicker">合作進行中</p>
-      <h2>廣告不是投出去就結束</h2>
-      <p class="lead">團隊會反覆看、判斷、調整，再用報表跟你說現在怎樣。點一步，看這一步在做什麼。</p>
+      <p class="kicker">合作之後</p>
+      <h2>廣告投出去，還會一直調整</h2>
     </div>
     <div class="opt-loop" data-opt-loop>
-      <div class="loop-ring" role="group" aria-label="優化步驟">
-        <button type="button" data-step="0" aria-pressed="true"><small>1</small>看數據</button>
-        <button type="button" data-step="1" aria-pressed="false"><small>2</small>找出該改的地方</button>
-        <button type="button" data-step="2" aria-pressed="false"><small>3</small>團隊調整投放</button>
-        <button type="button" data-step="3" aria-pressed="false"><small>4</small>用報表說明</button>
+      <div class="loop-stage">
+        <svg class="loop-svg" viewBox="0 0 320 320" aria-hidden="true">
+          <circle cx="160" cy="160" r="108" />
+          <circle class="loop-progress" cx="160" cy="160" r="108" data-loop-progress />
+        </svg>
+        {steps.map((step, i) => (
+          <button type="button" class={`loop-node n${i + 1}`} data-step={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span>{i + 1}</span>
+            <b>{step.title}</b>
+          </button>
+        ))}
+        <div class="loop-core">
+          <Icon name="spark" />
+          <strong data-loop-core>看數據</strong>
+        </div>
       </div>
       <div class="loop-panel" data-loop-panel>
-        <h3>看數據</h3>
-        <p>團隊整理廣告帳號裡的第一方數據（你自己帳號累積的結果），也會參考第三方數據（平台與外部能提供的訊號），避免只看單一畫面。</p>
+        <p class="kicker">這一步在做什麼</p>
+        <h3>{steps[0].title}</h3>
+        <p>{steps[0].text}</p>
       </div>
     </div>
   </div>
@@ -25,19 +42,31 @@
   const root = document.querySelector('[data-opt-loop]');
   if (root) {
     const panel = root.querySelector('[data-loop-panel]');
+    const core = root.querySelector('[data-loop-core]');
+    const progress = root.querySelector('[data-loop-progress]');
     const steps = [
-      ['看數據', '團隊整理廣告帳號裡的第一方數據（你自己帳號累積的結果），也會參考第三方數據（平台與外部能提供的訊號），避免只看單一畫面。'],
-      ['找出該改的地方', 'AI 演算法協助整理平台、受眾、預算與素材方向。最後怎麼判斷，仍由團隊決定。'],
-      ['團隊調整投放', '設定、素材替換與預算節奏，由 J Lab廣告研究所的團隊執行。你不用自己進後台改。'],
-      ['用報表說明', '你在雲端即時報表看花費與成效。報表裡的 Finding（這次的判斷）會用比較白話的方式說明下一步，調整仍由團隊做。'],
+      ['看數據', '先看自己帳號裡的結果，也參考平台上的訊號。'],
+      ['找出要改的地方', 'AI 幫忙整理方向，最後由團隊判斷。'],
+      ['團隊調整投放', '設定和素材由我們來改，你不用進後台。'],
+      ['用報表說明', '你看花費和成效，我們把下一步講清楚。'],
     ];
+    const circ = 2 * Math.PI * 108;
+    const paint = (i) => {
+      if (progress) {
+        progress.style.strokeDasharray = `${circ}`;
+        progress.style.strokeDashoffset = `${circ * (1 - (i + 1) / 4)}`;
+      }
+    };
+    paint(0);
     root.querySelectorAll('[data-step]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const i = Number(btn.getAttribute('data-step'));
         const item = steps[i];
         if (!item || !panel) return;
         root.querySelectorAll('[data-step]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-        panel.innerHTML = `<h3>${item[0]}</h3><p>${item[1]}</p>`;
+        panel.innerHTML = `<p class="kicker">這一步在做什麼</p><h3>${item[0]}</h3><p>${item[1]}</p>`;
+        if (core) core.textContent = item[0];
+        paint(i);
       });
     });
   }

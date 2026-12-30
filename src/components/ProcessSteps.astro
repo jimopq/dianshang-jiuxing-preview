@@ -9,14 +9,12 @@ const { title = '合作怎麼開始' } = Astro.props;
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <p class="kicker">開始之前到合作中</p>
       <h2>{title}</h2>
-      <p class="lead">每一步都標出誰負責，避免以為要把後台自己扛下來。</p>
     </div>
-    <ol class="workflow-list">
+    <ol class="timeline">
       {processSteps.map((step, i) => (
-        <li class="card workflow-card">
-          <div class="step-num">{i + 1}</div>
+        <li>
+          <span class="timeline-num">{i + 1}</span>
           <span class="owner-tag">{step.owner}</span>
           <h3>{step.title}</h3>
           <p>{step.text}</p>
