@@ -15,8 +15,11 @@ interface Props {
   jsonLd?: object | object[];
   /** 不含首頁；Base 會自動補上「首頁」並輸出麵包屑與 BreadcrumbList JSON-LD */
   breadcrumbs?: Crumb[];
+  /** 手機底部固定按鈕；未指定時沿用全站代操諮詢 */
+  mobileCtaLabel?: string;
+  mobileCtaHref?: string;
 }
-const { title, description, image = '/og-default.jpg', type = 'website', jsonLd, breadcrumbs } = Astro.props;
+const { title, description, image = '/og-default.jpg', type = 'website', jsonLd, breadcrumbs, mobileCtaLabel, mobileCtaHref } = Astro.props;
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, Astro.site).href;
 const ogImage = new URL(withBase(image), Astro.site).href;
@@ -34,6 +37,8 @@ const isActive = (href: string) => {
 };
 const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(href));
 const showMobileCta = !stripSlash(pathname).endsWith('/contact');
+const mobileCtaText = mobileCtaLabel ?? '預約代操諮詢';
+const mobileCtaLink = mobileCtaHref ?? withBase('/contact');
 ---
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -145,7 +150,7 @@ const showMobileCta = !stripSlash(pathname).endsWith('/contact');
 
     {showMobileCta && (
       <div class="mobile-cta" id="mobile-cta" hidden>
-        <a class="btn btn-gold" href={withBase('/contact')}>預約代操諮詢</a>
+        <a class="btn btn-gold" href={mobileCtaLink}>{mobileCtaText}</a>
       </div>
     )}
 

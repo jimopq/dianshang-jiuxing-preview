@@ -99,7 +99,7 @@
   }
   .anchor-nav ul::-webkit-scrollbar { display: none; }
   .anchor-nav a { white-space: nowrap; }
-  #pain, #scope, #workflow, #report-demo, #platforms, #process, #fees, #agency, #faq { scroll-margin-top: 118px; }
+  #pain, #scope, #workflow, #report-demo, #platforms, #process, #fees, #agency, #faq, #services, #fit, #mockup, #why, #plans { scroll-margin-top: 118px; }
 
   .rd { padding: .7rem; border-radius: 16px; }
   .rd-title { font-size: 1.05rem; }

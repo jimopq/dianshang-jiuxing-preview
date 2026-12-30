@@ -106,6 +106,7 @@ export const nav: NavItem[] = [
       { href: '/news', label: '最新消息' },
     ],
   },
+  { href: '/store-tools', label: '開店神器' },
   { href: '/pricing', label: '合作方式' },
   { href: '/agency', label: '代理商合作' },
   {
@@ -126,6 +127,7 @@ export const footerGroups = [
     links: [
       { href: '/services', label: '服務總覽' },
       { href: '/services/managed', label: '廣告代操' },
+      { href: '/store-tools', label: '開店神器' },
       { href: '/ai-tools', label: '代操能力' },
       { href: '/ai-tools/reports', label: '雲端即時報表' },
       { href: '/features', label: '四個重點' },

@@ -60,7 +60,7 @@ src/styles/global.css   全站樣式（色碼變數在 :root）
 
 ## 頁面清單（共 44 頁）
 
-- 首頁 `/`、`/features`、`/pricing`、`/faq`、`/contact`、404
+- 首頁 `/`、`/features`、`/pricing`、`/faq`、`/contact`、`/store-tools`、404
 - 代操服務：`/services`、`/services/managed`（廣告代操）、`/services/creative`、`/services/ad-checkup`。費用依雙方另行確認的合約或報價單為準
 - 代操能力（團隊使用）：`/ai-tools`、`/ai-tools/ad-planner`、`/copywriter`、`/reports`（客戶可看的雲端即時報表）、`/balance-alert`（團隊監控）
 - 代理商合作：`/agency`
@@ -68,7 +68,7 @@ src/styles/global.css   全站樣式（色碼變數在 :root）
 - 知識文章：`/blog`（精選、最新、分類）、`/blog/[slug]`（含上下篇與相關文章）、`/blog/category/[beginner|meta|google|creative|ai]`
 - 其他：`/about`、`/app`（客戶成效查看說明，無登入，已從主導覽拿下）、`/news`、`/news/[slug]`、`/resources`、`/privacy`、`/terms`
 
-各頁資料集中在 `src/config/`：`ai-tools.ts`、`platforms.ts`、`addons.ts`、`faq.ts`、`site.ts`、`workflow.ts`（導覽、頁尾、公司資訊、工作方式與合作流程）。
+各頁資料集中在 `src/config/`：`ai-tools.ts`、`platforms.ts`、`addons.ts`、`faq.ts`、`site.ts`、`workflow.ts`、`store-tools.ts`（導覽、頁尾、公司資訊、工作方式、合作流程與開店神器方案）。開店神器方案預設顯示「方案洽詢」，由 `showStoreToolsPrices` 控制。
 所有頁面都有 title、description、canonical、OG／Twitter，並進 sitemap；FAQ 頁與有 FAQ 的頁面含 FAQPage JSON-LD，下層頁與文章含 BreadcrumbList JSON-LD（由 `Base.astro` 的 `breadcrumbs` 屬性產生）。
 
 ## 如何新增最新消息
