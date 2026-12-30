@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaButtons from '../components/CtaButtons.astro';
-import { facts, invoiceNote, termsNote } from '../config/site';
+import { facts } from '../config/site';
 import { withBase } from '../config/paths';
 
 const items = [
@@ -21,7 +21,7 @@ const items = [
       {items.map(([t, d]) => <div class="card pillar"><h3>{t}</h3><p style="margin:0">{d}</p></div>)}
     </div>
     <div class="note" style="margin-top:1.5rem">
-      <p style="margin:0">J Lab廣告研究所不提供代客開帳號。{invoiceNote}廣告費支付方式{termsNote}</p>
+      <p style="margin:0">J Lab廣告研究所不提供代客開帳號。</p>
     </div>
     <p><a class="more-link" href={withBase('/services')}>看代操服務 →</a></p>
   </div></section>

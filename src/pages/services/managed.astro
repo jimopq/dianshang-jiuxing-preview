@@ -16,7 +16,7 @@ const managed = addons.find((a) => a.slug === 'managed')!;
 const faqs = [
   ...managed.faqs,
   { q: '可以開發票嗎？', a: invoiceNote },
-  { q: '廣告代理商可以合作嗎？', a: `歡迎。由 J Lab廣告研究所的團隊負責投放與優化。合作條件${termsNote}` },
+  { q: '廣告代理商可以合作嗎？', a: '歡迎。由 J Lab廣告研究所的團隊負責投放與優化。' },
 ];
 
 const pains = [
@@ -100,7 +100,7 @@ const roles = [
     <div class="container">
       <div class="section-head">
         <h2>服務範圍</h2>
-        <p class="lead">廣告由 J Lab廣告研究所的團隊完整代操。實際項目{termsNote}</p>
+        <p class="lead">廣告由 J Lab廣告研究所的團隊完整代操。</p>
       </div>
       <div class="grid cols-3">
         {scope.map(([t, d]) => (
@@ -167,7 +167,7 @@ const roles = [
   <section class="section alt" id="agency">
     <div class="container" style="max-width:760px">
       <h2>廣告代理商合作</h2>
-      <p>也歡迎廣告代理商合作。由 J Lab廣告研究所的團隊負責投放與優化。合作條件{termsNote}</p>
+      <p>也歡迎廣告代理商合作。由 J Lab廣告研究所的團隊負責投放與優化。</p>
       <div class="btn-row">
         <a class="btn" href={agencyMailto}>來信洽談代理商合作</a>
         <a class="btn ghost" href={withBase('/agency')}>看代理商合作說明</a>
@@ -181,5 +181,5 @@ const roles = [
     </div>
   </section>
 
-  <CtaBox title="想談廣告代操？" text="來信說明品牌或公司、產品、目標與每月預算。代理商請使用代理商合作主旨。" />
+  <CtaBox title="想談廣告代操？" text="來信說明品牌或公司、產品、目標與每月預算。廣告代理商也可以從這裡聯絡。" />
 </Base>

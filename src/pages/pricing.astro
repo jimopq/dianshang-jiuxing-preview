@@ -9,9 +9,9 @@ import { faqJsonLd } from '../config/seo';
 
 const plans: [string, string, string][] = [
   ['廣告代操', '團隊規劃、投放與優化，並以雲端即時報表呈現成效。這是 J Lab廣告研究所的服務方式。', '/services/managed'],
-  ['素材與文案', '由團隊製作並用於代操。合作範圍依雙方另行確認的合約或報價單為準。', '/services/creative'],
+  ['素材與文案', '由團隊製作並用於代操。', '/services/creative'],
   ['廣告健檢', '團隊檢視現有廣告，並可接續代操。', '/services/ad-checkup'],
-  ['代理商合作', '歡迎廣告代理商洽談。合作條件依雙方另行確認的合約或報價單為準。', '/agency'],
+  ['代理商合作', '歡迎廣告代理商洽談。', '/agency'],
 ];
 const rows: [string, string][] = [
   ['廣告代操', '依合約或報價單'],
@@ -21,19 +21,20 @@ const rows: [string, string][] = [
   ['代理商合作', '依合約或報價單'],
 ];
 const faqs = [
-  { q: '價格是多少？', a: `費用${termsNote}網站上不列出金額。` },
+  { q: '價格是多少？', a: `費用${termsNote}` },
   { q: '廣告由誰操作？', a: '由 J Lab廣告研究所的團隊規劃、投放與優化。客戶以雲端即時報表查看成效。' },
-  { q: '你們提供代理儲值或代開廣告帳號嗎？', a: `不提供代客開帳號，也不代客儲值。廣告費支付方式${termsNote}${invoiceNote}` },
-  { q: '代理商合作怎麼計價？', a: `合作條件與費用${termsNote}` },
+  { q: '會代開廣告帳號嗎？', a: '不會。J Lab廣告研究所不提供代客開帳號。' },
+  { q: '廣告費怎麼支付？', a: `廣告費的支付方式${termsNote}` },
+  { q: '可以開發票嗎？', a: invoiceNote },
 ];
 ---
 <Base
   title="合作方式"
-  description="J Lab廣告研究所的合作方式：廣告代操、素材與文案、廣告健檢與代理商合作。費用依雙方另行確認的合約或報價單為準。"
+  description="J Lab廣告研究所的合作方式：廣告代操、素材與文案、廣告健檢與代理商合作。"
   breadcrumbs={[{ name: '合作方式', href: '/pricing' }]}
   jsonLd={faqJsonLd(faqs)}
 >
-  <PageHero title="合作方式" lead="廣告由團隊完整代操。費用依雙方另行確認的合約或報價單為準。" />
+  <PageHero title="合作方式" lead="廣告由團隊完整代操。" />
 
   <section class="section"><div class="container">
     <div class="grid cols-2">
@@ -56,13 +57,13 @@ const faqs = [
         <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
-    <p class="meta" style="margin-top:.8rem">費用、合作範圍、付款、退款與代理商條件，{termsNote}</p>
+    <p class="meta" style="margin-top:.8rem">費用、合作範圍、付款、退款與代理商條件，{termsNote}{invoiceNote}</p>
   </div></section>
 
   <section class="section"><div class="container" style="max-width:760px">
     <h2>廣告費怎麼付：先建立觀念</h2>
     <p>廣告費可以自己用信用卡付給平台，也有業者提供代理儲值。兩種方式在憑證、手續費、帳號控制權與稅務處理上不同，沒有哪一種一定比較好。</p>
-    <p>這段只是觀念說明。J Lab廣告研究所不提供代客開帳號，也不代客儲值。廣告費支付方式{termsNote}{invoiceNote}</p>
+    <p>這段只是觀念說明。J Lab廣告研究所不提供代客開帳號。</p>
     <div class="note"><p style="margin:0">稅務與發票內容僅為一般觀念整理，不構成稅務意見。請以主管機關公告與會計師意見為準。</p></div>
     <p style="margin-top:1rem"><a class="more-link" href={withBase('/blog/card-payment-vs-agency-topup')}>閱讀完整說明：自己刷卡付廣告費和透過代理儲值差在哪？ →</a></p>
   </div></section>

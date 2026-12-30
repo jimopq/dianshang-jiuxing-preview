@@ -8,7 +8,7 @@ import { aiTools } from '../../config/ai-tools';
 import { platforms } from '../../config/platforms';
 import { addons } from '../../config/addons';
 import { faqJsonLd } from '../../config/seo';
-import { facts, invoiceNote, termsNote } from '../../config/site';
+import { facts } from '../../config/site';
 import { withBase } from '../../config/paths';
 
 const why = [
@@ -20,7 +20,7 @@ const why = [
 const faqs = [
   { q: '我該從哪裡開始？', a: '先預約代操諮詢，說明產品、預算與目標。我們會說明目前的合作方式。' },
   { q: '廣告由誰操作？', a: '由 J Lab廣告研究所的團隊規劃、投放與優化。' },
-  { q: '會幫我開廣告帳號或開發票嗎？', a: `不代客開立廣告帳號。${invoiceNote}` },
+  { q: '會幫我開廣告帳號嗎？', a: '不會。J Lab廣告研究所不代客開立廣告帳號。' },
 ];
 ---
 <Base
@@ -55,7 +55,7 @@ const faqs = [
   <ProcessSteps />
 
   <section class="section"><div class="container">
-    <p class="meta">不包含代客開帳號。{invoiceNote}廣告費支付方式{termsNote}</p>
+    <p class="meta">不包含代客開帳號。</p>
     <p><a class="more-link" href={withBase('/agency')}>廣告代理商請看合作說明 →</a></p>
   </div></section>
 

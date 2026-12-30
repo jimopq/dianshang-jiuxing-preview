@@ -1,5 +1,4 @@
 import type { Faq } from './seo';
-import { invoiceNote, termsNote } from './site';
 
 export type Platform = {
   slug: string;
@@ -18,7 +17,7 @@ export type Platform = {
 
 const noAccount: Faq = {
   q: 'J Lab廣告研究所會幫我開這個平台的廣告帳號嗎？',
-  a: `不會。J Lab廣告研究所不提供代客開帳號，也不代開廣告帳號。${invoiceNote}廣告費支付方式${termsNote}`,
+  a: '不會。J Lab廣告研究所不提供代客開帳號，也不代開廣告帳號。',
 };
 const official = '請以官方最新說明為準。';
 
@@ -105,7 +104,6 @@ export const platforms: Platform[] = [
     posts: ['ad-budget-planning', 'ad-report-6-metrics', 'ad-performance-5-checks'],
     faqs: [
       { q: 'LINE 廣告的規格與最低預算是多少？', a: '規格與預算條件請以 LINE 官方說明為準。' },
-      { q: '目前有專屬的 LINE 文章嗎？', a: '可以先參考預算與報表相關文章，以及本頁的平台說明。' },
       noAccount,
     ],
     officialName: 'LINE for Business',

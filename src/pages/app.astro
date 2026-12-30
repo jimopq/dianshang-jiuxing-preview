@@ -3,14 +3,15 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Faq from '../components/Faq.astro';
 import CtaButtons from '../components/CtaButtons.astro';
-import { invoiceNote, termsNote } from '../config/site';
+import { termsNote } from '../config/site';
 import { faqJsonLd } from '../config/seo';
 import { withBase } from '../config/paths';
 
 const faqs = [
   { q: '這裡是讓客戶自己操作廣告的會員中心嗎？', a: '這一頁說明的是代操客戶如何查看成效。廣告仍由團隊操作。' },
   { q: '現在可以註冊或登入嗎？', a: '本站沒有登入。代操期間，客戶以雲端即時報表查看成效。' },
-  { q: '可以在這裡儲值或請你們開廣告帳號嗎？', a: `不行。J Lab廣告研究所不代客開帳號，也不代客儲值。廣告費支付方式${termsNote}${invoiceNote}` },
+  { q: '會代開廣告帳號嗎？', a: '不會。J Lab廣告研究所不代客開帳號。' },
+  { q: '廣告費怎麼支付？', a: `廣告費的支付方式${termsNote}` },
 ];
 ---
 <Base
@@ -35,7 +36,7 @@ const faqs = [
         <ul>
           <li>給客戶自己投放的 AI 工具</li>
           <li>會員自行操作的廣告後台</li>
-          <li>代客開帳號、儲值或線上付款</li>
+          <li>代客開帳號或線上付款</li>
         </ul>
       </div>
     </div>

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
 import CompanyInfo from '../components/CompanyInfo.astro';
-import { facts, company, termsNote } from '../config/site';
+import { facts, company } from '../config/site';
 import { withBase } from '../config/paths';
 ---
 <Base
@@ -34,7 +34,6 @@ import { withBase } from '../config/paths';
   <section class="section" id="agency"><div class="container">
     <h2>代理商合作</h2>
     <p>也歡迎廣告代理商合作。若你已經有客戶，希望由 J Lab廣告研究所的團隊負責投放與優化，可以來信諮詢。</p>
-    <p>合作條件{termsNote}</p>
     <p><a class="more-link" href={withBase('/agency')}>看代理商合作說明 →</a></p>
   </div></section>
 

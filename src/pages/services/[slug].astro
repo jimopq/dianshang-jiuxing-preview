@@ -5,7 +5,6 @@ import CtaBox from '../../components/CtaBox.astro';
 import Faq from '../../components/Faq.astro';
 import { addons } from '../../config/addons';
 import { faqJsonLd } from '../../config/seo';
-import { termsNote } from '../../config/site';
 
 export function getStaticPaths() {
   return addons.filter((a) => a.slug !== 'managed').map((a) => ({ params: { slug: a.slug }, props: { a } }));
@@ -14,7 +13,7 @@ const { a } = Astro.props;
 ---
 <Base
   title={a.name}
-  description={`${a.short} 費用與合作範圍依雙方另行確認的合約或報價單為準。`}
+  description={a.short}
   breadcrumbs={[{ name: '服務總覽', href: '/services' }, { name: a.name, href: `/services/${a.slug}` }]}
   jsonLd={faqJsonLd(a.faqs)}
 >
@@ -39,5 +38,5 @@ const { a } = Astro.props;
   </div></section>
 
   <section class="section alt"><div class="container" style="max-width:760px"><Faq items={a.faqs} /></div></section>
-  <CtaBox title="想談這項代操？" text={`來信說明產品、預算與目標。費用與合作範圍${termsNote}`} />
+  <CtaBox title="想談這項代操？" text="來信說明產品、預算與目標。" />
 </Base>
