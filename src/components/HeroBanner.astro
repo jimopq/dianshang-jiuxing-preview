@@ -1,13 +1,11 @@
 ---
-import AnalyticsVisual from './AnalyticsVisual.astro';
+import DataFlowVisual from './DataFlowVisual.astro';
 import { withBase } from '../config/paths';
 ---
 <section class="hero-banner">
   <div class="container hero-banner-inner">
     <div class="hero-banner-copy">
       <p class="hero-brand">
-        <img src={withBase('/logo-white.png')} alt="" width="56" height="45" />
-        <span>廣告研究所</span>
         <span class="hero-tag">廣告代操</span>
       </p>
       <h1>交給專業團隊，<br />廣告投得<em>有方法</em></h1>
@@ -22,6 +20,6 @@ import { withBase } from '../config/paths';
         <li><span>3</span>雲端即時報表</li>
       </ol>
     </div>
-    <AnalyticsVisual />
+    <DataFlowVisual />
   </div>
 </section>

@@ -284,9 +284,9 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
       const el = document.createElement('article');
       el.className = 'rd-card rd-kpi';
       const delta = deltaHTML(card.cmp, card.prev, card.good);
-      el.innerHTML = `<div class="rd-kpi-h"><span>${card.lbl}</span>${
-        card.badge ? `<span class="rd-badge ${card.ok ? 'ok' : 'ng'}">${card.badge}</span>` : ''
-      }</div><div class="rd-kpi-v" data-count></div>${card.extra || '<div class="rd-spark"><canvas></canvas></div>'}<div class="rd-kpi-sub">${delta}</div>`;
+      el.innerHTML = `<div class="rd-kpi-h"><span>${card.lbl}</span></div><div class="rd-kpi-badge">${
+        card.badge ? `<span class="rd-badge ${card.ok ? 'ok' : 'ng'}">${card.badge}</span>` : '<span class="rd-badge rd-badge-slot" aria-hidden="true">目標</span>'
+      }</div><div class="rd-kpi-v" data-count></div><div class="rd-kpi-mid">${card.extra || '<div class="rd-spark"><canvas></canvas></div>'}</div><div class="rd-kpi-sub">${delta}</div>`;
       box.appendChild(el);
       const valueEl = el.querySelector<HTMLElement>('[data-count]')!;
       countUp(valueEl, card.value, card.format);
@@ -384,11 +384,22 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
 
   const renderFinding = () => {
     const hint = root.querySelector('[data-finding-hint]')!;
-    hint.textContent = `截至 ${DATA_THROUGH.replace(/-/g, '/')}｜Wave3 全平台示意洞察，非正式客戶結論`;
+    hint.textContent = `截至 ${DATA_THROUGH.replace(/-/g, '/')}｜Wave3 全平台示意洞察`;
     const list = root.querySelector('[data-finding]')!;
     list.innerHTML = DATA.findings
       .map((f, i) => `<li><span>${i + 1}</span><div><b>${f.title}</b><p>${f.content}</p></div></li>`)
       .join('');
+    const last = ORDER[ORDER.length - 1];
+    const W = WAVES[last];
+    const a = agg(DAILY.filter((r) => r.wave === last));
+    const tot = days(W.start, W.end);
+    const elapsed = Math.min(days(W.start, DATA_THROUGH), tot);
+    const remain = W.budget - a.s;
+    const left = Math.max(tot - elapsed, 0);
+    const stats = root.querySelector('[data-fstats]');
+    if (stats) {
+      stats.innerHTML = `<div><span>剩餘預算</span><b>${fmtNT(remain)}</b></div><div><span>剩餘天數需日均</span><b>${left ? fmtNT(remain / left) : '—'}</b></div><div><span>剩餘走期</span><b>${left} 天</b></div>`;
+    }
   };
 
   const renderAudience = () => {
@@ -400,7 +411,7 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
     const tot = keys.reduce((a, k) => a + g[k], 0);
     const plan = CFG.audience.plan;
     const colors = ['#2E2E2E', '#F2C94C', '#7A7A75'];
-    root.querySelector('[data-aud-hint]')!.textContent = 'Wave3｜實際花費佔比 vs 規劃配比｜示意數據';
+    root.querySelector('[data-aud-hint]')!.textContent = 'Wave3｜實際花費佔比 vs 規劃配比';
     root.querySelector('[data-donut-c]')!.textContent = fmtNT(tot);
     root.querySelector('[data-split]')!.innerHTML = keys
       .map((k, i) => {
@@ -455,6 +466,20 @@ function initReport(root: HTMLElement, DATA: DemoData, reduceMotion: boolean) {
   renderFinding();
   renderWaveTable();
   render();
+
+  const trendCanvas = root.querySelector('[data-trend]');
+  if (trendCanvas && 'IntersectionObserver' in window) {
+    const trendIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          trendIo.disconnect();
+          renderTrend();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    trendIo.observe(trendCanvas);
+  }
 
   const more = root.querySelector('.rd-more');
   more?.addEventListener('toggle', () => {

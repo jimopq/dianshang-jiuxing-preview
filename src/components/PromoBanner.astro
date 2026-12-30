@@ -1,6 +1,6 @@
 ---
 // 知識文章頁宣傳橫幅。文字以 HTML 呈現，右側為裝飾用數據畫面。
-import AnalyticsVisual from './AnalyticsVisual.astro';
+import DataFlowVisual from './DataFlowVisual.astro';
 import { withBase } from '../config/paths';
 const { alt, href = '/contact' } = Astro.props;
 ---
@@ -17,6 +17,6 @@ const { alt, href = '/contact' } = Astro.props;
         <a class="btn btn-gold" href={withBase(href)} aria-label={alt}>預約代操諮詢　→</a>
       </p>
     </div>
-    <AnalyticsVisual />
+    <DataFlowVisual />
   </div>
 </section>

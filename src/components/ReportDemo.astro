@@ -6,15 +6,14 @@ import { withBase } from '../config/paths';
   <div class="container report-demo-wrap">
     <div class="section-head">
       <p class="kicker">雲端即時報表</p>
-      <h2>跨平台成效，用同一份即時報表看清楚</h2>
-      <p class="lead">Meta 與 Google 的花費、轉換與 ROAS 集中呈現。團隊依數據調整投放，客戶用看得懂的報表掌握進度。</p>
-      <p class="report-demo-note">以下為<strong>報表畫面示意</strong>。品牌「澄光選物」與所有數字皆為虛構示意數據，不代表真實客戶成果，也不構成成效保證。</p>
+      <h2>跨平台投放訊號，收成一份即時報表</h2>
+      <p class="lead">Meta 與 Google 的花費、轉換與 ROAS 匯入同一畫面，團隊再依數據調整投放。</p>
+      <p class="report-demo-note">報表畫面示意，品牌與數字皆為虛構。</p>
     </div>
 
     <div class="rd" data-report-demo>
       <div class="rd-top">
         <div>
-          <p class="rd-kicker">示意數據</p>
           <h3 class="rd-title">澄光選物 跨平台廣告成效報告</h3>
           <p class="rd-sub">Meta + Google 跨平台投放成效總覽</p>
         </div>
@@ -49,6 +48,7 @@ import { withBase } from '../config/paths';
           <p data-finding-hint></p>
         </div>
         <ol data-finding></ol>
+        <div class="rd-fstats" data-fstats></div>
       </section>
 
       <details class="rd-more">
@@ -70,14 +70,12 @@ import { withBase } from '../config/paths';
           <section class="rd-card">
             <div class="rd-sec-h">
               <h3>波段比較</h3>
-              <p>各波段累計成效｜示意數據</p>
+              <p>各波段累計成效</p>
             </div>
             <div class="rd-tbl"><table data-wave-tbl></table></div>
           </section>
         </div>
       </details>
-
-      <p class="rd-foot">報表畫面示意｜品牌與數據皆為虛構，非正式客戶報表。</p>
     </div>
 
     <p class="report-demo-cta">

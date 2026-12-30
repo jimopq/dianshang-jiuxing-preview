@@ -1,0 +1,56 @@
+---
+/** 裝飾用數據流畫面：多通道訊號匯入洞察核心。無人物、無成效數字、無第三方標誌。 */
+---
+<div class="data-flow" aria-hidden="true">
+  <div class="df-glow"></div>
+  <svg class="df-svg" viewBox="0 0 520 420" role="presentation">
+    <defs>
+      <linearGradient id="df-plane" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3a3a3a" stop-opacity=".9" />
+        <stop offset="100%" stop-color="#1a1a1a" stop-opacity=".55" />
+      </linearGradient>
+      <linearGradient id="df-beam" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#F2C94C" stop-opacity=".05" />
+        <stop offset="55%" stop-color="#F2C94C" stop-opacity=".85" />
+        <stop offset="100%" stop-color="#F7E3A3" stop-opacity=".2" />
+      </linearGradient>
+      <radialGradient id="df-core" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#F7E3A3" />
+        <stop offset="45%" stop-color="#F2C94C" />
+        <stop offset="100%" stop-color="#D9A91F" stop-opacity=".15" />
+      </radialGradient>
+      <filter id="df-blur" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="8" />
+      </filter>
+    </defs>
+    <g class="df-planes">
+      <rect x="78" y="58" width="250" height="168" rx="22" fill="url(#df-plane)" transform="rotate(-8 203 142)" opacity=".55" />
+      <rect x="168" y="168" width="270" height="176" rx="24" fill="url(#df-plane)" transform="rotate(7 303 256)" opacity=".72" />
+    </g>
+    <g class="df-streams" fill="none" stroke="url(#df-beam)" stroke-width="2.4" stroke-linecap="round">
+      <path class="df-path" d="M46 78 C 150 78, 210 150, 318 198" />
+      <path class="df-path df-path-2" d="M38 168 C 148 168, 214 188, 318 206" />
+      <path class="df-path df-path-3" d="M52 268 C 160 268, 220 236, 318 214" />
+      <path class="df-path df-path-4" d="M64 348 C 176 348, 236 268, 322 222" />
+    </g>
+    <g class="df-nodes">
+      <circle cx="46" cy="78" r="11" />
+      <circle cx="38" cy="168" r="11" />
+      <circle cx="52" cy="268" r="11" />
+      <circle cx="64" cy="348" r="11" />
+    </g>
+    <circle class="df-core-halo" cx="338" cy="210" r="62" fill="#F2C94C" opacity=".18" filter="url(#df-blur)" />
+    <circle cx="338" cy="210" r="34" fill="url(#df-core)" />
+    <circle cx="338" cy="210" r="16" fill="#1c1c1c" opacity=".35" />
+    <g class="df-orbit" fill="none" stroke="#F2C94C" stroke-opacity=".35">
+      <ellipse cx="338" cy="210" rx="78" ry="34" transform="rotate(-18 338 210)" />
+      <ellipse cx="338" cy="210" rx="96" ry="46" transform="rotate(16 338 210)" />
+    </g>
+    <g class="df-sparks" fill="#F7E3A3">
+      <circle cx="214" cy="132" r="2.4" />
+      <circle cx="248" cy="176" r="2" />
+      <circle cx="196" cy="248" r="2.2" />
+      <circle cx="268" cy="286" r="1.8" />
+    </g>
+  </svg>
+</div>
