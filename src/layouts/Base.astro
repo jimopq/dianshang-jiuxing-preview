@@ -141,9 +141,9 @@ const isExact = (href: string) => stripSlash(pathname) === stripSlash(withBase(h
       <div class="container">
         <p class="meta footer-legal">
           <a href={withBase('/privacy')}>隱私權政策</a>
+          <Todo>{TODO.legal}</Todo>
           <span aria-hidden="true">・</span>
           <a href={withBase('/terms')}>服務條款</a>
-          <Todo>{TODO.legal}</Todo>
         </p>
         <p class="meta">© {year} {site.name}. All rights reserved.</p>
       </div>
